@@ -1,0 +1,243 @@
+# CLAUDE.md: Plataforma de Estudos (Study Platform)
+
+## Objetivo do projeto
+
+Plataforma de estudos pessoal para eu (Kayque) migrar de carreira para **Design Engineer / UX Design** e **AI Engineer**, com um módulo básico de **Cybersecurity**.
+
+O projeto tem dois objetivos, nesta ordem:
+
+1. **Me fazer estudar todo dia** (meta de 30 minutos), com sequência, pontos e lembretes no estilo Duolingo.
+2. **Virar peça de portfólio** de design engineer: código limpo, design system documentado, acessibilidade e um README escrito como estudo de caso.
+
+Por que existe: numa entrevista para UX Design / AI Engineer fiquei em 2º de 6 candidatos. O projeto e a explicação foram bem, mas perdi por não dominar os **termos técnicos**. Vocabulário técnico é a prioridade número 1 do conteúdo.
+
+## Como você (Claude Code) deve trabalhar comigo
+
+- **Eu estou aprendendo.** Não sou desenvolvedor experiente. A cada decisão técnica, explique em 2 ou 3 frases o que é e por que foi escolhida. Use o termo técnico em inglês e explique em português. Exemplo: "server component (componente que roda no servidor, não no navegador)".
+- **Passos pequenos.** Uma etapa por vez. No fim de cada etapa: o que foi feito, como eu testo, e qual é o próximo passo.
+- **Me faça participar.** Em decisões de design (cores, tipografia, layout), me mostre 2 ou 3 opções e me deixe escolher. Eu preciso conseguir explicar cada decisão numa entrevista.
+- **Commits pequenos e descritivos**, em inglês, no padrão Conventional Commits (`feat:`, `fix:`, `docs:`, `style:`, `refactor:`).
+- **Nunca coloque senhas, chaves ou tokens no código.** Tudo em variáveis de ambiente (`.env.local` no ignore e as variáveis configuradas no Railway).
+- **Não use travessão (em dash, Unicode U+2014)** em nenhum texto da interface, do conteúdo ou da documentação.
+- Ao terminar cada etapa, adicione no `docs/learning-log.md` os termos técnicos novos que apareceram, com uma explicação curta. Esse arquivo alimenta o glossário.
+
+## Idioma
+
+- **Interface do site:** inglês. É portfólio, serve para vagas de fora, e me obriga a aprender os termos no idioma em que são cobrados.
+- **Conteúdo das aulas:** termo técnico em inglês, explicação em português.
+- **Código, commits e README:** inglês.
+
+## Stack
+
+| Camada | Escolha | Motivo |
+|---|---|---|
+| Framework | Next.js (App Router) + TypeScript | O mais pedido em vagas de design engineer |
+| Estilo | Tailwind CSS com design tokens próprios | Tokens documentados são peça de portfólio |
+| Banco | PostgreSQL no Railway | Já tenho assinatura do Railway |
+| ORM | Prisma | Fácil de ler e de explicar |
+| Login | Auth.js (NextAuth) com Credentials, um único usuário | Uso pessoal; senha com hash bcrypt |
+| Conteúdo | Arquivos MDX no repositório | Aulas versionadas no Git, fáceis de editar |
+| Hospedagem | Railway (app + Postgres + cron) | Link público para portfólio |
+| Correção de exercícios | API da Anthropic (Claude), chave em `ANTHROPIC_API_KEY` | Corrige respostas abertas como um entrevistador |
+| Notificações | Web Push (PWA) | O iPhone recebe push de site instalado na tela inicial (iOS 16.4+) |
+| Repositório | GitHub, público | Recrutador consegue ver o código |
+
+## Escopo da versão 1 (nada além disso)
+
+1. **Login** (só eu)
+2. **Trilhas** com módulos e aulas
+3. **Página de aula** em MDX, com tempo de estudo contado enquanto a aula está aberta e ativa
+4. **Glossário + flashcards** de termos técnicos
+5. **Gamificação** (regras abaixo)
+6. **Lembretes por push** (regras abaixo)
+7. **Endpoint de status** para o widget do iPhone
+
+Fora da versão 1: comunidade, comentários, vários usuários, pagamentos, IA gerando aulas automaticamente, app nativo.
+
+## Regras de gamificação
+
+- **Ritmo:** estudo todo dia, mas aula nova só 3 vezes por semana.
+- **Check-in da aula = exercício aprovado.** Toda aula termina com um exercício. A aula só fica concluída quando passo nele. Não existe botão "marcar como feito". Esse é o ponto central do projeto: sem prova, não conta.
+- **Meta diária (conta para a sequência):** 30 minutos de tempo ativo **e** uma revisão de flashcards concluída com 80% ou mais. A revisão usa repetição espaçada (spaced repetition) com os termos de todas as aulas já feitas. Nos dias de aula nova, a aula entra nesses 30 minutos.
+- **Meta semanal:** 3 aulas aprovadas no exercício de entrevista, de segunda a domingo.
+  - Cumpriu: +50 XP de bônus.
+  - Não cumpriu: −30 XP. A sequência diária não zera por isso.
+
+## Exercícios (check-in de cada aula)
+
+Toda aula tem duas partes no fim, nesta ordem. As duas são corrigidas automaticamente, nunca por mim.
+
+1. **Flashcards da aula** (aquecimento): os termos-chave da aula, múltipla escolha. Precisa de 80% de acerto para liberar a parte 2. Treina reconhecer o termo.
+2. **Exercício de entrevista** (o check-in de verdade): uma pergunta aberta como um entrevistador faria. Exemplo: "Explain what a design token is and why a team would use one." Eu respondo por escrito, em inglês ou português, com minhas palavras. Treina lembrar e usar o termo sob pressão, que foi exatamente o que me faltou na entrevista.
+
+Correção do exercício de entrevista:
+- Feita pela API da Anthropic no servidor (nunca no navegador), com uma rubrica definida no próprio arquivo MDX da aula:
+  - usa os termos técnicos certos (0 a 40)
+  - o conceito está correto (0 a 40)
+  - clareza, explicaria bem numa entrevista (0 a 20)
+- Aprovado com 70 pontos ou mais.
+- Sempre mostra: nota por critério, o que faltou, e uma "resposta modelo" de entrevista para eu comparar.
+- Se reprovar, posso tentar de novo depois de reler o feedback. Cada tentativa fica salva no banco para eu ver minha evolução.
+- Limite de segurança de 10 correções por dia (é um teto contra erro ou loop, não uma meta). Use um modelo pequeno e barato da Anthropic para a correção.
+- A resposta do modelo vem em JSON validado (nota por critério + feedback). Se a API falhar, a tentativa não conta e eu tento de novo.
+
+Formato no MDX de cada aula (frontmatter):
+
+```yaml
+exercise:
+  question: "Explain what a design token is and why a team would use one."
+  mustMention: ["design token", "single source of truth", "theme"]
+  rubric: "Correct answer explains that tokens store design decisions (color, spacing, type) as named variables shared between design and code, enabling consistency and theming."
+```
+- **Tempo ativo:** só conta com a aba visível e com interação nos últimos 2 minutos (Page Visibility API + eventos de input).
+- **Sequência (streak):** dias seguidos cumprindo a meta.
+- **Dia de folga (streak freeze):** 1 por semana, usado automaticamente se eu faltar um dia. Não acumula.
+- **Pontos (XP):**
+  - +10 por aula concluída
+  - +1 por flashcard acertado
+  - +5 extra se passar no exercício de entrevista na primeira tentativa
+  - +20 por meta diária cumprida
+  - Bônus de sequência: +5 por dia a cada 7 dias seguidos
+  - −15 por dia de meta perdida (sem folga disponível). Pontos nunca ficam negativos.
+- **Fuso horário:** America/Sao_Paulo. O dia vira à meia-noite desse fuso.
+
+## Regras de lembretes (Web Push)
+
+- Só disparam se a meta do dia **ainda não** foi cumprida.
+- Três lembretes por dia, no máximo:
+  - **20:00:** "30 min today. Your streak is X days."
+  - **21:30:** "Still time. X minutes left for today's goal."
+  - **23:00:** "Your streak ends in 1 hour."
+- Nada de lembrete a cada 10 minutos: isso me faria desligar as notificações.
+- Implementação: job agendado (cron) no Railway rodando a cada 30 minutos, que checa o horário e o status do dia.
+- A página de configurações tem botão para ativar o push e instruções para instalar o site na tela inicial do iPhone.
+
+## Endpoint para o widget do iPhone
+
+`GET /api/status` retorna JSON público, **somente leitura**, apenas com contagens (nada sensível):
+
+```json
+{
+  "date": "2026-12-17",
+  "goalMinutes": 30,
+  "minutesToday": 12,
+  "goalMet": false,
+  "lessonsThisWeek": 1,
+  "weeklyGoal": 3,
+  "streak": 9,
+  "freezeAvailable": true,
+  "xp": 1340,
+  "nextLesson": { "title": "Design tokens", "url": "https://<domínio>/lessons/design-tokens" }
+}
+```
+
+- Sem token nem chave na URL. Só esses campos, nada de dados de login.
+- CORS liberado para GET.
+- O widget (feito à parte, no app do Claude) fica vermelho quando `goalMet` é false e verde quando é true.
+
+## Trilhas de conteúdo
+
+Cada aula tem: objetivo, explicação curta, exemplo prático, **termos-chave** (que entram no glossário automaticamente), flashcards e o exercício de entrevista (ver "Exercícios").
+
+### 1. UX Design (prioridade)
+- Glossário essencial de UX para entrevista: user research, persona, user journey map, information architecture, wireframe, prototype, usability testing, heuristic evaluation (heurísticas de Nielsen), affordance, mental model, design thinking, double diamond, MVP, A/B test
+- Processo de UX de ponta a ponta
+- Como apresentar um projeto numa entrevista usando os termos certos
+
+### 2. Design Engineering
+- HTML semântico e acessibilidade (WCAG, contraste, ARIA, navegação por teclado)
+- CSS moderno: flexbox, grid, responsive design, container queries
+- Design tokens e design systems
+- Componentes, estados (hover, focus, disabled, loading, empty, error) e variantes
+- React básico: props, state, componentes
+- Handoff design para desenvolvimento, Figma Dev Mode
+- Motion e microinterações
+
+### 3. AI Engineering
+- O que é LLM, token, context window, prompt, system prompt
+- Agentes de IA, tool use, RAG, embeddings
+- Avaliação de resultados (evals) e alucinação
+- UX de produtos com IA
+
+### 4. Cybersecurity básico
+- Tríade CIA, autenticação vs autorização, MFA
+- Phishing e engenharia social
+- Senhas, hashing e criptografia (conceitos)
+- OWASP Top 10 em linguagem simples
+- Segurança na nuvem: IAM, princípio do menor privilégio
+
+## Projetos de módulo
+
+Cada módulo tem cerca de 6 aulas (2 semanas no ritmo de 3 aulas por semana) e termina com um **projeto**. O módulo só fica concluído quando o projeto é aprovado.
+
+Regras dos projetos:
+- **Problema real, não tutorial.** Cada projeto resolve algo de verdade, de preferência com uma pessoa real usando ou testando. Projeto copiado de tutorial não conta como portfólio.
+- **Tamanho:** cabe em 1 semana. Na semana de projeto, a meta semanal deixa de ser "3 aulas" e passa a ser "projeto entregue".
+- **Entrega:** link (repositório ou site no ar) + um estudo de caso curto em MDX dentro da plataforma, com problema, processo, decisões, resultado e o que eu faria diferente.
+- **Correção:** o estudo de caso é corrigido pela API da Anthropic com a rubrica do projeto (mesmo formato dos exercícios), com aprovação a partir de 70. Também confere se cada item do checklist de entrega foi atendido.
+- **XP:** +100 por projeto aprovado.
+- Os estudos de caso aprovados aparecem numa página pública `/projects`, que funciona como portfólio.
+
+**Projetos grandes vs pequenos.** Recrutador prefere 2 ou 3 projetos profundos a 10 projetos rasos. Por isso:
+- Projeto de módulo = laboratório pequeno, para treinar.
+- A cada 3 módulos, um **projeto principal (capstone)** que junta o que veio antes. Só os capstones e esta plataforma vão para o currículo e o portfólio principal.
+
+Ideias de projeto por trilha (usar coisas reais que eu já tenho sempre que possível):
+- **UX:** teste de usabilidade com um usuário real num app meu (por exemplo o Reformo), relatório de problemas e redesign do fluxo.
+- **Design Engineering:** biblioteca de componentes acessíveis com tokens, documentada; ou recriar uma tela real com qualidade de produção (responsiva, estados, AA).
+- **AI Engineering:** uma feature com IA dentro desta plataforma, como um tutor que responde dúvidas usando o conteúdo das aulas (RAG).
+- **Cybersecurity:** auditoria de segurança desta plataforma usando o OWASP Top 10: achar problemas, corrigir e documentar.
+
+### Página de certificações (checklist)
+- [ ] Bootcamp AWS Cibersegurança (DIO), gratuito, inscrição até 31/12/2026
+- [ ] Google UX Design Certificate (Coursera, versão em português), pedir auxílio financeiro
+- [ ] AWS Certified AI Practitioner (US$100, não exige programação)
+
+## Design system
+
+- Tokens em `src/styles/tokens.css` (cores, tipografia, espaçamento, raio, sombra), consumidos pelo Tailwind.
+- Escala tipográfica e de espaçamento consistentes.
+- Modo claro e escuro desde o início.
+- Contraste mínimo WCAG AA em tudo.
+- Todo componente com estados: default, hover, focus-visible, disabled, loading, empty, error.
+- Página `/design-system` mostrando tokens e componentes (vitrine para o portfólio).
+- Cada decisão registrada em `docs/design-decisions.md`: o que foi decidido, alternativas e motivo.
+
+## Ordem de construção
+
+Cada etapa só termina com: funcionando, commit feito e deploy no Railway atualizado.
+
+1. **Fundação:** criar o projeto Next.js + TypeScript + Tailwind, subir no GitHub, publicar um "hello world" no Railway. Pronto quando: link público no ar.
+2. **Design system:** tokens, tipografia, componentes base (Button, Card, Input, ProgressBar, Badge) e a página `/design-system`. Pronto quando: claro/escuro funcionando e contraste AA conferido.
+3. **Login + banco:** Postgres no Railway, Prisma, Auth.js com um usuário. Pronto quando: só eu acesso as páginas internas.
+4. **Conteúdo:** estrutura de trilhas/módulos/aulas em MDX. Começar pelo **glossário de UX**. Pronto quando: consigo ler uma aula e ver os termos no glossário.
+5. **Exercícios + progresso:** flashcards por aula, revisão diária com repetição espaçada, exercício de entrevista corrigido pela API da Anthropic, tempo ativo, conclusão de aula. Pronto quando: ser aprovado no exercício registra a aula como concluída no banco, e reprovar mostra o feedback.
+6. **Gamificação + projetos:** meta diária, meta semanal de 3 aulas, sequência, folga, XP, entrega e correção de projeto de módulo, página `/projects`. Pronto quando: o painel mostra o status do dia corretamente.
+7. **PWA + push:** manifest, service worker, inscrição em push, cron dos 3 lembretes. Pronto quando: recebo o lembrete no iPhone.
+8. **Endpoint `/api/status`** para o widget.
+9. **README como estudo de caso:** problema, usuário, decisões de design, stack, desafios, o que eu aprendi, prints. É o que o recrutador lê.
+
+## Regra para isso não virar só mais um projeto paralelo
+
+A partir da etapa 4, **cada hora construindo vale uma hora estudando** o conteúdo que acabou de entrar na plataforma. Se eu pedir uma feature nova antes de cumprir a meta de estudo da semana, me lembre desta regra.
+
+## Estrutura de pastas sugerida
+
+```
+/content/tracks/<track>/<module>/<lesson>.mdx
+/docs/design-decisions.md
+/docs/learning-log.md
+/prisma/schema.prisma
+/src/app/...
+/src/components/...
+/src/lib/...
+/src/styles/tokens.css
+```
+
+## Primeira tarefa
+
+Comece pela **Etapa 1 (Fundação)**. Antes de escrever código, me explique em poucas linhas o que vamos criar, quais comandos vão rodar e o que eu preciso ter instalado (Node, Git, conta no GitHub, Railway CLI).
+
+## Next.js agent rules
+
+@AGENTS.md
