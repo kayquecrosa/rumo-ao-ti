@@ -101,3 +101,9 @@ Each entry records what was decided, the alternatives considered and why.
 
 - **Decision:** Private pages share a layout with a top navigation (Painel, Trilhas), the home page has an "Entrar" button, and the installed app starts at `/dashboard`.
 - **Why:** An app added to the iPhone home screen has no address bar and no browser back button. Without links on every page, the user was stuck on the home page.
+
+## 018. Full page load after sign in and sign out
+
+- **Decision:** After a successful sign in or sign out, the app navigates with `window.location.assign` instead of the client router.
+- **Alternatives:** `router.replace` plus `router.refresh` (the Next.js default for in-app navigation).
+- **Why:** A real bug on the phone: the home page prefetched `/dashboard` before login and cached the redirect to `/login`. After signing in, the client router reused that cached redirect and the user was stuck on the login screen with a spinning button. A full page load always asks the server again with the new session cookie. On sign out, it also clears private pages from the client cache. The lint rule against this is disabled on that line with the reason.

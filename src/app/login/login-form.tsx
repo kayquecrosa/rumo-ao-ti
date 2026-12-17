@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,7 +19,6 @@ function safeNextPath(next: string | null) {
 }
 
 export function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -47,8 +46,10 @@ export function LoginForm() {
       return;
     }
 
-    router.replace(safeNextPath(searchParams.get("next")));
-    router.refresh();
+    // Full page load instead of router.replace: the client router may hold
+    // a prefetched copy of the destination from before login (a redirect
+    // back to /login), which would leave the user stuck on this page.
+    window.location.assign(safeNextPath(searchParams.get("next")));
   }
 
   return (
