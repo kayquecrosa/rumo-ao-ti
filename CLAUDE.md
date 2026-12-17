@@ -60,6 +60,8 @@ Uso pessoal, o custo tem que ser o menor possível.
 6. **Lembretes por push** (regras abaixo)
 7. **Endpoint de status** para o widget do iPhone
 
+**Ideias pausadas (só fazer se eu pedir de novo):** narração das aulas para ouvir em vez de ler (áudio gerado por TTS, tocando com a tela bloqueada). Primeiro vou tentar estudar só lendo.
+
 Fora da versão 1: comunidade, comentários, vários usuários, pagamentos, IA gerando aulas automaticamente, app nativo.
 
 ## Regras de gamificação
