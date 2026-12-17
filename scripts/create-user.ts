@@ -10,7 +10,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { hashPassword } from "better-auth/crypto";
 import { PrismaClient } from "../src/generated/prisma/client";
 
-const MIN_PASSWORD_LENGTH = 12;
+const MIN_PASSWORD_LENGTH = 11;
 
 async function ask(question: string) {
   const rl = createInterface({ input: stdin, output: stdout });

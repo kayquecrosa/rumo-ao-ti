@@ -14,7 +14,7 @@ export const auth = betterAuth({
     enabled: true,
     // Personal app: the only user is created with `npm run user:create`.
     disableSignUp: true,
-    minPasswordLength: 12,
+    minPasswordLength: 11,
   },
   session: {
     expiresIn: 60 * 60 * 24 * 30, // 30 days: stay logged in on the phone

@@ -58,5 +58,5 @@ Each entry records what was decided, the alternatives considered and why.
 
 ## 010. Login hardening
 
-- **Decision:** Public sign-up is disabled, the user is created from the terminal with a hidden password prompt, passwords need 12+ characters, sign-in is limited to 5 attempts per minute per IP, the error message is the same for a wrong email or a wrong password, and the post-login redirect only accepts paths inside the site.
+- **Decision:** Public sign-up is disabled, the user is created from the terminal with a hidden password prompt, passwords need 11+ characters, sign-in is limited to 5 attempts per minute per IP, the error message is the same for a wrong email or a wrong password, and the post-login redirect only accepts paths inside the site.
 - **Why:** Each rule closes a common attack: fake accounts, brute force, user enumeration and open redirects. The password never passes through code, chat or files, only its hash is stored.
