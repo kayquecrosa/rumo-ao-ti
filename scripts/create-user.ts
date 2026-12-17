@@ -27,19 +27,24 @@ function askHidden(question: string): Promise<string> {
     stdin.resume();
     stdin.setEncoding("utf8");
     let value = "";
-    const onData = (char: string) => {
-      if (char === "\r" || char === "\n") {
-        stdin.setRawMode(false);
-        stdin.pause();
-        stdin.off("data", onData);
-        stdout.write("\n");
-        resolve(value);
-      } else if (char === "\u0003") {
-        process.exit(130); // Ctrl+C
-      } else if (char === "\u007f") {
-        value = value.slice(0, -1); // Backspace
-      } else {
-        value += char;
+    // A single "data" event can hold many characters (pasting, fast typing),
+    // so handle the chunk one character at a time.
+    const onData = (chunk: string) => {
+      for (const char of chunk) {
+        if (char === "\r" || char === "\n") {
+          stdin.setRawMode(false);
+          stdin.pause();
+          stdin.off("data", onData);
+          stdout.write("\n");
+          resolve(value);
+          return;
+        } else if (char === "\u0003") {
+          process.exit(130); // Ctrl+C
+        } else if (char === "\u007f" || char === "\b") {
+          value = value.slice(0, -1); // Backspace
+        } else {
+          value += char;
+        }
       }
     };
     stdin.on("data", onData);
