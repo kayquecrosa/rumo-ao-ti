@@ -23,9 +23,8 @@ Por que existe: numa entrevista para UX Design / AI Engineer fiquei em 2º de 6 
 
 ## Idioma
 
-- **Interface do site:** inglês. É portfólio, serve para vagas de fora, e me obriga a aprender os termos no idioma em que são cobrados.
-- **Conteúdo das aulas:** termo técnico em inglês, explicação em português.
-- **Código, commits e README:** inglês.
+- **Interface do site e conteúdo das aulas:** português, para eu entender de verdade. Os **termos técnicos ficam em inglês** (do jeito que são cobrados em entrevista), sempre com a explicação em português ao lado. Exemplo: "design token (uma decisão de design, como uma cor, guardada como variável com nome)".
+- **Código, commits e README:** inglês (é o padrão do mercado e o README é lido por recrutadores).
 
 ## Stack
 
@@ -207,7 +206,7 @@ Ideias de projeto por trilha (usar coisas reais que eu já tenho sempre que poss
 
 Cada etapa só termina com: funcionando, commit feito e deploy no Railway atualizado.
 
-1. **Fundação:** criar o projeto Next.js + TypeScript + Tailwind, subir no GitHub, publicar um "hello world" no Railway. Pronto quando: link público no ar.
+1. **Fundação:** criar o projeto Next.js + TypeScript + Tailwind, subir no GitHub, publicar um "hello world" no Railway e já deixar o site **instalável no celular** (web app manifest + ícone). Pronto quando: link público no ar e o app aparece na tela inicial do iPhone.
 2. **Design system:** tokens, tipografia, componentes base (Button, Card, Input, ProgressBar, Badge) e a página `/design-system`. Pronto quando: claro/escuro funcionando e contraste AA conferido.
 3. **Login + banco:** Postgres no Railway, Prisma, Auth.js com um usuário. Pronto quando: só eu acesso as páginas internas.
 4. **Conteúdo:** estrutura de trilhas/módulos/aulas em MDX. Começar pelo **glossário de UX**. Pronto quando: consigo ler uma aula e ver os termos no glossário.
