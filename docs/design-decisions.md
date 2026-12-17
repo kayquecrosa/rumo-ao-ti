@@ -78,3 +78,15 @@ Each entry records what was decided, the alternatives considered and why.
 - **Decision:** The `web` service sleeps when idle (`sleepApplication`) and is capped at 1 vCPU and 1 GB of memory, set in `.railway/railway.ts`. Background jobs must not keep the app awake.
 - **Alternatives:** Always-on service (instant loads, pays 24 hours a day for a few minutes of daily use).
 - **Why:** This is a personal app used for about 30 to 60 minutes a day. Sleeping trades a few seconds on the first load (cold start) for paying only while it is in use. The ceiling guarantees a bug can never create a large bill.
+
+## 014. Lesson layout: step by step, with a full view
+
+- **Decision:** A lesson is a sequence of short screens (objective, explanation, example, key terms, flashcards, interview exercise) with a fixed "Continuar" button, like a mobile learning app. A "Ver aula inteira" button shows everything on one page for review.
+- **Alternatives:** One long scrolling page (good for review, weak sense of progress); tabs with a bottom sheet (more elements on a small screen).
+- **Why:** Most theory is studied on the phone. One idea per screen keeps focus and gives a sense of progress on every tap, which supports the daily habit. The full view keeps quick review possible.
+
+## 015. Content as MDX files validated at build time
+
+- **Decision:** Tracks, modules and lessons live in `/content/tracks` as YAML and MDX files. Lesson metadata (objective, key terms, exercise) is in the frontmatter and validated with Zod. Folder and file names start with a number that sets the order. Key terms in the text use a `<Term>` component.
+- **Alternatives:** Lessons in the database with an admin screen (more work, content not versioned); a headless CMS (external service and cost).
+- **Why:** Content is versioned in Git and easy to edit. The build fails with a clear message when a lesson is missing a field, uses an em dash, repeats a slug, defines a term twice or references a term that does not exist. Lesson pages are generated at build time, so they load instantly.
