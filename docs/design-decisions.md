@@ -60,3 +60,15 @@ Each entry records what was decided, the alternatives considered and why.
 
 - **Decision:** Public sign-up is disabled, the user is created from the terminal with a hidden password prompt, passwords need 11+ characters, sign-in is limited to 5 attempts per minute per IP, the error message is the same for a wrong email or a wrong password, and the post-login redirect only accepts paths inside the site.
 - **Why:** Each rule closes a common attack: fake accounts, brute force, user enumeration and open redirects. The password never passes through code, chat or files, only its hash is stored.
+
+## 011. Infrastructure as Code and automatic migrations
+
+- **Decision:** Railway service settings live in `.railway/railway.ts`. Before each deploy, Railway runs `prisma migrate deploy`, so the production database always matches the schema. Secrets stay in Railway variables, outside the repository.
+- **Alternatives:** Configure everything by hand in the Railway dashboard; run migrations inside the start command; the older `railway.json` format (deprecated by Railway).
+- **Why:** Infrastructure written as code is versioned, reviewable and reproducible. A pre-deploy migration fails before the new version goes live, so a broken migration never takes the site down.
+
+## 012. Patched transitive dependency with an npm override
+
+- **Decision:** `package.json` forces `effect@3.22.6` (used by the Prisma CLI) through `overrides`.
+- **Alternatives:** `npm audit fix --force`, which would downgrade Prisma to version 6 and break the setup; ignoring the warning.
+- **Why:** Version 3.20.0 has a high severity ReDoS advisory. 3.22.6 is the patched release in the same major version, and Prisma was verified to work with it (validate, generate, migrate status).

@@ -9,6 +9,7 @@ import { db } from "@/lib/db";
  * Reads BETTER_AUTH_SECRET (signs cookies) and BETTER_AUTH_URL from the environment.
  */
 export const auth = betterAuth({
+  baseURL: process.env.BETTER_AUTH_URL,
   database: prismaAdapter(db, { provider: "postgresql" }),
   emailAndPassword: {
     enabled: true,

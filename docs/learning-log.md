@@ -56,3 +56,37 @@ Termos técnicos que apareceram durante a construção. Este arquivo alimenta o 
 - **Server component / client component:** componente que roda só no servidor (mais leve) versus componente que roda no navegador (necessário para interação, marcado com `"use client"`).
 - **localStorage:** pequeno armazenamento do navegador que guarda dados mesmo depois de fechar a aba.
 - **Automated accessibility testing:** verificar acessibilidade com scripts, em vez de só olhar na mão.
+
+## Etapa 3: Login e banco de dados (2026-12-17)
+
+- **Database (banco de dados) relacional:** guarda dados em tabelas ligadas entre si. Aqui, PostgreSQL.
+- **ORM (Object-Relational Mapping):** ferramenta que deixa você ler e gravar no banco com código (TypeScript) em vez de SQL. Aqui, Prisma.
+- **Schema:** a descrição das tabelas, colunas e relações do banco (`prisma/schema.prisma`).
+- **Migration:** arquivo que registra uma mudança no banco, como um "commit" do banco de dados.
+- **Primary key / foreign key:** o id único de uma linha / uma coluna que aponta para o id de outra tabela (ex.: `session.userId`).
+- **Connection pool:** grupo de conexões abertas com o banco, reaproveitadas para não abrir uma nova a cada pedido.
+- **Environment variables (env vars):** configurações e segredos fora do código (`.env.local` no Mac, variáveis no Railway).
+- **Authentication vs authorization:** autenticação é provar quem você é (login). Autorização é o que você pode acessar.
+- **Session:** o "estar logado". O banco guarda a sessão e o navegador guarda só um token.
+- **Cookie httpOnly:** cookie que o JavaScript da página não consegue ler, protegendo o token contra roubo (XSS).
+- **Hash:** transformação de mão única. A senha vira um texto embaralhado que não dá para desfazer. No login, a senha digitada é "hasheada" e comparada.
+- **Salt:** valor aleatório misturado à senha antes do hash, para que senhas iguais gerem hashes diferentes.
+- **Brute force:** tentar muitas senhas até acertar. Defesa: rate limit.
+- **Rate limiting:** limite de tentativas por tempo (aqui, 5 logins por minuto). Resposta ao exceder: HTTP 429.
+- **User enumeration:** descobrir quais emails têm conta pelas mensagens de erro. Defesa: mesma mensagem para email ou senha errados.
+- **Open redirect:** falha em que um link do seu site redireciona para um site malicioso. Defesa: só aceitar caminhos internos.
+- **Deny by default:** tudo é bloqueado, exceto o que foi liberado de propósito.
+- **Defense in depth:** várias camadas de proteção, para que uma falha não abra tudo.
+- **Data Access Layer (DAL):** um lugar central que verifica a sessão e acessa os dados com segurança.
+- **Proxy (antigo middleware):** código do Next.js que roda antes de cada página e pode redirecionar.
+- **API route / catch-all route:** endereço do servidor que responde com dados. `[...all]` captura qualquer caminho.
+- **Suspense / streaming:** a página aparece na hora e as partes que dependem de dados chegam em seguida.
+- **Partial Prerendering:** a "moldura" da página é gerada antes, e só o pedaço dinâmico é gerado na hora.
+- **Private network:** rede interna do Railway, em que o app fala com o banco sem passar pela internet.
+- **Infrastructure as Code (IaC):** configuração de servidores escrita em código e versionada no Git.
+- **Pre-deploy command:** comando que roda antes de publicar uma versão nova (aqui, as migrations).
+- **Supply chain attack:** ataque por um pacote de terceiros comprometido. O npm agora bloqueia scripts de instalação por padrão.
+- **Typosquatting:** pacote malicioso com nome parecido com um famoso. Por isso conferimos quem publica cada pacote.
+- **Vulnerability advisory / CVE:** aviso público de falha de segurança numa versão de um pacote.
+- **ReDoS (Regular expression Denial of Service):** travar um programa com um texto que faz uma regex demorar demais.
+- **npm override:** forçar a versão de uma dependência indireta (a dependência de uma dependência).
