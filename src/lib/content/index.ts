@@ -33,7 +33,17 @@ export type Lesson = LessonMeta & {
   moduleSlug: string;
   /** Path used to import the MDX body, relative to content/tracks, without .mdx */
   contentPath: string;
+  /** Titles of the <Step> blocks in the body, in order. */
+  steps: string[];
 };
+
+/** Screens every lesson has, around the steps written in the MDX body. */
+export const FIXED_STEPS = {
+  objective: "Objetivo",
+  terms: "Termos-chave",
+  flashcards: "Flashcards",
+  exercise: "Exercício",
+} as const;
 
 export type Module = ModuleMeta & { slug: string; order: number; lessons: Lesson[] };
 export type Track = TrackMeta & { slug: string; modules: Module[] };
@@ -82,6 +92,14 @@ function loadLessons(trackSlug: string, moduleDir: string, moduleSlug: string, f
       const { order, slug } = ordered(fileName.replace(/\.mdx$/, ""), file);
       const { data, body } = splitFrontmatter(readFileSync(file, "utf8"), file);
       const meta = validate(lessonSchema, data, file);
+      const relative = path.relative(process.cwd(), file);
+      const steps = [...body.matchAll(/<Step\s+title="([^"]+)"/g)].map((match) => match[1].trim());
+      if (steps.length === 0) throw new Error(`Lesson has no <Step> blocks: ${relative}`);
+      const reserved = Object.values(FIXED_STEPS) as string[];
+      for (const [index, title] of steps.entries()) {
+        if (steps.indexOf(title) !== index) throw new Error(`Step "${title}" appears twice in ${relative}`);
+        if (reserved.includes(title)) throw new Error(`Step title "${title}" is reserved in ${relative}`);
+      }
       return {
         ...meta,
         slug,
@@ -89,6 +107,7 @@ function loadLessons(trackSlug: string, moduleDir: string, moduleSlug: string, f
         trackSlug,
         moduleSlug,
         contentPath: `${folderPath}/${fileName.replace(/\.mdx$/, "")}`,
+        steps,
         body,
         file,
       };
