@@ -49,3 +49,14 @@ Each entry records what was decided, the alternatives considered and why.
 - **Decision:** Better Auth with email and password, a single user, and public sign-up disabled.
 - **Alternatives:** Auth.js v5 (the original plan); a hand-written session with bcrypt and a signed cookie.
 - **Why:** Auth.js v5 is still in beta and, since its team joined Better Auth in 2025, only receives security fixes. Better Auth is actively maintained, recommended by the Auth.js team for new projects, and ships password hashing, sessions and a Prisma adapter. Writing auth by hand teaches a lot, but security mistakes are easy to make and hard to notice.
+
+## 009. Route protection: deny by default, checked twice
+
+- **Decision:** `src/proxy.ts` sends every request without a session cookie to `/login`, except an explicit list of public paths. Protected pages also call `requireUser()`, which validates the session in the database.
+- **Alternatives:** Protect only a list of private paths (allow by default); check only in the proxy.
+- **Why:** With deny by default, a new page is private unless someone decides otherwise, so forgetting a rule fails safe. The proxy check is fast but only sees that a cookie exists. The real validation lives in one Data Access Layer function, so the security rule is in one place (defense in depth).
+
+## 010. Login hardening
+
+- **Decision:** Public sign-up is disabled, the user is created from the terminal with a hidden password prompt, passwords need 12+ characters, sign-in is limited to 5 attempts per minute per IP, the error message is the same for a wrong email or a wrong password, and the post-login redirect only accepts paths inside the site.
+- **Why:** Each rule closes a common attack: fake accounts, brute force, user enumeration and open redirects. The password never passes through code, chat or files, only its hash is stored.
