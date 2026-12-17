@@ -13,9 +13,12 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-on-accent: var(--on-accent);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-on-accent-subtle: var(--on-accent-subtle);
   --color-streak: var(--streak);
   --color-success: var(--success);
   --color-success-subtle: var(--success-subtle);
