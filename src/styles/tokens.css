@@ -1,0 +1,122 @@
+/*
+ * Design tokens for Rumo ao TI.
+ *
+ * Two layers:
+ * 1. Primitive tokens: the raw palette. They say WHAT a value is.
+ * 2. Semantic tokens: the role of a value. They say WHAT IT IS FOR.
+ *
+ * Components only use semantic tokens. Dark mode swaps semantic tokens,
+ * so components never need to know which theme is active.
+ * Every text/background pair is checked against WCAG AA (4.5:1).
+ */
+
+:root {
+  /* ---------- Primitive: color ---------- */
+  --stone-50: #fafaf9;
+  --stone-200: #e7e5e4;
+  --stone-400: #a8a29e;
+  --stone-600: #57534e;
+  --stone-800: #292524;
+  --stone-900: #1c1917;
+  --stone-950: #0c0a09;
+  --cream-50: #fffbf5;
+  --white: #ffffff;
+
+  --orange-400: #fb923c;
+  --orange-700: #c2410c;
+  --orange-800: #9a3412;
+
+  --green-100: #dcfce7;
+  --green-400: #4ade80;
+  --green-700: #15803d;
+  --green-950: #052e16;
+
+  --red-100: #fee2e2;
+  --red-400: #f87171;
+  --red-700: #b91c1c;
+  --red-950: #450a0a;
+
+  /* ---------- Primitive: typography (Major Third scale, ratio 1.25) ---------- */
+  --font-size-xs: 0.75rem;   /* 12px */
+  --font-size-sm: 0.875rem;  /* 14px */
+  --font-size-md: 1rem;      /* 16px, body */
+  --font-size-lg: 1.25rem;   /* 20px */
+  --font-size-xl: 1.5625rem; /* 25px */
+  --font-size-2xl: 1.953rem; /* 31px */
+  --font-size-3xl: 2.441rem; /* 39px */
+
+  /* ---------- Primitive: spacing (4px grid) ---------- */
+  --space-unit: 0.25rem; /* 4px. Tailwind multiplies it: p-4 = 16px */
+
+  /* ---------- Primitive: radius ---------- */
+  --rounded-sm: 0.375rem; /* 6px: badges, small controls */
+  --rounded-md: 0.625rem; /* 10px: buttons, inputs */
+  --rounded-lg: 1rem;     /* 16px: cards */
+  --rounded-full: 9999px; /* pills, progress bars */
+
+  /* ---------- Primitive: shadow ---------- */
+  --elevation-sm: 0 1px 2px rgb(28 25 23 / 0.06);
+  --elevation-md: 0 4px 12px rgb(28 25 23 / 0.08);
+
+  /* ---------- Semantic: light theme (default) ---------- */
+  color-scheme: light;
+  --background: var(--cream-50);
+  --surface: var(--white);
+  --foreground: var(--stone-900);
+  --muted: var(--stone-600);
+  --border: var(--stone-200);
+  --accent: var(--orange-700);
+  --accent-hover: var(--orange-800);
+  --on-accent: var(--white);
+  --streak: var(--orange-700);
+  --success: var(--green-700);
+  --success-subtle: var(--green-100);
+  --danger: var(--red-700);
+  --danger-subtle: var(--red-100);
+  --focus-ring: var(--orange-700);
+}
+
+/* ---------- Semantic: dark theme ---------- */
+/* Follows the system setting, unless the user forces light with data-theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --background: var(--stone-950);
+    --surface: var(--stone-900);
+    --foreground: var(--stone-50);
+    --muted: var(--stone-400);
+    --border: var(--stone-800);
+    --accent: var(--orange-400);
+    --accent-hover: #fdba74;
+    --on-accent: var(--stone-950);
+    --streak: var(--orange-400);
+    --success: var(--green-400);
+    --success-subtle: var(--green-950);
+    --danger: var(--red-400);
+    --danger-subtle: var(--red-950);
+    --focus-ring: var(--orange-400);
+    --elevation-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --elevation-md: 0 4px 12px rgb(0 0 0 / 0.5);
+  }
+}
+
+/* Manual override, used later by a theme toggle. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: var(--stone-950);
+  --surface: var(--stone-900);
+  --foreground: var(--stone-50);
+  --muted: var(--stone-400);
+  --border: var(--stone-800);
+  --accent: var(--orange-400);
+  --accent-hover: #fdba74;
+  --on-accent: var(--stone-950);
+  --streak: var(--orange-400);
+  --success: var(--green-400);
+  --success-subtle: var(--green-950);
+  --danger: var(--red-400);
+  --danger-subtle: var(--red-950);
+  --focus-ring: var(--orange-400);
+  --elevation-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --elevation-md: 0 4px 12px rgb(0 0 0 / 0.5);
+}

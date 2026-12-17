@@ -13,3 +13,21 @@ Each entry records what was decided, the alternatives considered and why.
 - **Decision:** The site ships with a web app manifest and icon in the first stage, so it can be added to the iPhone home screen.
 - **Alternatives:** Native app (out of scope for v1); adding the manifest only in the push notifications stage.
 - **Why:** Daily study happens on the phone, and the home screen widget plus Web Push on iOS require the site to be installed.
+
+## 003. Color palette: "Energia" (warm orange accent)
+
+- **Decision:** Brand accent is orange (`#c2410c` in light mode, `#fb923c` in dark mode) on warm neutral backgrounds (stone and cream). Success (green) and danger (red) are fixed semantic colors.
+- **Alternatives:** "Foco" (indigo accent, calm and corporate); "Terminal" (teal accent, technical, close to the success green).
+- **Why:** The product's core job is building a daily habit. A warm, energetic accent ties the brand to the streak flame, the main motivation mechanic. All text and background pairs pass WCAG AA (lowest pair: success badge in light mode, 4.6:1).
+
+## 004. Typeface: Inter
+
+- **Decision:** Inter for all UI text, loaded with `next/font` (self-hosted, no layout shift).
+- **Alternatives:** Geist (modern, already installed); Plus Jakarta Sans (rounded, friendlier).
+- **Why:** Inter was designed for screens and stays readable at small sizes, which matters on a phone. It has tabular numbers for XP, minutes and streak counts, and it is the industry default, so the focus stays on content.
+
+## 005. Two-layer token architecture
+
+- **Decision:** Tokens live in `src/styles/tokens.css` in two layers: primitive tokens (raw values, like `--orange-700`) and semantic tokens (roles, like `--accent`). Tailwind only exposes the semantic layer, and its default palette is removed.
+- **Alternatives:** Use Tailwind's default palette directly (`bg-orange-700`); a single layer of tokens.
+- **Why:** Components describe intent, not raw values. Dark mode is a swap of semantic tokens, with no `dark:` classes in components. Removing the default palette makes it impossible to use an off-system color by accident.
