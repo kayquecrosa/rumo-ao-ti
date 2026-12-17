@@ -9,6 +9,13 @@ export default defineRailway(() => {
     build: { buildEnvironment: "V3", builder: "RAILPACK" },
     // Uses the project's pinned Prisma, never a version downloaded on the fly.
     preDeploy: "npm run db:deploy",
+    deploy: {
+      // Serverless: the app sleeps after a few idle minutes and wakes on the
+      // next request (the first load takes a few seconds). Saves credits.
+      sleepApplication: true,
+      // Hard ceiling so a bug can never run up a large bill.
+      limitOverride: { containers: { cpu: 1, memoryBytes: 1024 * 1024 * 1024 } },
+    },
     replicas: { "ams": 1 },
   });
 

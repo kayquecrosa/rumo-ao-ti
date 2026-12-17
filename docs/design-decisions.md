@@ -72,3 +72,9 @@ Each entry records what was decided, the alternatives considered and why.
 - **Decision:** `package.json` forces `effect@3.22.6` (used by the Prisma CLI) through `overrides`.
 - **Alternatives:** `npm audit fix --force`, which would downgrade Prisma to version 6 and break the setup; ignoring the warning.
 - **Why:** Version 3.20.0 has a high severity ReDoS advisory. 3.22.6 is the patched release in the same major version, and Prisma was verified to work with it (validate, generate, migrate status).
+
+## 013. Cost control: serverless app with a resource ceiling
+
+- **Decision:** The `web` service sleeps when idle (`sleepApplication`) and is capped at 1 vCPU and 1 GB of memory, set in `.railway/railway.ts`. Background jobs must not keep the app awake.
+- **Alternatives:** Always-on service (instant loads, pays 24 hours a day for a few minutes of daily use).
+- **Why:** This is a personal app used for about 30 to 60 minutes a day. Sleeping trades a few seconds on the first load (cold start) for paying only while it is in use. The ceiling guarantees a bug can never create a large bill.

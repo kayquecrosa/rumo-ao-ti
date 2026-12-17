@@ -2,7 +2,7 @@
 
 ## Objetivo do projeto
 
-Plataforma de estudos pessoal para eu (Kayque) migrar de carreira para **Design Engineer / UX Design** e **AI Engineer**, com um módulo básico de **Cybersecurity**.
+Plataforma de estudos pessoal para eu (Kayque) migrar de carreira para **Design Engineer / UX Design** e **AI Engineer**, com uma trilha de **automação com n8n** e um módulo básico de **Cybersecurity**.
 
 O projeto tem dois objetivos, nesta ordem:
 
@@ -40,6 +40,14 @@ Por que existe: numa entrevista para UX Design / AI Engineer fiquei em 2º de 6 
 | Correção de exercícios | API da Anthropic (Claude), chave em `ANTHROPIC_API_KEY` | Corrige respostas abertas como um entrevistador |
 | Notificações | Web Push (PWA) | O iPhone recebe push de site instalado na tela inicial (iOS 16.4+) |
 | Repositório | GitHub, público | Recrutador consegue ver o código |
+
+## Custo (Railway)
+
+Uso pessoal, o custo tem que ser o menor possível.
+- O serviço `web` usa **sleepApplication** (serverless): dorme depois de alguns minutos sem visitas e acorda na próxima. Configurado em `.railway/railway.ts`, com teto de 1 vCPU e 1 GB.
+- Nada pode acordar o app sem necessidade. Antes de criar cron, polling ou chamada automática, avaliar o impacto no custo e me avisar.
+- O cron dos lembretes (etapa 7) deve rodar como serviço de **cron** separado (só cobra enquanto roda), sem manter o app acordado.
+- Ferramentas de prática (como o n8n) rodam localmente, não no Railway.
 
 ## Escopo da versão 1 (nada além disso)
 
@@ -158,7 +166,18 @@ Cada aula tem: objetivo, explicação curta, exemplo prático, **termos-chave** 
 - Avaliação de resultados (evals) e alucinação
 - UX de produtos com IA
 
-### 4. Cybersecurity básico
+### 4. Automação com n8n
+Muito pedido em vagas de AI Engineer e de operações. Vem depois de AI Engineering porque os agentes no n8n usam os mesmos conceitos (LLM, tools, RAG).
+- O que é automação de workflows e por que empresas usam: no-code, low-code, iPaaS (comparar com Zapier e Make)
+- Conceitos base: workflow, node, trigger, action, execution, credentials
+- APIs e webhooks: HTTP Request node, JSON, métodos HTTP, autenticação (API key, OAuth)
+- Dados entre nodes: expressions, mapeamento de campos, Code node
+- Lógica e confiabilidade: IF, Switch, Merge, Loop, tratamento de erros, retries, idempotência
+- Agentes de IA no n8n: AI Agent node, chat model, memory, tools, RAG com vector store
+- Hospedagem e segurança: n8n Cloud vs self-hosted, onde ficam as credenciais
+- Prática sem custo: rodar o n8n localmente (`npx n8n`) em vez de subir no Railway
+
+### 5. Cybersecurity básico
 - Tríade CIA, autenticação vs autorização, MFA
 - Phishing e engenharia social
 - Senhas, hashing e criptografia (conceitos)
@@ -185,6 +204,7 @@ Ideias de projeto por trilha (usar coisas reais que eu já tenho sempre que poss
 - **UX:** teste de usabilidade com um usuário real num app meu (por exemplo o Reformo), relatório de problemas e redesign do fluxo.
 - **Design Engineering:** biblioteca de componentes acessíveis com tokens, documentada; ou recriar uma tela real com qualidade de produção (responsiva, estados, AA).
 - **AI Engineering:** uma feature com IA dentro desta plataforma, como um tutor que responde dúvidas usando o conteúdo das aulas (RAG).
+- **n8n:** um workflow que resolve um problema real do meu trabalho com vídeo (por exemplo, organizar contatos de clientes ou responder mensagens com um agente de IA), com tratamento de erros e documentação.
 - **Cybersecurity:** auditoria de segurança desta plataforma usando o OWASP Top 10: achar problemas, corrigir e documentar.
 
 ### Página de certificações (checklist)
