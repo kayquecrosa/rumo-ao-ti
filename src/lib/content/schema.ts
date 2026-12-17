@@ -27,6 +27,8 @@ export const moduleSchema = z.object({
 export const termSchema = z.object({
   /** The term as used in interviews, in English. */
   term: text,
+  /** Other names, usually in Portuguese, so the glossary search finds the term. */
+  aliases: z.array(text).optional(),
   /** One or two sentences in Portuguese. Shown when the term is tapped. */
   definition: text,
   /** Why it exists: the problem it solves. */

@@ -1,5 +1,17 @@
 import { useId, type ReactNode } from "react";
 import type { DiagramId } from "@/lib/content/diagram-ids";
+import {
+  AbTest,
+  AffordanceDoor,
+  FidelitySpectrum,
+  FiveUsersCurve,
+  JourneyMap,
+  MvpEvolution,
+  NielsenHeuristics,
+  PersonaCard,
+  SiteMap,
+  WireframeSketch,
+} from "./more";
 
 /*
  * Lesson diagrams drawn in SVG with design tokens, so they follow light
@@ -134,6 +146,16 @@ const diagrams: Record<DiagramId, () => ReactNode> = {
   "ux-vs-ui": UxVsUi,
   "design-thinking": DesignThinking,
   "double-diamond": DoubleDiamond,
+  "persona-card": PersonaCard,
+  "journey-map": JourneyMap,
+  "site-map": SiteMap,
+  "wireframe-sketch": WireframeSketch,
+  "fidelity-spectrum": FidelitySpectrum,
+  "five-users-curve": FiveUsersCurve,
+  "nielsen-heuristics": NielsenHeuristics,
+  "affordance-door": AffordanceDoor,
+  "mvp-evolution": MvpEvolution,
+  "ab-test": AbTest,
 };
 
 export function Diagram({ id }: { id: DiagramId }) {

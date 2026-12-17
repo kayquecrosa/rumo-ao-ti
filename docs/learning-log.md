@@ -90,3 +90,21 @@ Termos técnicos que apareceram durante a construção. Este arquivo alimenta o 
 - **Vulnerability advisory / CVE:** aviso público de falha de segurança numa versão de um pacote.
 - **ReDoS (Regular expression Denial of Service):** travar um programa com um texto que faz uma regex demorar demais.
 - **npm override:** forçar a versão de uma dependência indireta (a dependência de uma dependência).
+
+## Etapa 4: Conteúdo (2026-12-17)
+
+- **MDX:** Markdown que aceita componentes React no meio do texto, como `<Term>` e `<Step>`.
+- **Frontmatter:** bloco YAML no topo de um arquivo, entre `---`, com os dados da página (título, objetivo, termos).
+- **YAML:** formato de texto para dados, baseado em indentação. Cuidado com aspas e com dois pontos seguidos de espaço.
+- **Schema validation:** conferir se os dados seguem um formato obrigatório. Aqui com Zod, e o build falha se algo estiver errado.
+- **Static generation (SSG):** gerar as páginas no build, para que abram instantaneamente.
+- **Route group:** pasta entre parênteses no Next.js, como `(app)`, que agrupa páginas num layout comum sem mudar o endereço.
+- **Prefetch:** o Next carrega de antemão as páginas dos links visíveis. Pode guardar uma resposta antiga, como aconteceu com o login.
+- **Client router cache:** memória das páginas já visitadas no navegador. Depois de login ou logout, uma recarga completa limpa essa memória.
+- **Progressive disclosure:** mostrar a informação extra só quando a pessoa pede, como a definição ao tocar num termo.
+- **Focus management:** mover o foco do teclado para o lugar certo, por exemplo para o título da nova tela, para quem usa leitor de tela.
+- **SVG:** formato de imagem feito de código, que fica nítido em qualquer tamanho e pode usar as cores do design system.
+- **Text alternative:** descrição de uma imagem para leitores de tela. Nos diagramas, `<title>` e `<desc>`.
+- **Chrome DevTools Protocol (CDP):** forma de controlar o Chrome por código, usada aqui para testar cliques e tirar prints automaticamente.
+- **Search ranking:** ordenar os resultados da busca pelo que é mais relevante primeiro.
+- **Alias:** outro nome para a mesma coisa, como "protótipo" para "prototype".

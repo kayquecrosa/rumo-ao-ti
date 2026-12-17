@@ -107,3 +107,9 @@ Each entry records what was decided, the alternatives considered and why.
 - **Decision:** After a successful sign in or sign out, the app navigates with `window.location.assign` instead of the client router.
 - **Alternatives:** `router.replace` plus `router.refresh` (the Next.js default for in-app navigation).
 - **Why:** A real bug on the phone: the home page prefetched `/dashboard` before login and cached the redirect to `/login`. After signing in, the client router reused that cached redirect and the user was stuck on the login screen with a spinning button. A full page load always asks the server again with the new session cookie. On sign out, it also clears private pages from the client cache. The lint rule against this is disabled on that line with the reason.
+
+## 019. Glossary with search in Portuguese and English
+
+- **Decision:** `/glossario` lists every key term with a search that ignores accents and case. Each term can have `aliases` (usually its Portuguese name). Matches in the name or alias come first, then the definition, then the full explanation. "Ver mais" uses the native `<details>` element.
+- **Alternatives:** Search only the English term (fails for "protótipo"); a search library with fuzzy matching (extra dependency for 19 terms).
+- **Why:** The learner thinks in Portuguese and is learning the English terms, so the search must work in both. A browser test showed that searching "prototipo" did not return "prototype" first, which led to aliases and ranking. `<details>` is accessible by keyboard and screen reader without extra code.

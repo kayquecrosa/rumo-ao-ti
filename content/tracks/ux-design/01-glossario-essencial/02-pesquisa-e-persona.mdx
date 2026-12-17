@@ -1,0 +1,104 @@
+---
+title: Pesquisa com usuários e persona
+objective: Explicar o que é user research, como uma persona nasce dessa pesquisa e como pain points guiam as decisões de design.
+minutes: 15
+terms:
+  - term: user research
+    aliases: ["pesquisa com usuários", "pesquisa de usuário"]
+    definition: >-
+      Pesquisa com pessoas reais para entender quem elas são, o que precisam, como fazem as coisas hoje e onde têm dificuldade.
+    why: >-
+      Sem pesquisa, o time projeta para si mesmo e acredita que todo mundo pensa igual a ele. A pesquisa substitui opinião por evidência,
+      diminui o risco de construir algo que ninguém quer e dá argumentos para defender decisões com dados, e não com gosto pessoal.
+    when: >-
+      Principalmente no começo (fase de discover), antes de desenhar qualquer tela. Mas ela continua em todo o projeto, por exemplo
+      ao testar protótipos ou ao investigar por que uma funcionalidade não está sendo usada.
+    how:
+      - Defina a pergunta que você quer responder, por exemplo "como mestres de obra registram o dia hoje?".
+      - Escolha o método. Entrevista e observação mostram o porquê (qualitativo). Questionário e dados de uso mostram o quanto (quantitativo).
+      - Converse com 5 a 8 pessoas do público certo, com perguntas abertas, sem induzir a resposta.
+      - Organize o que ouviu em padrões, agrupando frases parecidas (síntese ou affinity map).
+      - Transforme os padrões em decisões e compartilhe com o time.
+    example:
+      context: App de diário de obra
+      story: >-
+        Antes de desenhar o app, a equipe entrevistou 6 arquitetas e acompanhou 3 mestres de obra durante um dia. Descobriu que o
+        registro era feito por foto no WhatsApp e se perdia no meio das conversas. Ninguém tinha pedido "um app de diário de obra".
+        O que as pessoas queriam era achar a foto certa depois. A pesquisa mudou o foco do produto de "registrar" para "encontrar".
+    source:
+      name: Nielsen Norman Group, guia de métodos de pesquisa em UX
+      url: https://www.nngroup.com/articles/which-ux-research-methods/
+  - term: persona
+    definition: >-
+      Um personagem fictício, construído a partir de dados reais de pesquisa, que representa um grupo de usuários com objetivos,
+      contexto e dores parecidos.
+    why: >-
+      É difícil decidir pensando em "todos os usuários". A persona dá um rosto ao público e ajuda o time a fazer perguntas concretas,
+      como "a Ana conseguiria fazer isso com uma mão só, no sol?". Ela também alinha todo mundo sobre para quem o produto é, e para quem não é.
+    when: >-
+      Logo depois da pesquisa, para resumir o que você aprendeu. Depois ela é usada durante todo o projeto, para priorizar
+      funcionalidades e avaliar se uma solução faz sentido.
+    how:
+      - Parta da pesquisa. Persona sem pesquisa é estereótipo, não persona.
+      - Agrupe as pessoas entrevistadas por objetivos e comportamentos parecidos, e não por idade ou gênero.
+      - Escreva para cada grupo o objetivo principal, as dores (pain points), o contexto de uso e uma frase real dita na pesquisa.
+      - Dê nome e uma imagem simples, para o time lembrar dela.
+      - Revise a persona quando novas pesquisas mostrarem mudanças.
+    example:
+      context: App de diário de obra
+      story: >-
+        Com a pesquisa, a equipe criou a persona "Ana, 34, arquiteta". Objetivo, acompanhar várias obras sem ir a todas todo dia.
+        Dor, perder fotos e informações no WhatsApp. Contexto, usa o celular no carro entre uma obra e outra. Quando alguém sugeriu
+        um painel cheio de gráficos, a pergunta foi "isso ajuda a Ana a achar a foto de ontem em 10 segundos?". A ideia foi adiada.
+    diagram: persona-card
+    source:
+      name: Alan Cooper, livro The Inmates Are Running the Asylum (1999), onde as personas foram popularizadas
+  - term: pain point
+    aliases: ["dor", "ponto de dor"]
+    definition: >-
+      Um problema, frustração ou dificuldade que a pessoa enfrenta ao tentar fazer algo. É o que mais incomoda na experiência atual.
+    why: >-
+      Pain points mostram onde está o valor. Um produto que resolve uma dor real tem motivo para ser usado. Eles também ajudam a
+      priorizar, porque nem toda dor tem o mesmo peso, e o time precisa escolher qual resolver primeiro.
+    when: >-
+      Eles aparecem na pesquisa, entram na persona e no user journey map, e depois viram critério para priorizar o que construir.
+    how:
+      - Na pesquisa, preste atenção em reclamações, gambiarras e atalhos que as pessoas inventaram.
+      - Escreva cada dor do ponto de vista do usuário, por exemplo "não consigo achar a foto de ontem".
+      - Avalie cada dor por frequência (acontece sempre?) e impacto (atrapalha muito?).
+      - Escolha as dores mais frequentes e de maior impacto para resolver primeiro.
+    example:
+      context: Delivery de comida
+      story: >-
+        Numa pesquisa com clientes de um app de delivery, três dores apareceram. Taxa de entrega alta, falta de opções saudáveis e
+        não saber onde o pedido está. A terceira era a mais frequente e gerava mais ligações para o suporte. O time priorizou o
+        rastreio do pedido em tempo real, e os chamados de "cadê meu pedido?" caíram.
+    source:
+      name: Termo usado em pesquisa de usuários e em estratégia de produto (Nielsen Norman Group)
+exercise:
+  question: "O que é uma persona e por que ela precisa vir de user research? Dê um exemplo."
+  mustMention: ["persona", "user research", "pain point"]
+  rubric: >-
+    Uma resposta correta explica que a persona é um personagem fictício que representa um grupo real de usuários, construído a
+    partir de dados de pesquisa (entrevistas, observação), e não da imaginação do time. Explica que sem pesquisa a persona vira
+    estereótipo. Cita objetivo, contexto e pain points como partes da persona e dá um exemplo concreto de como ela ajudou a tomar
+    uma decisão de design.
+---
+
+<Step title="Introdução">
+
+Na aula anterior você viu que a UX começa entendendo as pessoas. Mas **como** se entende uma pessoa? Perguntando, observando e organizando o que se aprendeu.
+
+Esse trabalho tem nome: <Term>user research</Term>. Dele saem duas ferramentas que aparecem em quase toda entrevista de UX: a <Term>persona</Term> e os <Term id="pain point">pain points</Term>.
+
+Uma pergunta clássica de recrutador: **"como você sabe que o problema que resolveu era real?"**. A resposta boa sempre passa por pesquisa.
+
+</Step>
+
+<Step title="A ideia central">
+
+Pense num médico. Antes de receitar um remédio, ele pergunta o que você sente, examina e pede exames. Receitar sem examinar seria chute.
+
+No design é igual. A **pesquisa** é o exame. Os **pain points** são os sintomas. A **persona** é o resumo do paciente, para o time inteiro lembrar para quem está desenhando.
+
+</Step>

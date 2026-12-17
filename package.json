@@ -13,7 +13,8 @@
     "db:studio": "prisma studio",
     "user:create": "tsx --env-file=.env.local scripts/create-user.ts",
     "db:deploy": "prisma migrate deploy",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "check:content": "NODE_OPTIONS=--conditions=react-server tsx scripts/check-content.mts"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

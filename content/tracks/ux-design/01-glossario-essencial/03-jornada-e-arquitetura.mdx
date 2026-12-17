@@ -1,0 +1,87 @@
+---
+title: Jornada do usuário e arquitetura de informação
+objective: Explicar a diferença entre user journey map e information architecture e saber em que momento usar cada um.
+minutes: 14
+terms:
+  - term: user journey map
+    aliases: ["jornada do usuário", "mapa de jornada"]
+    definition: >-
+      Um mapa visual das etapas que uma pessoa percorre para alcançar um objetivo, mostrando o que ela faz, sente e pensa em cada
+      etapa, e onde estão os pain points.
+    why: >-
+      Os times costumam enxergar só a parte do produto pela qual são responsáveis. O journey map mostra a experiência inteira, do
+      ponto de vista do usuário, inclusive o que acontece fora da tela, como um email, uma ligação ou a espera. Assim fica claro
+      em que etapa a experiência quebra e onde vale mais a pena investir.
+    when: >-
+      Depois da pesquisa, para organizar o que se aprendeu numa linha do tempo. Também é muito útil para alinhar áreas diferentes
+      (design, produto, atendimento, marketing) sobre onde estão os problemas.
+    how:
+      - Escolha uma persona e um objetivo, por exemplo "Ana quer contratar uma reforma".
+      - Liste as etapas na ordem em que acontecem, como descobrir, comparar, contratar, acompanhar e finalizar.
+      - Para cada etapa, anote o que a pessoa faz, em que canal (touchpoint), o que pensa e como se sente.
+      - Desenhe a curva de emoção e marque os pontos mais baixos, que são os pain points.
+      - Escolha as oportunidades de melhoria e defina quem do time cuida de cada uma.
+    example:
+      context: Matrícula numa academia
+      story: >-
+        O time de uma rede de academias achava que o problema estava no app. O journey map mostrou que a experiência era boa no app,
+        mas despencava na etapa de pagamento, feita só no balcão e com fila, e de novo no primeiro treino, quando ninguém explicava
+        os aparelhos. Duas melhorias saíram do mapa, pagamento pelo app e um treino de boas-vindas. Nenhuma das duas era "mudar uma tela".
+    diagram: journey-map
+    source:
+      name: Nielsen Norman Group, artigo Journey Mapping 101
+      url: https://www.nngroup.com/articles/journey-mapping-101/
+  - term: information architecture
+    aliases: ["arquitetura de informação", "IA"]
+    definition: >-
+      A organização, a estrutura e os nomes do conteúdo de um produto, para que as pessoas encontrem o que procuram e entendam onde estão.
+      Em inglês se fala também IA.
+    why: >-
+      Se o conteúdo está bem feito mas mal organizado, as pessoas não acham o que precisam e concluem que ele não existe. Uma boa
+      information architecture faz o menu, as categorias e os nomes fazerem sentido para quem usa, e não para a estrutura interna da empresa.
+    when: >-
+      Antes de desenhar as telas, quando você decide quais páginas existem e como elas se conectam. E sempre que o produto cresce e o
+      menu começa a ficar confuso.
+    how:
+      - Liste todo o conteúdo e todas as funções do produto (inventário de conteúdo).
+      - Faça um card sorting, pedindo para pessoas reais agruparem os itens e darem nomes aos grupos.
+      - Desenhe a estrutura em árvore (sitemap), com as páginas principais e as subpáginas.
+      - Use nomes que o usuário usa, e não os termos internos da empresa.
+      - Teste se as pessoas acham os itens na estrutura (tree testing) antes de desenhar as telas.
+    example:
+      context: Site de uma prefeitura
+      story: >-
+        O site organizava os serviços por secretaria, como "Secretaria de Finanças", porque era assim que a prefeitura funcionava por
+        dentro. Ninguém sabia que a segunda via do IPTU ficava lá. Depois de um card sorting com moradores, os serviços foram
+        reorganizados por necessidade, como "Impostos e taxas" e "Saúde". As buscas por "IPTU" no Google, que antes levavam a sites de
+        terceiros, passaram a cair no site oficial.
+    diagram: site-map
+    source:
+      name: Louis Rosenfeld e Peter Morville, livro Information Architecture for the World Wide Web (1998)
+exercise:
+  question: "Qual é a diferença entre user journey map e information architecture? Em que momento você usaria cada um?"
+  mustMention: ["user journey map", "information architecture", "pain point"]
+  rubric: >-
+    Uma resposta correta explica que o user journey map mostra a experiência ao longo do tempo, com etapas, ações, emoções e pain
+    points, inclusive fora da tela, enquanto a information architecture organiza o conteúdo e a navegação do produto (estrutura,
+    categorias e nomes) para que as pessoas encontrem as coisas. Diz que o journey map ajuda a descobrir onde a experiência quebra e
+    a IA ajuda a definir a estrutura antes das telas, e dá um exemplo de cada.
+---
+
+<Step title="Introdução">
+
+Depois da pesquisa, você tem muita informação na mão: frases, dores, comportamentos. Esta aula mostra duas formas de organizar isso.
+
+O <Term>user journey map</Term> organiza a **experiência no tempo**: o que a pessoa vive, etapa por etapa.
+
+A <Term>information architecture</Term> organiza o **conteúdo no espaço**: onde cada coisa fica no produto e com que nome.
+
+</Step>
+
+<Step title="A ideia central">
+
+Pense numa viagem de avião. O **journey map** é a viagem inteira: comprar a passagem, fazer check-in, passar pela segurança, esperar, embarcar, pegar a mala. Cada etapa tem um momento bom ou ruim.
+
+A **information architecture** é a sinalização do aeroporto: as placas, os nomes dos portões, onde fica cada coisa. Se as placas forem confusas, você se perde, mesmo que o aeroporto seja lindo.
+
+</Step>

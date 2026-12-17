@@ -1,0 +1,91 @@
+---
+title: Testando a usabilidade
+objective: Explicar como fazer um usability testing e uma heuristic evaluation, e quando escolher cada um.
+minutes: 15
+terms:
+  - term: usability testing
+    aliases: ["teste de usabilidade"]
+    definition: >-
+      Um teste em que pessoas reais tentam fazer tarefas no produto ou num protótipo enquanto você observa, para descobrir onde
+      elas travam, erram ou se confundem.
+    why: >-
+      Quem desenha o produto conhece tudo de cor e não enxerga mais os problemas. Ver uma pessoa de fora usando revela coisas que
+      nenhuma reunião revela. E não precisa de muita gente. A pesquisa de Jakob Nielsen mostra que 5 pessoas já encontram cerca de
+      85% dos problemas de usabilidade.
+    when: >-
+      Em qualquer fase em que exista algo para testar, do protótipo em papel ao produto lançado. O ideal é testar cedo e várias
+      vezes, com poucas pessoas de cada vez, em vez de um teste enorme no final.
+    how:
+      - Defina o objetivo do teste e 3 a 5 tarefas realistas, por exemplo "registre uma foto da obra de hoje".
+      - Recrute 5 pessoas parecidas com a sua persona.
+      - Peça para cada uma pensar em voz alta enquanto usa (método think aloud).
+      - Observe sem ajudar. Se a pessoa perguntar, devolva com "o que você faria se estivesse sozinha?".
+      - Anote onde ela trava, quanto tempo leva e se conseguiu concluir.
+      - Junte os problemas que se repetem, priorize pela gravidade e corrija antes do próximo teste.
+    example:
+      context: App de diário de obra
+      story: >-
+        No teste com 5 mestres de obra, a tarefa era registrar um problema na obra. 4 de 5 tocaram no ícone de câmera e depois não
+        acharam como adicionar a descrição, porque o campo de texto ficava escondido atrás do teclado. Ninguém do time tinha
+        percebido, porque todos testavam no computador. A correção levou uma hora, e no teste seguinte 5 de 5 concluíram a tarefa.
+    diagram: five-users-curve
+    source:
+      name: Jakob Nielsen, artigo Why You Only Need to Test with 5 Users (2000)
+      url: https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/
+  - term: heuristic evaluation
+    aliases: ["avaliação heurística", "heurísticas de Nielsen"]
+    definition: >-
+      Uma revisão feita por especialistas, que analisam a interface comparando com uma lista de princípios de usabilidade
+      (heurísticas). As mais usadas são as 10 heurísticas de Nielsen.
+    why: >-
+      É rápida e barata, porque não precisa recrutar usuários. Encontra problemas comuns e conhecidos antes do teste com pessoas,
+      que fica livre para descobrir os problemas que só usuários reais revelam. Não substitui o usability testing, complementa.
+    when: >-
+      Antes de um usability testing, para limpar os problemas óbvios. Também quando você entra num projeto novo e precisa de um
+      diagnóstico rápido, ou quando não há tempo nem verba para testar com usuários.
+    how:
+      - Escolha o fluxo ou as telas que serão avaliadas.
+      - Peça para 3 a 5 avaliadores revisarem separados, cada um passando pelas 10 heurísticas.
+      - Para cada problema, anote a tela, qual heurística foi violada e a gravidade, de 0 (não é problema) a 4 (catástrofe).
+      - Junte as listas, remova repetições e ordene pela gravidade.
+      - Proponha uma correção para cada problema grave.
+    example:
+      context: Formulário de cadastro
+      story: >-
+        Numa avaliação heurística de um cadastro, três problemas apareceram. A senha era recusada só depois de enviar, sem explicar
+        as regras antes (heurística 5, error prevention). A mensagem de erro dizia apenas "dados inválidos" (heurística 9, ajudar a
+        sair do erro). E não havia indicação de quantas etapas faltavam (heurística 1, visibility of system status). Tudo foi corrigido
+        antes do teste com usuários.
+    diagram: nielsen-heuristics
+    source:
+      name: Jakob Nielsen, 10 Usability Heuristics for User Interface Design
+      url: https://www.nngroup.com/articles/ten-usability-heuristics/
+exercise:
+  question: "Você tem pouco tempo e pouco dinheiro para avaliar a usabilidade de um app. O que você faria e por quê?"
+  mustMention: ["usability testing", "heuristic evaluation"]
+  rubric: >-
+    Uma resposta correta propõe começar com uma heuristic evaluation (rápida, sem usuários, usando as 10 heurísticas de Nielsen) para
+    remover os problemas óbvios, e depois um usability testing com cerca de 5 pessoas fazendo tarefas reais, com o método think aloud.
+    Explica que 5 pessoas já encontram a maior parte dos problemas e que a avaliação heurística complementa, mas não substitui, o teste
+    com usuários. Menciona priorizar os problemas pela gravidade.
+---
+
+<Step title="Introdução">
+
+Você desenhou, prototipou e acha que está ótimo. Mas **você** não é o usuário.
+
+Esta aula mostra as duas formas mais usadas de descobrir problemas de usabilidade: observar pessoas reais num <Term>usability testing</Term> e revisar a interface com regras conhecidas numa <Term>heuristic evaluation</Term>.
+
+Em entrevista, dizer **"testei com 5 usuários e encontrei estes problemas"** vale muito mais que dizer "o design ficou bonito".
+
+</Step>
+
+<Step title="A ideia central">
+
+Pense num restaurante novo. O **teste de usabilidade** é chamar 5 clientes de verdade para jantar e observar: onde ficam perdidos, o que não entendem no cardápio, quanto esperam.
+
+A **avaliação heurística** é chamar um chef experiente para olhar a cozinha com uma lista de boas práticas: ele vai apontar os erros conhecidos antes mesmo de o primeiro cliente chegar.
+
+Um não substitui o outro. O chef acha os erros óbvios, os clientes acham os que ninguém imaginava.
+
+</Step>

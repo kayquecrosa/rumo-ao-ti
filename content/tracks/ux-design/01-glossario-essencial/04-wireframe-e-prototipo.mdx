@@ -1,0 +1,111 @@
+---
+title: Do rascunho ao protótipo
+objective: Explicar a diferença entre wireframe e prototype, o que é fidelity e escolher o nível certo para cada momento do projeto.
+minutes: 14
+terms:
+  - term: wireframe
+    definition: >-
+      Um desenho simples da estrutura de uma tela, com caixas e linhas, sem cores, fotos ou estilo final. Mostra o que existe na tela
+      e onde, não como vai parecer.
+    why: >-
+      Se a primeira versão já tem cores e imagens, as pessoas discutem o tom de laranja em vez de discutir se a tela resolve o
+      problema. O wireframe força a conversa sobre estrutura, conteúdo e prioridade, e é barato de jogar fora e refazer.
+    when: >-
+      Depois de definir o problema, o fluxo e a information architecture, e antes do visual final. É a fase de experimentar
+      várias organizações da tela rapidamente.
+    how:
+      - Comece pelo conteúdo e pela ação principal da tela, por exemplo "registrar uma foto da obra".
+      - Desenhe em papel ou no Figma usando só caixas, linhas e textos de exemplo.
+      - Marque imagens com um retângulo com um X e textos com linhas cinzas.
+      - Faça 2 ou 3 versões diferentes da mesma tela e compare.
+      - Mostre para o time e para usuários e pergunte se o caminho faz sentido, e não se está bonito.
+    example:
+      context: Tela de registro da obra
+      story: >-
+        Para a tela principal do app de diário de obra, foram feitos 3 wireframes em 30 minutos. Um com lista de obras, um com câmera
+        aberta direto e um com calendário. Mostrando para 3 arquitetas, a versão com a câmera aberta ganhou, porque a ação mais comum
+        era fotografar. Se a equipe tivesse feito a tela final direto, teria investido dias numa versão que ninguém escolheria.
+    diagram: wireframe-sketch
+    source:
+      name: Nielsen Norman Group, artigos sobre wireframes e sketching
+  - term: fidelity
+    aliases: ["fidelidade", "low-fi", "hi-fi"]
+    definition: >-
+      O quanto um desenho ou protótipo se parece com o produto final. Baixa fidelidade (low-fi) é rascunho. Alta fidelidade (hi-fi)
+      parece o app de verdade, com cores, textos reais e interação.
+    why: >-
+      Cada nível de fidelidade responde a perguntas diferentes e custa tempos diferentes. Usar alta fidelidade cedo demais gasta tempo
+      em detalhes que ainda vão mudar. Usar baixa fidelidade tarde demais não permite testar coisas como legibilidade e microinterações.
+    when: >-
+      Baixa fidelidade no começo, para explorar ideias e estrutura. Média para validar fluxos. Alta perto do fim, para testar detalhes
+      visuais, textos e o handoff para o desenvolvimento.
+    how:
+      - Pergunte primeiro o que você precisa descobrir com esse teste.
+      - Para estrutura e fluxo, use baixa fidelidade (papel ou wireframe).
+      - Para texto, hierarquia visual e sensação de uso, use alta fidelidade.
+      - Aumente a fidelidade aos poucos, conforme as decisões ficam mais certas.
+    example:
+      context: Redesign de um checkout
+      story: >-
+        Um time queria testar se as pessoas entendiam o novo checkout em 2 etapas. Fizeram primeiro um protótipo em papel e
+        testaram com 5 pessoas numa tarde. Descobriram que a etapa de endereço confundia. Só depois de corrigir isso montaram a
+        versão de alta fidelidade no Figma, para testar textos, cores dos botões e mensagens de erro.
+    diagram: fidelity-spectrum
+    source:
+      name: Nielsen Norman Group, artigo UX Prototypes, Low Fidelity vs. High Fidelity
+      url: https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/
+  - term: prototype
+    aliases: ["protótipo"]
+    definition: >-
+      Uma versão simulada do produto em que dá para clicar ou tocar e navegar entre telas, usada para testar uma ideia antes de
+      programar. Pode ser de baixa ou de alta fidelidade.
+    why: >-
+      Programar custa caro e mudar depois custa mais ainda. O protótipo deixa você ver pessoas usando a ideia de verdade, descobrir
+      problemas e mudar em minutos, antes de qualquer linha de código. Ele também comunica a ideia ao time melhor que qualquer documento.
+    when: >-
+      Sempre que você precisar testar um fluxo com usuários, convencer alguém de uma ideia ou mostrar ao desenvolvimento como algo
+      deve funcionar.
+    how:
+      - Defina o fluxo que será testado, por exemplo "registrar uma foto e adicionar uma nota".
+      - Monte só as telas desse fluxo, ligadas entre si no Figma (ou em papel, trocando as folhas).
+      - Use conteúdo realista. Textos de exemplo como "lorem ipsum" escondem problemas.
+      - Teste com usuários pedindo uma tarefa e observando, sem explicar como fazer.
+      - Ajuste e teste de novo.
+    example:
+      context: Este próprio app
+      story: >-
+        Antes de construir o Rumo ao TI, as 3 opções de layout da aula (leitura contínua, passo a passo e abas) foram feitas como
+        protótipos simples no tamanho de um iPhone. A escolha do passo a passo aconteceu olhando o protótipo, antes de programar.
+        Mudar ali custou minutos. Mudar depois de pronto custaria horas.
+    source:
+      name: Nielsen Norman Group, artigo UX Prototypes, Low Fidelity vs. High Fidelity
+      url: https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/
+exercise:
+  question: "Qual é a diferença entre wireframe e prototype? Quando você usaria baixa e quando usaria alta fidelidade?"
+  mustMention: ["wireframe", "prototype", "fidelity"]
+  rubric: >-
+    Uma resposta correta explica que o wireframe é um desenho estático e simples da estrutura da tela (caixas, sem estilo), enquanto o
+    prototype é interativo e simula o uso para testar um fluxo. Explica que fidelity é o quanto algo se parece com o produto final:
+    baixa fidelidade no começo para explorar estrutura e fluxo de forma barata, alta fidelidade mais tarde para testar detalhes
+    visuais, textos e interação. Dá um exemplo.
+---
+
+<Step title="Introdução">
+
+Entre a ideia e o app pronto existe um caminho, e quem pula etapas gasta tempo e dinheiro.
+
+Nesta aula você vai ver três termos que aparecem em todo portfólio: <Term>wireframe</Term>, <Term>fidelity</Term> e <Term>prototype</Term>.
+
+Uma pergunta comum em entrevista: **"me mostre como o seu projeto evoluiu"**. Mostrar do rascunho ao protótipo prova que você tem processo.
+
+</Step>
+
+<Step title="A ideia central">
+
+Pense na construção de uma casa. Primeiro vem a **planta baixa**: onde fica cada cômodo, sem cor de parede nem móveis. Esse é o **wireframe**.
+
+Depois vem a **maquete** ou a visita a um apartamento decorado, onde dá para andar e sentir o espaço. Esse é o **prototype**.
+
+O quanto a maquete se parece com a casa final é a **fidelity**. Ninguém escolhe o piso antes de decidir onde fica a cozinha.
+
+</Step>
