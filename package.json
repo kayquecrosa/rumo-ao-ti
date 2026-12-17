@@ -11,7 +11,8 @@
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:studio": "prisma studio",
-    "user:create": "tsx --env-file=.env.local scripts/create-user.ts"
+    "user:create": "tsx --env-file=.env.local scripts/create-user.ts",
+    "db:deploy": "prisma migrate deploy"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",

@@ -63,7 +63,7 @@ Each entry records what was decided, the alternatives considered and why.
 
 ## 011. Infrastructure as Code and automatic migrations
 
-- **Decision:** Railway service settings live in `.railway/railway.ts`. Before each deploy, Railway runs `prisma migrate deploy`, so the production database always matches the schema. Secrets stay in Railway variables, outside the repository.
+- **Decision:** Railway service settings live in `.railway/railway.ts`. Before each deploy, Railway runs `npm run db:deploy` (`prisma migrate deploy` with the version pinned in the project, never one fetched by `npx`), so the production database always matches the schema. Secrets stay in Railway variables, outside the repository.
 - **Alternatives:** Configure everything by hand in the Railway dashboard; run migrations inside the start command; the older `railway.json` format (deprecated by Railway).
 - **Why:** Infrastructure written as code is versioned, reviewable and reproducible. A pre-deploy migration fails before the new version goes live, so a broken migration never takes the site down.
 

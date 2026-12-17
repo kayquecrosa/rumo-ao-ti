@@ -7,7 +7,8 @@ export default defineRailway(() => {
   const web = service("web", {
     source: github("kayquecrosa/rumo-ao-ti", { branch: "main", checkSuites: false }),
     build: { buildEnvironment: "V3", builder: "RAILPACK" },
-    preDeploy: "npx prisma migrate deploy",
+    // Uses the project's pinned Prisma, never a version downloaded on the fly.
+    preDeploy: "npm run db:deploy",
     replicas: { "ams": 1 },
   });
 
