@@ -26,3 +26,33 @@ Termos técnicos que apareceram durante a construção. Este arquivo alimenta o 
 - **Accessibility (a11y):** fazer o produto funcionar para todas as pessoas, incluindo quem usa leitor de tela.
 - **Screen reader:** programa que lê a tela em voz alta. Usa o atributo `lang` do HTML para escolher a pronúncia.
 - **Environment variables (env vars):** configurações e segredos (como chaves de API) guardados fora do código.
+
+## Etapa 2: Design system (2026-12-17)
+
+- **Design system:** conjunto de regras, tokens e componentes reutilizáveis que mantém um produto consistente.
+- **Design token:** uma decisão de design (cor, fonte, espaçamento) guardada como variável com nome, compartilhada entre design e código.
+- **Single source of truth:** um único lugar onde a informação é definida. Mudou ali, muda em todo lugar.
+- **Primitive token:** valor cru da paleta, como `--orange-700`. Diz *o que* é.
+- **Semantic token:** a função de um valor, como `--accent`. Diz *para que* serve. Componentes só usam semânticos.
+- **Theming:** trocar o visual inteiro (como claro e escuro) trocando só os valores dos tokens.
+- **Modular scale:** escala de tamanhos de fonte em que cada passo é o anterior vezes uma razão fixa (aqui, Major Third, 1.25).
+- **Spacing scale / 4px grid:** todo espaçamento é múltiplo de 4px, para manter ritmo visual.
+- **WCAG (Web Content Accessibility Guidelines):** diretrizes internacionais de acessibilidade. O nível **AA** é o cobrado pelo mercado.
+- **Contrast ratio:** o quanto o texto se destaca do fundo. AA exige 4.5:1 para texto normal.
+- **Non-text contrast (WCAG 1.4.11):** bordas de campos, ícones e anéis de foco precisam de pelo menos 3:1.
+- **Component state:** como um componente aparece em cada situação: default, hover, focus-visible, disabled, loading, empty, error.
+- **Variant:** versão de um componente para um uso diferente, como primary, secondary, ghost e danger.
+- **Hover:** estado quando o mouse está em cima. Não existe no celular.
+- **Focus-visible:** anel de foco que aparece só para quem navega pelo teclado.
+- **Empty state:** tela ou área sem conteúdo ainda. Explica o que vai aparecer e oferece a próxima ação.
+- **Touch target:** área tocável de um controle. Mínimo recomendado pela Apple: 44px.
+- **ARIA (Accessible Rich Internet Applications):** atributos que dão informação extra para leitores de tela, como `aria-invalid`, `aria-describedby` e `aria-busy`.
+- **Screen reader only (sr-only):** texto escondido na tela mas lido pelo leitor de tela.
+- **prefers-reduced-motion:** configuração do sistema para reduzir animações. Respeitamos com `motion-reduce:`.
+- **prefers-color-scheme:** configuração do sistema para claro ou escuro, lida pelo CSS.
+- **Segmented control:** grupo de botões lado a lado em que só um fica ativo.
+- **FOUC (Flash of Unstyled Content):** "piscada" de visual errado antes da página carregar direito. Evitamos com um script no `<head>`.
+- **Hydration:** quando o React "assume" no navegador o HTML que veio pronto do servidor, ligando os cliques e o estado.
+- **Server component / client component:** componente que roda só no servidor (mais leve) versus componente que roda no navegador (necessário para interação, marcado com `"use client"`).
+- **localStorage:** pequeno armazenamento do navegador que guarda dados mesmo depois de fechar a aba.
+- **Automated accessibility testing:** verificar acessibilidade com scripts, em vez de só olhar na mão.

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle, EmptyState } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ProgressBar } from "@/components/ui/progress-bar";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export const metadata: Metadata = {
   title: "Design system | Rumo ao TI",
@@ -66,6 +67,7 @@ export default function DesignSystemPage() {
           Os design tokens e os componentes da plataforma. Todos os pares de texto e fundo passam no
           WCAG AA, nos modos claro e escuro.
         </p>
+        <ThemeToggle className="mt-6" />
       </header>
 
       <Section

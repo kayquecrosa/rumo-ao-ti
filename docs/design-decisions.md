@@ -31,3 +31,15 @@ Each entry records what was decided, the alternatives considered and why.
 - **Decision:** Tokens live in `src/styles/tokens.css` in two layers: primitive tokens (raw values, like `--orange-700`) and semantic tokens (roles, like `--accent`). Tailwind only exposes the semantic layer, and its default palette is removed.
 - **Alternatives:** Use Tailwind's default palette directly (`bg-orange-700`); a single layer of tokens.
 - **Why:** Components describe intent, not raw values. Dark mode is a swap of semantic tokens, with no `dark:` classes in components. Removing the default palette makes it impossible to use an off-system color by accident.
+
+## 006. Theme toggle with three options and no flash
+
+- **Decision:** A segmented control with Automatic, Light and Dark. Automatic follows the system setting. The choice is saved in `localStorage` and applied by a tiny inline script in `<head>`, before the first paint.
+- **Alternatives:** Only follow the system (no user control); a two-state light/dark switch (loses "follow system"); a cookie read on the server (would make every page dynamic).
+- **Why:** People study at night and may want dark mode even with a light system theme. The inline script prevents a flash of the wrong theme (FOUC). The control is a native radio group, so keyboard arrows and screen readers work without extra code.
+
+## 007. Automated contrast check
+
+- **Decision:** `npm run check:contrast` reads `tokens.css` and tests every text and UI pair against WCAG AA in both themes. It also fails if the two copies of the dark theme drift apart.
+- **Alternatives:** Manual checks in a browser tool, once.
+- **Why:** Colors change over time. An automated check turns accessibility from a one-time review into a rule the project enforces.
