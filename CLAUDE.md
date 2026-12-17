@@ -24,6 +24,7 @@ Por que existe: numa entrevista para UX Design / AI Engineer fiquei em 2º de 6 
 ## Idioma
 
 - **Interface do site e conteúdo das aulas:** português, para eu entender de verdade. Os **termos técnicos ficam em inglês** (do jeito que são cobrados em entrevista), sempre com a explicação em português ao lado. Exemplo: "design token (uma decisão de design, como uma cor, guardada como variável com nome)".
+- **Perguntas dos exercícios, explicações e exemplos: sempre em português.** Só o termo técnico fica em inglês. Errado: "What is the difference between UX and UI?". Certo: "Qual é a diferença entre UX e UI? Dê um exemplo."
 - **Código, commits e README:** inglês (é o padrão do mercado e o README é lido por recrutadores).
 
 ## Stack
@@ -144,7 +145,12 @@ exercise:
 
 ## Trilhas de conteúdo
 
-Cada aula tem: objetivo, explicação curta, exemplo prático, **termos-chave** (que entram no glossário automaticamente), flashcards e o exercício de entrevista (ver "Exercícios").
+Cada aula tem: objetivo, introdução, **termos-chave** (que entram no glossário automaticamente), flashcards e o exercício de entrevista (ver "Exercícios").
+
+**Todo termo-chave precisa ter fundamento, nunca só a definição.** Cada termo tem duas telas:
+1. **O que é:** definição curta, desenho (diagrama) quando o conceito é visual, **por que existe** (que problema resolve) e **quando usar** (em que momento do projeto).
+2. **Na prática:** **como usar** (passo a passo) e um **exemplo real** mostrando o termo sendo usado num projeto, de preferência próximo da minha realidade.
+Sempre com a **fonte** (de onde vem o conceito), para eu poder citar na entrevista. A validação do conteúdo exige todos esses campos.
 
 ### 1. UX Design (prioridade)
 - Glossário essencial de UX para entrevista: user research, persona, user journey map, information architecture, wireframe, prototype, usability testing, heuristic evaluation (heurísticas de Nielsen), affordance, mental model, design thinking, double diamond, MVP, A/B test

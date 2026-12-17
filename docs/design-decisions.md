@@ -90,3 +90,14 @@ Each entry records what was decided, the alternatives considered and why.
 - **Decision:** Tracks, modules and lessons live in `/content/tracks` as YAML and MDX files. Lesson metadata (objective, key terms, exercise) is in the frontmatter and validated with Zod. Folder and file names start with a number that sets the order. Key terms in the text use a `<Term>` component.
 - **Alternatives:** Lessons in the database with an admin screen (more work, content not versioned); a headless CMS (external service and cost).
 - **Why:** Content is versioned in Git and easy to edit. The build fails with a clear message when a lesson is missing a field, uses an em dash, repeats a slug, defines a term twice or references a term that does not exist. Lesson pages are generated at build time, so they load instantly.
+
+## 016. Every key term has depth, not just a definition
+
+- **Decision:** Each key term has two screens. "O que é" shows a short definition, a diagram when the concept is visual, why it exists and when to use it. "Na prática" shows how to use it, step by step, a concrete example and the source. The content validation requires all of these fields. Questions and explanations are in Portuguese; only technical terms stay in English.
+- **Alternatives:** One-line definitions in a list (fast to write, easy to memorize, hard to apply in an interview).
+- **Why:** Requested by the learner after the first lesson. In an interview, knowing a definition is not enough: you need to explain why a practice exists, when you would use it and give an example. Diagrams are SVG with design tokens, so they follow light and dark mode and have text alternatives for screen readers.
+
+## 017. Navigation for the installed app
+
+- **Decision:** Private pages share a layout with a top navigation (Painel, Trilhas), the home page has an "Entrar" button, and the installed app starts at `/dashboard`.
+- **Why:** An app added to the iPhone home screen has no address bar and no browser back button. Without links on every page, the user was stuck on the home page.

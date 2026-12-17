@@ -40,10 +40,15 @@ export type Lesson = LessonMeta & {
 /** Screens every lesson has, around the steps written in the MDX body. */
 export const FIXED_STEPS = {
   objective: "Objetivo",
-  terms: "Termos-chave",
+  summary: "Resumo",
   flashcards: "Flashcards",
   exercise: "Exercício",
 } as const;
+
+/** Each key term gets two screens: what it is, and how it is used in practice. */
+export function termStepTitles(term: Pick<Term, "term">) {
+  return { about: term.term, practice: `${term.term}: na prática` };
+}
 
 export type Module = ModuleMeta & { slug: string; order: number; lessons: Lesson[] };
 export type Track = TrackMeta & { slug: string; modules: Module[] };
@@ -95,7 +100,10 @@ function loadLessons(trackSlug: string, moduleDir: string, moduleSlug: string, f
       const relative = path.relative(process.cwd(), file);
       const steps = [...body.matchAll(/<Step\s+title="([^"]+)"/g)].map((match) => match[1].trim());
       if (steps.length === 0) throw new Error(`Lesson has no <Step> blocks: ${relative}`);
-      const reserved = Object.values(FIXED_STEPS) as string[];
+      const reserved = [
+        ...Object.values(FIXED_STEPS),
+        ...meta.terms.flatMap((term) => Object.values(termStepTitles(term))),
+      ] as string[];
       for (const [index, title] of steps.entries()) {
         if (steps.indexOf(title) !== index) throw new Error(`Step "${title}" appears twice in ${relative}`);
         if (reserved.includes(title)) throw new Error(`Step title "${title}" is reserved in ${relative}`);

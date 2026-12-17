@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description:
       "Plataforma de estudos diários de Design Engineering, UX, AI e Security.",
     lang: "pt-BR",
-    start_url: "/",
+    start_url: "/dashboard",
     display: "standalone",
     background_color: "#fffbf5",
     theme_color: "#c2410c",

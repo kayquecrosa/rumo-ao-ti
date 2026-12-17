@@ -1,54 +1,110 @@
 ---
 title: O que é UX (e o que não é)
-objective: Explicar a diferença entre UX e UI e descrever o processo de design thinking numa entrevista.
-minutes: 8
+objective: Explicar a diferença entre UX e UI com um exemplo e descrever um processo de design (design thinking ou double diamond) numa entrevista.
+minutes: 15
 terms:
   - term: UX (User Experience)
-    definition: A experiência completa de uma pessoa ao usar um produto, do primeiro contato ao suporte. Inclui se é fácil, útil e agradável.
+    definition: A experiência completa de uma pessoa com um produto ou serviço, do primeiro contato ao suporte. Inclui se ele é útil, fácil e agradável de usar.
+    why: Um produto pode funcionar tecnicamente e mesmo assim fracassar, porque as pessoas não entendem, se frustram ou desistem. O UX existe para que as decisões partam de quem usa, e não do que o time acha. Isso reduz retrabalho e aumenta a chance de o produto ser adotado.
+    when: O tempo todo, mas principalmente no começo, antes de desenhar qualquer tela, para entender quem usa, do que precisa e onde está a dor. Depois continua em cada teste e em cada versão nova.
+    how:
+      - Pesquise quem usa o produto e em que contexto, com entrevistas, observação e dados.
+      - Olhe a jornada inteira, não só as telas. Como a pessoa chega, usa, trava e pede ajuda.
+      - Identifique os pontos de dor (pain points) e escolha qual resolver primeiro.
+      - Proponha uma solução, teste com pessoas reais e ajuste com o que aprender.
+    example:
+      context: App de banco
+      story: Um banco lançou um app com visual moderno, mas as reclamações sobre o Pix continuaram. A equipe de UX observou 8 clientes fazendo um Pix e viu que eles precisavam de 7 toques e travavam na confirmação, porque o botão ficava escondido no fim da tela. A solução não foi visual. O fluxo caiu para 3 toques e o botão de confirmar ficou fixo na tela. O problema estava na experiência, não na beleza, e isso é trabalho de UX.
+    diagram: ux-vs-ui
+    source:
+      name: Don Norman, que criou o termo na Apple nos anos 1990 (Nielsen Norman Group)
+      url: https://www.nngroup.com/articles/definition-user-experience/
   - term: UI (User Interface)
-    definition: A parte visual e interativa do produto, como telas, botões, cores e tipografia. É uma parte da UX, não a UX inteira.
+    definition: A camada visual e interativa do produto, como telas, botões, ícones, cores, tipografia e animações. É uma parte da UX, não a UX inteira.
+    why: É por onde a pessoa conversa com o produto. Uma UI clara mostra o que dá para fazer, o que é mais importante e o que aconteceu depois de cada ação. Uma UI confusa faz até um bom fluxo parecer difícil.
+    when: Depois que o problema e o fluxo estão definidos pela UX. Primeiro se decide o que a tela precisa fazer, depois como ela vai parecer.
+    how:
+      - Parta do fluxo e do conteúdo já definidos, nunca de um visual bonito.
+      - Organize a hierarquia. O que é mais importante aparece primeiro e com mais destaque.
+      - Use um design system (cores, tipografia e componentes) para manter tudo consistente.
+      - Garanta acessibilidade, como contraste, área de toque e estados de hover, foco e erro.
+    example:
+      context: Este próprio app
+      story: Na tela de aula do Rumo ao TI, o botão Continuar é laranja, grande e fixo embaixo, no alcance do polegar. Isso é decisão de UI. A cor de destaque aparece só na ação principal, o botão tem 44px de altura para o dedo e fica sempre no mesmo lugar, então você nunca precisa procurar. A decisão anterior, de dividir a aula em telas curtas para estudar no celular, foi de UX.
+    diagram: ux-vs-ui
+    source:
+      name: Nielsen Norman Group
   - term: usability
-    definition: O quanto um produto é fácil de aprender e de usar para atingir um objetivo, com eficiência e poucos erros.
+    definition: O quanto um produto é fácil de aprender e de usar para alcançar um objetivo, com eficiência, poucos erros e satisfação.
+    why: Se a pessoa não consegue completar a tarefa, nenhum recurso importa. Medir usabilidade troca o achismo por evidência, como quantas pessoas conseguiram, em quanto tempo e com quantos erros. Jakob Nielsen divide a usabilidade em 5 qualidades, learnability (fácil de aprender), efficiency (rápido de usar), memorability (fácil de lembrar), errors (poucos erros) e satisfaction (agradável).
+    when: Em qualquer momento em que exista algo para testar, até um rascunho em papel. Quanto mais cedo, mais barato corrigir. Também depois do lançamento, para descobrir onde as pessoas travam.
+    how:
+      - Escolha uma tarefa importante, por exemplo fazer um Pix ou criar uma conta.
+      - Defina como medir, como taxa de sucesso, tempo e número de erros.
+      - Observe de 5 a 8 pessoas tentando a tarefa, sem ajudar e sem explicar.
+      - Anote onde elas travam, corrija o problema e teste de novo.
+    example:
+      context: Cadastro de um app de delivery
+      story: Uma equipe pediu para 5 pessoas criarem uma conta no app. Só 2 conseguiram. As outras 3 não perceberam que o código chegava por SMS e ficaram esperando um email. A equipe trocou o texto da tela para "Enviamos um código por SMS para o seu celular" e testou de novo. Desta vez, 5 de 5 conseguiram. A usabilidade melhorou sem mudar nada no visual.
+    source:
+      name: Jakob Nielsen, artigo Usability 101 (Nielsen Norman Group)
+      url: https://www.nngroup.com/articles/usability-101-introduction-to-usability/
   - term: design thinking
-    definition: Um processo de resolver problemas centrado nas pessoas, em cinco fases, empathize, define, ideate, prototype e test, que se repetem.
+    definition: Um processo para resolver problemas centrado nas pessoas, em cinco fases que se repetem, empathize, define, ideate, prototype e test.
+    why: Times costumam pular direto para a solução que já tinham na cabeça. O design thinking obriga a entender as pessoas e definir o problema antes, e a testar de forma barata antes de investir. Isso diminui o risco de construir algo que ninguém precisa.
+    when: No começo de um projeto ou de uma funcionalidade nova, quando o problema ainda não está claro. E sempre que um teste mostrar que a solução não funcionou, para voltar à fase que precisar.
+    how:
+      - Empathize. Converse com as pessoas e observe o contexto real de uso.
+      - Define. Escreva o problema numa frase, do ponto de vista de quem usa.
+      - Ideate. Gere muitas ideias antes de escolher uma.
+      - Prototype. Construa algo rápido e barato, em papel ou no Figma.
+      - Test. Veja pessoas usando, aprenda e volte para a fase necessária.
+    example:
+      context: App de diário de obra
+      story: Para criar um app de diário de obra, a equipe acompanhou 3 mestres de obra no canteiro (empathize) e viu que eles anotavam tudo no fim do dia, de memória. O problema virou "o mestre de obras precisa registrar ocorrências na hora, mesmo com as mãos sujas" (define). Surgiram ideias como foto com áudio e botões grandes (ideate), que viraram um protótipo no Figma (prototype) testado no próprio canteiro (test). O teste mostrou que o áudio era o recurso mais usado, e a equipe voltou à ideação com esse foco.
+    diagram: design-thinking
+    source:
+      name: Modelo de 5 fases da Stanford d.school, popularizado pela IDEO
+      url: https://dschool.stanford.edu/
   - term: double diamond
-    definition: Um modelo de processo com dois losangos. O primeiro abre e fecha o problema (discover e define), o segundo abre e fecha a solução (develop e deliver).
+    definition: Um modelo de processo com dois losangos. O primeiro explora e define o problema, o segundo explora e entrega a solução.
+    why: Ele deixa claro que um projeto tem dois momentos de abrir (explorar muitas possibilidades) e dois de fechar (escolher). Sem isso, é comum explorar soluções antes de ter certeza de qual é o problema. A ideia central é resolver o problema certo antes de resolver o problema do jeito certo.
+    when: Para planejar e explicar um projeto inteiro, do zero até a entrega. Em entrevista, é uma forma clara de contar como você conduziu um case.
+    how:
+      - Discover (abrir). Pesquise sem filtrar, com entrevistas, dados e concorrentes.
+      - Define (fechar). Resuma o que aprendeu e escolha um problema claro.
+      - Develop (abrir). Gere e prototipe várias soluções.
+      - Deliver (fechar). Teste, escolha a melhor e entregue. Depois meça e, se precisar, repita.
+    example:
+      context: Contando um case na entrevista
+      story: >-
+        "No Discover, entrevistei 6 clientes e li os chamados de suporte. No Define, percebi que o problema não era o preço, e sim que as pessoas não entendiam o prazo de entrega. No Develop, testei 3 formas de mostrar o prazo em protótipos. No Deliver, lançamos a versão com o prazo na página do produto, e os chamados sobre entrega caíram." Contar assim mostra o seu processo, e não só a tela final.
+    diagram: double-diamond
+    source:
+      name: Design Council, Reino Unido (2005)
+      url: https://www.designcouncil.org.uk/our-resources/the-double-diamond/
 exercise:
-  question: "What is the difference between UX and UI? Give an example."
+  question: "Qual é a diferença entre UX e UI? Dê um exemplo."
   mustMention: ["user experience", "user interface", "usability"]
-  rubric: "A correct answer explains that UI is the visual and interactive layer (screens, buttons, typography) while UX is the whole experience of using the product, including whether it is useful, usable and pleasant. It makes clear that UI is part of UX, and gives a concrete example where a beautiful UI still has a bad UX (or the opposite)."
+  rubric: "Uma resposta correta explica que a UI é a camada visual e interativa (telas, botões, tipografia), enquanto a UX é a experiência inteira de usar o produto, incluindo se ele é útil, fácil de usar (usability) e agradável. Deixa claro que a UI é uma parte da UX e dá um exemplo concreto em que uma UI bonita tem uma UX ruim, ou o contrário."
 ---
 
-<Step title="Explicação">
+<Step title="Por que começar por aqui">
 
-**<Term id="UX (User Experience)">UX</Term>** é a experiência completa de alguém usando um produto. Não é só a tela: é encontrar o app, entender para que ele serve, conseguir fazer o que queria e, se algo der errado, conseguir ajuda.
+Em quase toda entrevista de UX, uma das primeiras perguntas é sobre a diferença entre **<Term id="UX (User Experience)">UX</Term>** e **<Term id="UI (User Interface)">UI</Term>**, ou sobre o seu processo de trabalho.
 
-**<Term id="UI (User Interface)">UI</Term>** é a camada que você vê e toca: botões, cores, tipografia, ícones. A UI faz parte da UX, mas não é a UX inteira.
+Quem responde só "UX é a experiência e UI é a interface" parece ter decorado. Quem explica com um exemplo e cita um processo, como o <Term>design thinking</Term> ou o <Term>double diamond</Term>, mostra que entende o trabalho.
 
-Uma forma fácil de lembrar: a UI é o volante e o painel do carro. A UX é a viagem inteira, inclusive se o carro é confortável e se você chegou aonde queria.
-
-</Step>
-
-<Step title="Como o trabalho acontece">
-
-Designers de UX seguem um processo para não "chutar" soluções. O mais citado é o <Term>design thinking</Term>, em cinco fases:
-
-1. **Empathize:** entender as pessoas e o contexto.
-2. **Define:** escrever qual é o problema de verdade.
-3. **Ideate:** gerar muitas ideias de solução.
-4. **Prototype:** construir algo rápido e barato para testar.
-5. **Test:** ver pessoas reais usando, aprender e voltar ao passo que precisar.
-
-Outro modelo famoso é o <Term>double diamond</Term>: primeiro você **abre** o problema (descobre tudo) e **fecha** (define o foco). Depois **abre** as soluções (explora várias) e **fecha** (entrega a melhor).
+Nesta aula você vai ver 5 termos. Para cada um: **o que é, por que existe, quando usar, como usar e um exemplo**.
 
 </Step>
 
-<Step title="Exemplo prático">
+<Step title="A ideia central">
 
-Imagine um app de banco com uma tela linda, cores modernas e animações suaves. A **UI é ótima**.
+Pense num carro. A **UI** é o volante, o painel e os botões: o que você vê e toca. A **UX** é a viagem inteira: se o carro é confortável, se é fácil de dirigir e se você chegou aonde queria.
 
-Mas para fazer um Pix você precisa de 7 toques, e o botão de confirmar fica escondido. A <Term>usability</Term> é ruim, então a **UX é ruim**, mesmo com uma UI bonita.
+Dá para ter um painel lindo num carro desconfortável. E dá para ter um painel simples num carro ótimo de dirigir. Por isso **a UI é uma parte da UX, e não a mesma coisa**.
 
-Numa entrevista, esse tipo de exemplo mostra que você entende que design não é só deixar bonito.
+Guarde essa imagem. Nas próximas telas, cada termo vem com o desenho, o porquê e um exemplo de uso.
 
 </Step>

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Step } from "@/components/lesson/step";
 import { LessonStepper } from "@/components/lesson/stepper";
 import { Term } from "@/components/lesson/term";
+import { TermScreens } from "@/components/lesson/term-screens";
 import { Badge } from "@/components/ui/badge";
 import { Card, EmptyState } from "@/components/ui/card";
-import { FIXED_STEPS, getAllLessons, getLesson } from "@/lib/content";
+import { FIXED_STEPS, getAllLessons, getLesson, termStepTitles } from "@/lib/content";
 
 // Lessons are static content: every lesson page is generated at build time.
 export function generateStaticParams() {
@@ -22,24 +22,22 @@ export default async function LessonPage({ params }: PageProps<"/aulas/[slug]">)
   const lesson = getLesson((await params).slug);
   if (!lesson) notFound();
 
-  const { default: Content } = await import(`../../../../content/tracks/${lesson.contentPath}.mdx`);
+  const { default: Content } = await import(`../../../../../content/tracks/${lesson.contentPath}.mdx`);
   const titles = [
     FIXED_STEPS.objective,
     ...lesson.steps,
-    FIXED_STEPS.terms,
+    ...lesson.terms.flatMap((term) => Object.values(termStepTitles(term))),
+    FIXED_STEPS.summary,
     FIXED_STEPS.flashcards,
     FIXED_STEPS.exercise,
   ];
 
   return (
     // Bottom padding keeps the last lines above the fixed navigation bar.
-    <main className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 pt-8 pb-36">
-      <Link href="/trilhas" className="self-start text-sm text-muted hover:text-foreground">
-        ← Trilhas
-      </Link>
+    <main className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4 pt-5 pb-36">
       <header>
-        <h1 className="text-2xl font-bold tracking-tight">{lesson.title}</h1>
-        <p className="mt-1 text-sm text-muted">{lesson.minutes} min de leitura</p>
+        <h1 className="text-lg leading-snug font-bold tracking-tight">{lesson.title}</h1>
+        <p className="text-sm text-muted">{lesson.minutes} min de leitura</p>
       </header>
 
       <LessonStepper titles={titles}>
@@ -54,11 +52,18 @@ export default async function LessonPage({ params }: PageProps<"/aulas/[slug]">)
 
         <Content components={{ Step, Term }} />
 
-        <Step title={FIXED_STEPS.terms}>
+        {lesson.terms.map((term, i) => (
+          <TermScreens key={term.term} term={term} position={i + 1} total={lesson.terms.length} />
+        ))}
+
+        <Step title={FIXED_STEPS.summary}>
+          <p className="text-sm text-muted">Os termos desta aula, para revisar antes do exercício.</p>
           <dl className="flex flex-col gap-3">
             {lesson.terms.map((term) => (
               <Card key={term.term} className="p-4">
-                <dt className="font-semibold">{term.term}</dt>
+                <dt className="font-semibold" lang="en">
+                  {term.term}
+                </dt>
                 <dd className="mt-1 text-sm leading-relaxed text-muted">{term.definition}</dd>
               </Card>
             ))}
@@ -75,7 +80,7 @@ export default async function LessonPage({ params }: PageProps<"/aulas/[slug]">)
         <Step title={FIXED_STEPS.exercise}>
           <Card>
             <Badge tone="accent">Pergunta de entrevista</Badge>
-            <p className="mt-3 text-lg leading-relaxed font-semibold" lang="en">
+            <p className="mt-3 text-lg leading-relaxed font-semibold">
               {lesson.exercise.question}
             </p>
             <p className="mt-3 text-sm text-muted">
@@ -83,7 +88,8 @@ export default async function LessonPage({ params }: PageProps<"/aulas/[slug]">)
             </p>
           </Card>
           <p className="text-sm text-muted">
-            A correção automática por IA chega na Etapa 5. Por enquanto, responda em voz alta, como numa entrevista.
+            Você pode responder em português ou em inglês. A correção automática por IA chega na Etapa 5. Por
+            enquanto, responda em voz alta, como numa entrevista.
           </p>
         </Step>
       </LessonStepper>
