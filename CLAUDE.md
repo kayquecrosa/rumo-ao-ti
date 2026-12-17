@@ -47,7 +47,7 @@ Uso pessoal, o custo tem que ser o menor possível.
 - O serviço `web` usa **sleepApplication** (serverless): dorme depois de alguns minutos sem visitas e acorda na próxima. Configurado em `.railway/railway.ts`, com teto de 1 vCPU e 1 GB.
 - Nada pode acordar o app sem necessidade. Antes de criar cron, polling ou chamada automática, avaliar o impacto no custo e me avisar.
 - O cron dos lembretes (etapa 7) deve rodar como serviço de **cron** separado (só cobra enquanto roda), sem manter o app acordado.
-- Ferramentas de prática (como o n8n) rodam localmente, não no Railway.
+- Ferramentas de prática (como o n8n) rodam localmente no computador, não no Railway. A teoria fica na plataforma, acessível pelo celular.
 
 ## Escopo da versão 1 (nada além disso)
 
@@ -175,7 +175,8 @@ Muito pedido em vagas de AI Engineer e de operações. Vem depois de AI Engineer
 - Lógica e confiabilidade: IF, Switch, Merge, Loop, tratamento de erros, retries, idempotência
 - Agentes de IA no n8n: AI Agent node, chat model, memory, tools, RAG com vector store
 - Hospedagem e segurança: n8n Cloud vs self-hosted, onde ficam as credenciais
-- Prática sem custo: rodar o n8n localmente (`npx n8n`) em vez de subir no Railway
+- Teoria no celular, prática no computador: as aulas (explicação, flashcards, exercício de entrevista) ficam no Rumo ao TI e funcionam no celular. Montar workflows exige tela grande, então a prática é no computador, rodando o n8n localmente (`npx n8n`), sem custo.
+- Se o projeto da trilha precisar ficar ligado 24h (por exemplo, respondendo clientes), avaliar na hora: n8n Cloud ou Railway, sempre com o custo apresentado antes.
 
 ### 5. Cybersecurity básico
 - Tríade CIA, autenticação vs autorização, MFA
