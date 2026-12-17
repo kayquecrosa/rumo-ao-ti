@@ -43,3 +43,9 @@ Each entry records what was decided, the alternatives considered and why.
 - **Decision:** `npm run check:contrast` reads `tokens.css` and tests every text and UI pair against WCAG AA in both themes. It also fails if the two copies of the dark theme drift apart.
 - **Alternatives:** Manual checks in a browser tool, once.
 - **Why:** Colors change over time. An automated check turns accessibility from a one-time review into a rule the project enforces.
+
+## 008. Authentication library: Better Auth
+
+- **Decision:** Better Auth with email and password, a single user, and public sign-up disabled.
+- **Alternatives:** Auth.js v5 (the original plan); a hand-written session with bcrypt and a signed cookie.
+- **Why:** Auth.js v5 is still in beta and, since its team joined Better Auth in 2025, only receives security fixes. Better Auth is actively maintained, recommended by the Auth.js team for new projects, and ships password hashing, sessions and a Prisma adapter. Writing auth by hand teaches a lot, but security mistakes are easy to make and hard to notice.

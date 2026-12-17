@@ -34,7 +34,7 @@ Por que existe: numa entrevista para UX Design / AI Engineer fiquei em 2º de 6 
 | Estilo | Tailwind CSS com design tokens próprios | Tokens documentados são peça de portfólio |
 | Banco | PostgreSQL no Railway | Já tenho assinatura do Railway |
 | ORM | Prisma | Fácil de ler e de explicar |
-| Login | Auth.js (NextAuth) com Credentials, um único usuário | Uso pessoal; senha com hash bcrypt |
+| Login | Better Auth com email e senha, um único usuário, cadastro desativado | Sucessor recomendado do Auth.js (que está em beta e em manutenção); senha com hash |
 | Conteúdo | Arquivos MDX no repositório | Aulas versionadas no Git, fáceis de editar |
 | Hospedagem | Railway (app + Postgres + cron) | Link público para portfólio |
 | Correção de exercícios | API da Anthropic (Claude), chave em `ANTHROPIC_API_KEY` | Corrige respostas abertas como um entrevistador |
@@ -208,7 +208,7 @@ Cada etapa só termina com: funcionando, commit feito e deploy no Railway atuali
 
 1. **Fundação:** criar o projeto Next.js + TypeScript + Tailwind, subir no GitHub, publicar um "hello world" no Railway e já deixar o site **instalável no celular** (web app manifest + ícone). Pronto quando: link público no ar e o app aparece na tela inicial do iPhone.
 2. **Design system:** tokens, tipografia, componentes base (Button, Card, Input, ProgressBar, Badge) e a página `/design-system`. Pronto quando: claro/escuro funcionando e contraste AA conferido.
-3. **Login + banco:** Postgres no Railway, Prisma, Auth.js com um usuário. Pronto quando: só eu acesso as páginas internas.
+3. **Login + banco:** Postgres no Railway, Prisma, Better Auth com um usuário. Pronto quando: só eu acesso as páginas internas.
 4. **Conteúdo:** estrutura de trilhas/módulos/aulas em MDX. Começar pelo **glossário de UX**. Pronto quando: consigo ler uma aula e ver os termos no glossário.
 5. **Exercícios + progresso:** flashcards por aula, revisão diária com repetição espaçada, exercício de entrevista corrigido pela API da Anthropic, tempo ativo, conclusão de aula. Pronto quando: ser aprovado no exercício registra a aula como concluída no banco, e reprovar mostra o feedback.
 6. **Gamificação + projetos:** meta diária, meta semanal de 3 aulas, sequência, folga, XP, entrega e correção de projeto de módulo, página `/projects`. Pronto quando: o painel mostra o status do dia corretamente.
