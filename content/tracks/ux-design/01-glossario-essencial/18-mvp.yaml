@@ -1,0 +1,86 @@
+title: Por que lançar um skate antes de um carro?
+minutes: 5
+term:
+  term: MVP (Minimum Viable Product)
+  aliases:
+    - produto mínimo viável
+    - MVP
+  definition: A menor versão de um produto que já entrega valor real para as pessoas e permite aprender com o
+    uso de verdade, antes de investir no produto completo.
+  why: Construir um produto inteiro antes de saber se alguém quer é a forma mais cara de errar. O MVP coloca
+    algo útil nas mãos das pessoas rápido, mede o que acontece e usa esse aprendizado para decidir o próximo
+    passo.
+  when: No começo de um produto ou de uma funcionalidade grande, quando ainda há muitas dúvidas sobre o que as
+    pessoas realmente vão usar.
+  how:
+    - Escreva a hipótese principal, por exemplo "arquitetas vão registrar a obra pelo app em vez do WhatsApp".
+    - Corte tudo o que não é necessário para testar essa hipótese.
+    - Garanta que o que sobrou resolve o problema de verdade, mesmo que de forma simples. MVP não é produto
+      quebrado.
+    - Lance para um grupo pequeno e meça o uso.
+    - Decida com os dados, entre continuar, mudar de direção ou parar.
+  example:
+    context: Este próprio app
+    story: O Rumo ao TI tem um escopo de versão 1 com só 7 itens, como login, aulas, flashcards e lembretes.
+      Comunidade, vários usuários e pagamentos ficaram de fora de propósito. A hipótese é que lembretes e
+      exercícios com nota fazem você estudar todo dia. Se isso se confirmar no uso, o produto cresce. Se não,
+      a mudança acontece cedo e barata.
+  diagram: mvp-evolution
+  source:
+    name: Eric Ries, livro The Lean Startup (2011). Desenho do skate ao carro de Henrik Kniberg
+challenge:
+  type: order
+  prompt: Um cliente precisa se locomover. Coloque as entregas na ordem do jeito certo de criar um produto.
+    Toque na primeira.
+  items:
+    - Skate
+    - Patinete
+    - Bicicleta
+    - Moto
+    - Carro
+  success: Isso! Cada versão já resolve o problema de se locomover, e você aprende com o uso real a cada passo.
+concept:
+  text: "Isso é o MVP (Minimum Viable Product): a menor versão que já entrega valor real e deixa você aprender
+    com o uso, antes do produto completo."
+  highlight: MVP não é produto quebrado. Uma roda sozinha não leva ninguém a lugar nenhum. Um skate leva.
+realWorld:
+  prompt: Imagine um serviço novo no seu trabalho com vídeo, como um pacote mensal de Reels. Qual seria o MVP?
+  input:
+    type: choice
+    options:
+      - label: Um site completo com pagamento automático
+        feedback: Isso é o carro. Caro antes de saber se alguém quer.
+      - label: Oferecer para 3 clientes no WhatsApp e cobrar por Pix
+        feedback: Isso é o skate! Testa a ideia com clientes reais, gastando quase nada.
+      - label: Planejar por 6 meses antes de oferecer
+        feedback: Planejar demais sem testar é exatamente o risco que o MVP evita.
+case:
+  headline: 5 mil para 75 mil
+  title: O vídeo que validou o Dropbox
+  story: Antes de ter o produto pronto, Drew Houston gravou um vídeo curto mostrando como o Dropbox funcionaria.
+    A lista de espera saltou de 5 mil para 75 mil pessoas numa noite. O MVP era um vídeo, e provou que valia a
+    pena construir.
+  source:
+    name: Eric Ries, livro The Lean Startup (2011)
+quiz:
+  question: Isso é um bom MVP?
+  items:
+    - statement: Lançar só a função principal, funcionando bem.
+      answer: sim
+      why: Pequeno, mas útil de verdade.
+    - statement: Lançar todas as funções, mas cheias de erros.
+      answer: nao
+      why: MVP não é produto quebrado.
+    - statement: Testar a ideia com uma página e uma lista de espera.
+      answer: sim
+      why: Valida o interesse antes de construir.
+boss:
+  question: Seu time quer lançar um produto grande de uma vez. Como você usaria um MVP?
+  mustMention:
+    - MVP
+  rubric: Propõe a menor versão que entrega valor real, com hipótese clara, medição de uso e decisão com dados.
+    Explica que MVP não é produto quebrado e dá um exemplo.
+  modelAnswer: "Eu proporia um MVP: a menor versão que já resolve o problema principal e entrega valor real.
+    Primeiro escreveríamos a hipótese, por exemplo, que as pessoas usariam o app em vez do WhatsApp.
+    Lançaríamos só o essencial, bem feito, para um grupo pequeno, e mediríamos o uso. Com os dados,
+    decidiríamos se continuamos, mudamos de direção ou paramos, antes de investir no produto completo."

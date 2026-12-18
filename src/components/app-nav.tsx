@@ -17,7 +17,7 @@ const links = [
 export function AppNav() {
   const pathname = usePathname();
   const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`) || (href === "/trilhas" && pathname.startsWith("/aulas/"));
+    pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header className="border-b border-border bg-background/95 pt-[env(safe-area-inset-top)] backdrop-blur">

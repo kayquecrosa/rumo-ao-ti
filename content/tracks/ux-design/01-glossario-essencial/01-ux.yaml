@@ -1,0 +1,91 @@
+title: Por que você ama um app e odeia outro que faz a mesma coisa?
+minutes: 5
+term:
+  term: UX (User Experience)
+  aliases:
+    - experiência do usuário
+  definition: A experiência completa de uma pessoa com um produto ou serviço, do primeiro contato ao suporte.
+    Inclui se ele é útil, fácil e agradável de usar.
+  why: Um produto pode funcionar tecnicamente e mesmo assim fracassar, porque as pessoas não entendem, se
+    frustram ou desistem. O UX existe para que as decisões partam de quem usa, e não do que o time acha. Isso
+    reduz retrabalho e aumenta a chance de o produto ser adotado.
+  when: O tempo todo, mas principalmente no começo, antes de desenhar qualquer tela, para entender quem usa, do
+    que precisa e onde está a dor. Depois continua em cada teste e em cada versão nova.
+  how:
+    - Pesquise quem usa o produto e em que contexto, com entrevistas, observação e dados.
+    - Olhe a jornada inteira, não só as telas. Como a pessoa chega, usa, trava e pede ajuda.
+    - Identifique os pontos de dor (pain points) e escolha qual resolver primeiro.
+    - Proponha uma solução, teste com pessoas reais e ajuste com o que aprender.
+  example:
+    context: App de banco
+    story: Um banco lançou um app com visual moderno, mas as reclamações sobre o Pix continuaram. A equipe de UX
+      observou 8 clientes fazendo um Pix e viu que eles precisavam de 7 toques e travavam na confirmação,
+      porque o botão ficava escondido no fim da tela. A solução não foi visual. O fluxo caiu para 3 toques e o
+      botão de confirmar ficou fixo na tela. O problema estava na experiência, não na beleza, e isso é
+      trabalho de UX.
+  diagram: ux-vs-ui
+  source:
+    name: Don Norman, que criou o termo na Apple nos anos 1990 (Nielsen Norman Group)
+    url: https://www.nngroup.com/articles/definition-user-experience/
+challenge:
+  type: choice
+  prompt: Dois apps de delivery têm o mesmo restaurante e o mesmo preço. Por que você sempre abre o mesmo?
+  options:
+    - label: Porque ele tem as cores mais bonitas
+      feedback: Cor ajuda, mas raramente é o motivo. Pense no que acontece do pedido até a comida chegar.
+    - label: "Porque a experiência inteira é melhor: achar, pagar, acompanhar e resolver problemas"
+      correct: true
+      feedback: Isso! Você escolhe pela experiência inteira, não por uma tela.
+    - label: Porque ele tem mais funções
+      feedback: Mais funções às vezes até atrapalham. O que pesa é como tudo funciona junto.
+concept:
+  text: "Essa experiência inteira tem nome: UX (User Experience). Não é só a tela, é tudo que você vive com o
+    produto, do primeiro contato ao suporte."
+  highlight: Um app pode ser lindo e ter UX ruim. Se o pedido atrasa e ninguém te avisa, a experiência quebra
+    fora da tela.
+realWorld:
+  prompt: Abra o app de delivery que você mais usa e lembre do seu último pedido.
+  detail: Em qual momento a experiência foi pior?
+  input:
+    type: choice
+    options:
+      - label: Escolher o que pedir
+        feedback: Achar e decidir é parte da UX. Busca boa e fotos claras encurtam esse momento.
+      - label: Pagar
+        feedback: Pagamento travado é um dos pontos que mais fazem as pessoas desistirem.
+      - label: Esperar a entrega
+        feedback: A espera acontece fora da tela, mas é UX. Avisar o status reduz a ansiedade.
+      - label: Resolver um problema
+        feedback: Suporte também é UX. Um bom atendimento salva uma experiência ruim.
+case:
+  headline: US$ 1 bilhão
+  title: A pulseira da Disney para acabar com o atrito
+  story: "A Disney investiu cerca de 1 bilhão de dólares na MagicBand, uma pulseira que abre o quarto do hotel,
+    libera a entrada no parque e paga as compras. Nenhuma tela nova: o objetivo era tirar atrito da viagem
+    inteira. Isso é UX além do app."
+  source:
+    name: Cliff Kuang, Wired, Disney's $1 Billion Bet on a Magical Wristband (2015)
+quiz:
+  question: Isso faz parte da UX?
+  items:
+    - statement: O tempo que o suporte leva para responder.
+      answer: sim
+      why: UX inclui o suporte, não só as telas.
+    - statement: A embalagem que chega na sua casa.
+      answer: sim
+      why: Tudo que a pessoa vive com o produto conta, até fora do app.
+    - statement: A cor preferida do dono da empresa.
+      answer: nao
+      why: Gosto pessoal do time não é experiência do usuário.
+boss:
+  question: Como você explicaria UX para alguém que acha que é só deixar o app bonito?
+  mustMention:
+    - user experience
+    - usability
+  rubric: Explica que UX é a experiência completa (antes, durante e depois de usar), inclusive fora da tela, e
+    que visual bonito não garante boa experiência. Dá um exemplo concreto e menciona usability ou facilidade
+    de uso.
+  modelAnswer: UX, ou user experience, é tudo que a pessoa vive com um produto, do primeiro contato ao suporte.
+    Visual bonito ajuda, mas não basta. Um app de delivery pode ser lindo e, se o pedido atrasa sem aviso ou o
+    pagamento trava, a experiência é ruim. Por isso UX começa entendendo as pessoas e cuida da usability e de
+    todos os momentos da jornada, inclusive os que acontecem fora da tela.

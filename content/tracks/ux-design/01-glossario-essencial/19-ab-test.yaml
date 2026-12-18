@@ -1,0 +1,86 @@
+title: Como uma foto rendeu milhões numa campanha?
+minutes: 5
+term:
+  term: A/B test
+  aliases:
+    - teste A/B
+  definition: Um experimento em que as pessoas são divididas ao acaso em dois grupos. Um vê a versão A e o outro
+    a versão B, e você compara qual versão gera o melhor resultado numa métrica definida antes.
+  why: Opinião de reunião não decide o que funciona melhor. O A/B test mostra, com o comportamento real de
+    muitas pessoas, qual versão performa melhor. Assim as decisões viram evidência, e não a vontade de quem
+    fala mais alto.
+  when: Quando o produto já tem um volume razoável de uso e você quer comparar duas versões de algo específico,
+    como um texto, um botão, um preço ou um fluxo. Com pouca gente, o resultado não é confiável, e aí um
+    usability testing ensina mais.
+  how:
+    - Defina a hipótese e a métrica antes, por exemplo "um botão mais visível aumenta as compras".
+    - Mude só uma coisa entre A e B, para saber o que causou a diferença.
+    - Divida as pessoas ao acaso, em geral 50% para cada versão.
+    - Espere até ter pessoas suficientes para o resultado ser estatisticamente significativo.
+    - Implemente a vencedora e registre o aprendizado.
+  example:
+    context: Loja online
+    story: Uma loja testou o botão "Comprar" cinza (A) contra laranja e maior (B) durante duas semanas, com 40 mil
+      visitantes. Na versão A, 3,1% compraram. Na versão B, 4,2%. Como a diferença era significativa, a versão
+      B virou padrão. O time registrou o aprendizado de que, naquele público, destaque visual na ação
+      principal aumentava a conversão.
+  diagram: ab-test
+  source:
+    name: Ron Kohavi, livro Trustworthy Online Controlled Experiments (2020)
+challenge:
+  type: choice
+  prompt: Você quer saber se um botão laranja vende mais que um cinza. Qual teste é justo?
+  options:
+    - label: Mudar a cor, o texto e o preço ao mesmo tempo
+      feedback: Se tudo muda, você não sabe o que causou a diferença.
+    - label: Metade das pessoas vê o cinza, metade vê o laranja, ao acaso
+      correct: true
+      feedback: Isso! Uma mudança só e divisão aleatória. Isso é um A/B test.
+    - label: Perguntar para a equipe qual cor ela prefere
+      feedback: Opinião da equipe não mostra o que os clientes fazem.
+concept:
+  text: "Isso é um A/B test: dividir as pessoas ao acaso entre duas versões e ver qual gera o melhor resultado
+    numa métrica definida antes."
+  highlight: Mude uma coisa só por vez. E só confie no resultado com gente suficiente.
+realWorld:
+  prompt: Compare a tela inicial da Netflix ou do YouTube no seu celular com a de alguém próximo.
+  detail: As capas ou a ordem dos vídeos são iguais?
+  input:
+    type: choice
+    options:
+      - label: Diferentes
+        feedback: Esses apps testam e personalizam o tempo todo. Você pode estar vendo um teste.
+      - label: Iguais
+        feedback: "Pode ser. Repare em outros dias: as capas mudam com frequência por causa de testes."
+      - label: Não consegui comparar
+        feedback: Sem problema. Saiba que a Netflix testa até a imagem da capa de cada série.
+case:
+  headline: US$ 60 milhões
+  title: A foto que turbinou a campanha de Obama
+  story: Em 2008, a campanha de Barack Obama testou combinações de foto e texto na página de cadastro. A versão
+    com uma foto da família e o botão "Learn More" teve cerca de 40% mais cadastros. A equipe estimou que isso
+    rendeu uns 60 milhões de dólares a mais em doações.
+  source:
+    name: Dan Siroker, How Obama Raised $60 Million by Running a Simple Experiment (2010)
+quiz:
+  question: Esse A/B test está bem feito?
+  items:
+    - statement: Testar duas cores de botão com 20 visitantes.
+      answer: nao
+      why: "Pouca gente: o resultado pode ser sorte."
+    - statement: Definir a métrica (compras) antes de começar.
+      answer: sim
+      why: Métrica definida antes evita escolher o vencedor depois.
+    - statement: Mostrar a versão B só para clientes antigos.
+      answer: nao
+      why: A divisão precisa ser aleatória, senão o teste fica viciado.
+boss:
+  question: Seu time discute qual versão de uma tela é melhor. Como um A/B test resolveria?
+  mustMention:
+    - A/B test
+  rubric: "Hipótese e métrica definidas antes, uma variável por vez, divisão aleatória, gente suficiente para o
+    resultado ser confiável, implementar a vencedora. Bônus: com pouco tráfego, usar usability testing."
+  modelAnswer: Em vez de decidir pela opinião, eu rodaria um A/B test. Definiria antes a hipótese e a métrica,
+    por exemplo, mais compras. Mudaria uma coisa só entre as versões e dividiria as pessoas ao acaso, metade
+    em cada. Esperaria ter gente suficiente para o resultado ser confiável e implementaria a vencedora. Se o
+    produto tivesse pouco uso, eu faria um usability testing, porque o A/B test precisa de volume.

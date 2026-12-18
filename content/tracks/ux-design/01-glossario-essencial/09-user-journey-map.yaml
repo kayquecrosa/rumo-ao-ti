@@ -1,0 +1,90 @@
+title: Em que momento a experiência quebra?
+minutes: 5
+term:
+  term: user journey map
+  aliases:
+    - jornada do usuário
+    - mapa de jornada
+  definition: Um mapa visual das etapas que uma pessoa percorre para alcançar um objetivo, mostrando o que ela
+    faz, sente e pensa em cada etapa, e onde estão os pain points.
+  why: Os times costumam enxergar só a parte do produto pela qual são responsáveis. O journey map mostra a
+    experiência inteira, do ponto de vista do usuário, inclusive o que acontece fora da tela, como um email,
+    uma ligação ou a espera. Assim fica claro em que etapa a experiência quebra e onde vale mais a pena
+    investir.
+  when: Depois da pesquisa, para organizar o que se aprendeu numa linha do tempo. Também é muito útil para
+    alinhar áreas diferentes (design, produto, atendimento, marketing) sobre onde estão os problemas.
+  how:
+    - Escolha uma persona e um objetivo, por exemplo "Ana quer contratar uma reforma".
+    - Liste as etapas na ordem em que acontecem, como descobrir, comparar, contratar, acompanhar e finalizar.
+    - Para cada etapa, anote o que a pessoa faz, em que canal (touchpoint), o que pensa e como se sente.
+    - Desenhe a curva de emoção e marque os pontos mais baixos, que são os pain points.
+    - Escolha as oportunidades de melhoria e defina quem do time cuida de cada uma.
+  example:
+    context: Matrícula numa academia
+    story: O time de uma rede de academias achava que o problema estava no app. O journey map mostrou que a
+      experiência era boa no app, mas despencava na etapa de pagamento, feita só no balcão e com fila, e de
+      novo no primeiro treino, quando ninguém explicava os aparelhos. Duas melhorias saíram do mapa, pagamento
+      pelo app e um treino de boas-vindas. Nenhuma das duas era "mudar uma tela".
+  diagram: journey-map
+  source:
+    name: Nielsen Norman Group, artigo Journey Mapping 101
+    url: https://www.nngroup.com/articles/journey-mapping-101/
+challenge:
+  type: order
+  prompt: Coloque a jornada de um pedido de delivery na ordem. Toque no primeiro passo.
+  items:
+    - Sentir fome e abrir o app
+    - Escolher o restaurante
+    - Pagar o pedido
+    - Esperar a entrega
+    - Receber e avaliar
+  success: Isso! Toda jornada tem etapas, e cada uma pode ser boa ou ruim. Mapear isso mostra onde a experiência
+    quebra.
+concept:
+  text: "Esse mapa é o user journey map: as etapas que a pessoa vive para alcançar um objetivo, com o que ela
+    faz e sente em cada uma."
+  highlight: O mapa mostra a experiência inteira, inclusive fora da tela, e aponta onde estão os pain points.
+realWorld:
+  prompt: Pense na sua última corrida de Uber ou 99. Qual etapa foi a pior?
+  input:
+    type: choice
+    options:
+      - label: Esperar o motorista aceitar
+        feedback: Espera sem informação é o pain point mais comum de uma jornada.
+      - label: Encontrar o carro na rua
+        feedback: Etapa fora da tela! Por isso os apps mostram a placa e a cor do carro.
+      - label: Pagar no final
+        feedback: O pagamento automático foi justamente a solução para essa etapa.
+      - label: Nenhuma, foi tranquilo
+        feedback: Jornada boa. Repare quanto trabalho existe para ela parecer simples.
+case:
+  headline: Pizza Tracker
+  title: A Domino's transformou a espera em atração
+  story: "Em 2008, a Domino's percebeu que a pior etapa da jornada era esperar sem saber de nada. Criou o Pizza
+    Tracker, que mostra cada fase: preparo, forno, embalagem e entrega. A pizza não ficou mais rápida, mas a
+    espera virou parte da experiência, e a ideia foi copiada por quase todo app de delivery."
+  source:
+    name: Domino's Pizza Tracker, lançado em 2008
+quiz:
+  question: Isso aparece num user journey map?
+  items:
+    - statement: O que o cliente sente em cada etapa.
+      answer: sim
+      why: As emoções são parte central do mapa.
+    - statement: A linguagem de programação do app.
+      answer: nao
+      why: O mapa é do ponto de vista do usuário, não da tecnologia.
+    - statement: Etapas fora do app, como uma ligação para o suporte.
+      answer: sim
+      why: A jornada inclui tudo, não só as telas.
+boss:
+  question: Como um user journey map ajuda um time de produto? Dê um exemplo.
+  mustMention:
+    - user journey map
+    - pain point
+  rubric: Explica que o mapa mostra etapas, ações, emoções e touchpoints do ponto de vista do usuário, inclusive
+    fora da tela, revela pain points e alinha áreas diferentes. Dá um exemplo.
+  modelAnswer: O user journey map mostra a experiência inteira do ponto de vista do usuário, etapa por etapa,
+    com o que ele faz, em que canal e como se sente. Ele ajuda o time a ver onde a experiência quebra, os pain
+    points, inclusive fora da tela, e alinha design, produto e atendimento. Numa academia, por exemplo, o mapa
+    mostrou que o problema não era o app, e sim o pagamento no balcão e o primeiro treino sem orientação.

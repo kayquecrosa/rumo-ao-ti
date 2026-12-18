@@ -1,0 +1,98 @@
+title: Por que você nunca acha a opção que procura?
+minutes: 5
+term:
+  term: information architecture
+  aliases:
+    - arquitetura de informação
+    - IA
+  definition: A organização, a estrutura e os nomes do conteúdo de um produto, para que as pessoas encontrem o
+    que procuram e entendam onde estão. Em inglês se fala também IA.
+  why: Se o conteúdo está bem feito mas mal organizado, as pessoas não acham o que precisam e concluem que ele
+    não existe. Uma boa information architecture faz o menu, as categorias e os nomes fazerem sentido para
+    quem usa, e não para a estrutura interna da empresa.
+  when: Antes de desenhar as telas, quando você decide quais páginas existem e como elas se conectam. E sempre
+    que o produto cresce e o menu começa a ficar confuso.
+  how:
+    - Liste todo o conteúdo e todas as funções do produto (inventário de conteúdo).
+    - Faça um card sorting, pedindo para pessoas reais agruparem os itens e darem nomes aos grupos.
+    - Desenhe a estrutura em árvore (sitemap), com as páginas principais e as subpáginas.
+    - Use nomes que o usuário usa, e não os termos internos da empresa.
+    - Teste se as pessoas acham os itens na estrutura (tree testing) antes de desenhar as telas.
+  example:
+    context: Site de uma prefeitura
+    story: O site organizava os serviços por secretaria, como "Secretaria de Finanças", porque era assim que a
+      prefeitura funcionava por dentro. Ninguém sabia que a segunda via do IPTU ficava lá. Depois de um card
+      sorting com moradores, os serviços foram reorganizados por necessidade, como "Impostos e taxas" e
+      "Saúde". As buscas por "IPTU" no Google, que antes levavam a sites de terceiros, passaram a cair no site
+      oficial.
+  diagram: site-map
+  source:
+    name: Louis Rosenfeld e Peter Morville, livro Information Architecture for the World Wide Web (1998)
+challenge:
+  type: tap
+  prompt: Você quer ver quanto de bateria cada app gasta. Toque onde você procuraria.
+  screen:
+    - kind: title
+      label: Ajustes
+    - kind: card
+      label: Geral
+    - kind: card
+      label: Tela e Brilho
+    - kind: card
+      label: Bateria
+      correct: true
+    - kind: card
+      label: Privacidade
+  success: Isso! O nome "Bateria" combina com o que você procura. Organização e nomes claros são information
+    architecture.
+  hint: Não é esse. Qual nome combina com o que você quer?
+concept:
+  text: "Isso é information architecture: como o conteúdo é organizado e nomeado para as pessoas acharem as
+    coisas e saberem onde estão."
+  highlight: Se a pessoa não acha a função, para ela a função não existe.
+realWorld:
+  prompt: Abra o WhatsApp e encontre onde se muda o som das notificações.
+  detail: Conte os toques desde a tela inicial do WhatsApp.
+  input:
+    type: counter
+    unit: toques até o som das notificações
+    ranges:
+      - max: 3
+        feedback: "Bem organizado: o caminho fez sentido para você."
+      - max: 5
+        feedback: Razoável. Você precisou procurar um pouco.
+      - max: 99
+        feedback: Você se perdeu? Isso é problema de information architecture, não seu.
+case:
+  headline: Um site só
+  title: O governo britânico juntou tudo no GOV.UK
+  story: Em 2012, o Reino Unido começou a trocar centenas de sites do governo por um único, o GOV.UK. Em vez de
+    organizar por ministério, organizou pelo que as pessoas precisam fazer, como renovar a carteira de
+    motorista. Em 2013, o site ganhou o prêmio de design do ano do Design Museum.
+  source:
+    name: Government Digital Service, GOV.UK, e o Design of the Year do Design Museum (2013)
+quiz:
+  question: Isso é information architecture?
+  items:
+    - statement: Decidir em qual menu fica a opção de bateria.
+      answer: sim
+      why: Onde cada coisa fica é information architecture.
+    - statement: Escolher a cor do ícone da bateria.
+      answer: nao
+      why: Isso é UI.
+    - statement: Trocar "Secretaria de Finanças" por "Impostos e taxas".
+      answer: sim
+      why: Nomes que o usuário entende fazem parte da IA.
+boss:
+  question: Qual é a diferença entre user journey map e information architecture?
+  mustMention:
+    - user journey map
+    - information architecture
+  rubric: Explica que o journey map mostra a experiência ao longo do tempo (etapas, emoções, pain points,
+    inclusive fora da tela) e a information architecture organiza conteúdo e navegação (estrutura, categorias
+    e nomes). Diz quando usar cada um e dá exemplos.
+  modelAnswer: "O user journey map organiza a experiência no tempo: as etapas que a pessoa vive, com ações,
+    emoções e pain points, inclusive fora da tela. A information architecture organiza o conteúdo no espaço:
+    quais páginas existem, como se conectam e que nomes têm, para a pessoa achar o que procura. Eu usaria o
+    journey map para descobrir onde a experiência quebra e a IA, com card sorting e sitemap, para estruturar o
+    produto antes das telas."

@@ -27,6 +27,8 @@ const colors = [
 ];
 
 const typeScale = [
+  { cls: "text-5xl", px: "61px" },
+  { cls: "text-4xl", px: "49px" },
   { cls: "text-3xl", px: "39px" },
   { cls: "text-2xl", px: "31px" },
   { cls: "text-xl", px: "25px" },

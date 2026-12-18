@@ -113,3 +113,10 @@ Each entry records what was decided, the alternatives considered and why.
 - **Decision:** `/glossario` lists every key term with a search that ignores accents and case. Each term can have `aliases` (usually its Portuguese name). Matches in the name or alias come first, then the definition, then the full explanation. "Ver mais" uses the native `<details>` element.
 - **Alternatives:** Search only the English term (fails for "protótipo"); a search library with fuzzy matching (extra dependency for 19 terms).
 - **Why:** The learner thinks in Portuguese and is learning the English terms, so the search must work in both. A browser test showed that searching "prototipo" did not return "prototype" first, which led to aliases and ranking. `<details>` is accessible by keyboard and screen reader without extra code.
+
+## 020. Missions instead of reading lessons
+
+- **Decision:** Content moved from long MDX lessons to 5-minute missions in YAML, one per key term. Each mission has 8 screens: hook, challenge first (tap the problem on a fake screen, choose, or put in order), a concept of at most 220 characters, a task in a real app on the phone, a real company case, a yes-or-no quiz, the interview "boss" question with a model answer, and an end screen with XP. The full explanation stays in a collapsed "Saiba mais" and in the glossary. The MDX setup was removed.
+- **Alternatives:** Keep the lessons and add narration (paused earlier); curated videos; shorter text lessons.
+- **Why:** User research with the only user. A short questionnaire showed he learns by doing, studies in short breaks on phone or computer, likes everyday apps, company stories and games, and quits because of long text and forgetting to come back. A playable prototype was tested on his phone and approved before the rebuild. Text limits are enforced by the content schema, and challenges are data-driven, so a new mission needs no new code.
+- **Also:** The type scale gained two steps (4xl, 5xl) with the same 1.25 ratio for big numbers, instead of off-scale sizes.

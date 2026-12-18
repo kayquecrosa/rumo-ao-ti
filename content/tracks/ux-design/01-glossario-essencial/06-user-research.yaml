@@ -1,0 +1,84 @@
+title: Como dobrar o faturamento só conversando com clientes?
+minutes: 5
+term:
+  term: user research
+  aliases:
+    - pesquisa com usuários
+    - pesquisa de usuário
+  definition: Pesquisa com pessoas reais para entender quem elas são, o que precisam, como fazem as coisas hoje
+    e onde têm dificuldade.
+  why: Sem pesquisa, o time projeta para si mesmo e acredita que todo mundo pensa igual a ele. A pesquisa
+    substitui opinião por evidência, diminui o risco de construir algo que ninguém quer e dá argumentos para
+    defender decisões com dados, e não com gosto pessoal.
+  when: Principalmente no começo (fase de discover), antes de desenhar qualquer tela. Mas ela continua em todo o
+    projeto, por exemplo ao testar protótipos ou ao investigar por que uma funcionalidade não está sendo
+    usada.
+  how:
+    - Defina a pergunta que você quer responder, por exemplo "como mestres de obra registram o dia hoje?".
+    - Escolha o método. Entrevista e observação mostram o porquê (qualitativo). Questionário e dados de uso
+      mostram o quanto (quantitativo).
+    - Converse com 5 a 8 pessoas do público certo, com perguntas abertas, sem induzir a resposta.
+    - Organize o que ouviu em padrões, agrupando frases parecidas (síntese ou affinity map).
+    - Transforme os padrões em decisões e compartilhe com o time.
+  example:
+    context: App de diário de obra
+    story: Antes de desenhar o app, a equipe entrevistou 6 arquitetas e acompanhou 3 mestres de obra durante um
+      dia. Descobriu que o registro era feito por foto no WhatsApp e se perdia no meio das conversas. Ninguém
+      tinha pedido "um app de diário de obra". O que as pessoas queriam era achar a foto certa depois. A
+      pesquisa mudou o foco do produto de "registrar" para "encontrar".
+  source:
+    name: Nielsen Norman Group, guia de métodos de pesquisa em UX
+    url: https://www.nngroup.com/articles/which-ux-research-methods/
+challenge:
+  type: choice
+  prompt: Poucas pessoas fecham orçamento de vídeo com você. O que você faz primeiro?
+  options:
+    - label: Baixo o preço
+      feedback: Pode até funcionar, mas é chute. E se o problema não for o preço?
+    - label: Pergunto para quem não fechou o que pesou na decisão
+      correct: true
+      feedback: Isso! Perguntar para pessoas reais troca o achismo por evidência.
+    - label: Mudo o logo e o portfólio
+      feedback: Também é chute. Sem ouvir as pessoas, você não sabe o que mudar.
+concept:
+  text: "Isso é user research: pesquisar com pessoas reais para entender o que elas precisam e onde travam. A
+    opinião do time vira evidência."
+  highlight: "Regra de ouro: pergunte sobre o que a pessoa já fez, não sobre o que ela acha que faria."
+realWorld:
+  prompt: 'Mande agora uma mensagem para um amigo: "qual app você mais odeia usar e por quê?"'
+  detail: 'Quando ele responder, pergunte: "me conta a última vez que isso aconteceu".'
+  input:
+    type: done
+    button: Mandei a mensagem
+    feedback: Pronto, sua primeira entrevista de user research. Pedir a última vez traz fatos, não opiniões.
+case:
+  headline: Faturamento 2x
+  title: O Airbnb foi bater na porta dos anfitriões
+  story: Em 2009, o Airbnb faturava cerca de 200 dólares por semana. Os fundadores foram a Nova York, visitaram
+    anfitriões e perceberam que as fotos dos anúncios eram péssimas. Alugaram uma câmera e fotografaram os
+    apartamentos eles mesmos. Em uma semana, o faturamento dobrou.
+  source:
+    name: First Round Review, How Design Thinking Transformed Airbnb from a Failing Startup to a Billion Dollar
+      Business
+quiz:
+  question: É um bom jeito de fazer user research?
+  items:
+    - statement: Perguntar "você usaria esse app?".
+      answer: nao
+      why: As pessoas são otimistas sobre o futuro. Pergunte sobre o que já fizeram.
+    - statement: Observar alguém usando o produto de verdade.
+      answer: sim
+      why: Observar mostra o que a pessoa faz, não só o que ela diz.
+    - statement: Conversar só com os amigos do time.
+      answer: nao
+      why: Eles pensam como você. Fale com quem usa de verdade.
+boss:
+  question: Como você sabe que o problema que resolveu era real?
+  mustMention:
+    - user research
+  rubric: "Explica que validou com user research: conversou e observou pessoas reais, usou dados, evitou
+    perguntas sobre o futuro, e conta como isso mudou uma decisão, com exemplo."
+  modelAnswer: Eu sei porque fiz user research antes de desenhar. Conversei com seis pessoas do público, pedindo
+    para contarem a última vez que passaram pelo problema, e observei como elas faziam a tarefa no dia a dia.
+    Juntei o que se repetia nas conversas. A pesquisa mostrou que o problema não era registrar as fotos, e sim
+    encontrá-las depois, e isso mudou o foco do projeto.

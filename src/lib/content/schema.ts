@@ -52,27 +52,105 @@ export const termSchema = z.object({
   }),
 });
 
-export const exerciseSchema = z.object({
-  /** In Portuguese. Only technical terms stay in English. */
-  question: text,
-  /** Terms a good answer must use. */
-  mustMention: z.array(text).min(1),
-  /** What a correct answer explains. Used by the AI grader (stage 5). */
-  rubric: text,
+
+/** Text with a maximum size: missions must stay short and visual. */
+const short = (max: number) =>
+  text.refine((value) => value.length <= max, { message: `Keep it under ${max} characters.` });
+
+const source = z.object({ name: text, url: z.url().optional() });
+
+/** One element of the fake phone screen used in "tap" challenges. */
+const mockElement = z.object({
+  kind: z.enum(["title", "text", "field", "error", "button", "button-muted", "link", "image", "card", "toggle"]),
+  label: short(80),
+  /** The element the learner should tap. Exactly one per screen. */
+  correct: z.boolean().optional(),
 });
 
-export const lessonSchema = z.object({
-  title: text,
-  /** What the learner can do after the lesson. */
-  objective: text,
-  /** Estimated reading time in minutes. */
-  minutes: z.number().int().min(1).max(60),
-  /** Key terms: each gets two screens, and they feed the glossary and the flashcards. */
-  terms: z.array(termSchema).min(1).max(6),
-  exercise: exerciseSchema,
+const exactlyOneCorrect = (items: Array<{ correct?: boolean }>) =>
+  items.filter((item) => item.correct).length === 1;
+
+/** The first screen after the intro: the learner tries before reading anything. */
+export const challengeSchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("tap"),
+    prompt: short(140),
+    screen: z.array(mockElement).min(3).max(8).refine(exactlyOneCorrect, "Mark exactly one element as correct."),
+    success: short(170),
+    hint: short(140),
+  }),
+  z.object({
+    type: z.literal("choice"),
+    prompt: short(170),
+    options: z
+      .array(z.object({ label: short(110), correct: z.boolean().optional(), feedback: short(170) }))
+      .min(2)
+      .max(4)
+      .refine(exactlyOneCorrect, "Mark exactly one option as correct."),
+  }),
+  z.object({
+    type: z.literal("order"),
+    prompt: short(140),
+    /** Written in the correct order. The app shuffles them. */
+    items: z.array(short(44)).min(3).max(6),
+    success: short(170),
+  }),
+]);
+
+/** A small task in a real app on the learner's phone. */
+const realWorldSchema = z.object({
+  prompt: short(170),
+  detail: short(170).optional(),
+  input: z.discriminatedUnion("type", [
+    z.object({
+      type: z.literal("counter"),
+      unit: short(50),
+      /** Feedback by range: the first range whose max is >= the count is used. */
+      ranges: z.array(z.object({ max: z.number().int().positive(), feedback: short(170) })).min(2),
+    }),
+    z.object({
+      type: z.literal("choice"),
+      options: z.array(z.object({ label: short(90), feedback: short(170) })).min(2).max(4),
+    }),
+    z.object({ type: z.literal("done"), button: short(40), feedback: short(170) }),
+  ]),
+});
+
+export const missionSchema = z.object({
+  /** The hook on the first screen, as a question or a provocation. */
+  title: short(90),
+  minutes: z.number().int().min(3).max(10),
+  /** The key term, with all the depth (shown in "Saiba mais" and in the glossary). */
+  term: termSchema,
+  challenge: challengeSchema,
+  concept: z.object({ text: short(220), highlight: short(220).optional() }),
+  realWorld: realWorldSchema,
+  case: z.object({
+    headline: short(28),
+    title: short(70),
+    story: short(380),
+    source,
+  }),
+  quiz: z.object({
+    question: short(70),
+    items: z
+      .array(z.object({ statement: short(140), answer: z.enum(["sim", "nao"]), why: short(150) }))
+      .min(3)
+      .max(4),
+  }),
+  boss: z.object({
+    /** In Portuguese. Only technical terms stay in English. */
+    question: short(170),
+    /** Terms a good answer must use. */
+    mustMention: z.array(text).min(1),
+    /** What a correct answer explains. Used by the AI grader (stage 5). */
+    rubric: text,
+    modelAnswer: short(520),
+  }),
 });
 
 export type TrackMeta = z.infer<typeof trackSchema>;
 export type ModuleMeta = z.infer<typeof moduleSchema>;
-export type LessonMeta = z.infer<typeof lessonSchema>;
+export type MissionMeta = z.infer<typeof missionSchema>;
+export type Challenge = z.infer<typeof challengeSchema>;
 export type Term = z.infer<typeof termSchema>;

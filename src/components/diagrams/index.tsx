@@ -14,7 +14,7 @@ import {
 } from "./more";
 
 /*
- * Lesson diagrams drawn in SVG with design tokens, so they follow light
+ * Mission diagrams drawn in SVG with design tokens, so they follow light
  * and dark mode. Each one has a <title> and <desc> for screen readers.
  */
 

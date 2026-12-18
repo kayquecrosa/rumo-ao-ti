@@ -1,0 +1,90 @@
+title: Existe uma lista de regras para achar erros numa tela?
+minutes: 5
+term:
+  term: heuristic evaluation
+  aliases:
+    - avaliação heurística
+    - heurísticas de Nielsen
+  definition: Uma revisão feita por especialistas, que analisam a interface comparando com uma lista de
+    princípios de usabilidade (heurísticas). As mais usadas são as 10 heurísticas de Nielsen.
+  why: É rápida e barata, porque não precisa recrutar usuários. Encontra problemas comuns e conhecidos antes do
+    teste com pessoas, que fica livre para descobrir os problemas que só usuários reais revelam. Não substitui
+    o usability testing, complementa.
+  when: Antes de um usability testing, para limpar os problemas óbvios. Também quando você entra num projeto
+    novo e precisa de um diagnóstico rápido, ou quando não há tempo nem verba para testar com usuários.
+  how:
+    - Escolha o fluxo ou as telas que serão avaliadas.
+    - Peça para 3 a 5 avaliadores revisarem separados, cada um passando pelas 10 heurísticas.
+    - Para cada problema, anote a tela, qual heurística foi violada e a gravidade, de 0 (não é problema) a 4
+      (catástrofe).
+    - Junte as listas, remova repetições e ordene pela gravidade.
+    - Proponha uma correção para cada problema grave.
+  example:
+    context: Formulário de cadastro
+    story: Numa avaliação heurística de um cadastro, três problemas apareceram. A senha era recusada só depois de
+      enviar, sem explicar as regras antes (heurística 5, error prevention). A mensagem de erro dizia apenas
+      "dados inválidos" (heurística 9, ajudar a sair do erro). E não havia indicação de quantas etapas
+      faltavam (heurística 1, visibility of system status). Tudo foi corrigido antes do teste com usuários.
+  diagram: nielsen-heuristics
+  source:
+    name: Jakob Nielsen, 10 Usability Heuristics for User Interface Design
+    url: https://www.nngroup.com/articles/ten-usability-heuristics/
+challenge:
+  type: choice
+  prompt: Você apagou uma foto sem querer e o app não oferece "Desfazer". Qual regra de usabilidade foi quebrada?
+  options:
+    - label: Dar controle e liberdade ao usuário
+      correct: true
+      feedback: "Isso! É a heurística 3 de Nielsen: deixar desfazer e sair de erros."
+    - label: Usar cores bonitas
+      feedback: Não é sobre visual. É sobre conseguir voltar atrás.
+    - label: Carregar mais rápido
+      feedback: Velocidade importa, mas o problema aqui é não poder desfazer.
+concept:
+  text: "Isso é heuristic evaluation: revisar uma tela comparando com regras conhecidas de usabilidade. As mais
+    famosas são as 10 heurísticas de Nielsen."
+  highlight: É rápida e barata, porque não precisa de usuários. Mas complementa o teste com pessoas, não substitui.
+realWorld:
+  prompt: Abra o Gmail ou outro app de email e envie um email para você mesmo.
+  detail: Logo depois de enviar, apareceu a opção "Desfazer"?
+  input:
+    type: choice
+    options:
+      - label: Sim, apareceu
+        feedback: "É a heurística 3 em ação: controle e liberdade para desfazer."
+      - label: Não apareceu
+        feedback: Seu app quebra a heurística 3. Mandou errado, não tem volta.
+      - label: Não uso app de email
+        feedback: "Tente no WhatsApp: apagar uma mensagem enviada é outra forma de desfazer."
+case:
+  headline: Desfazer envio
+  title: O botão que salvou milhões de emails
+  story: 'Em 2009, o Gmail testou o "Desfazer envio" como recurso experimental: o email esperava alguns segundos
+    antes de sair. Fez tanto sucesso que, em 2015, virou padrão para todos. É a heurística de controle e
+    liberdade aplicada no dia a dia.'
+  source:
+    name: Blog oficial do Gmail (2009 e 2015)
+quiz:
+  question: Isso quebra uma heurística de Nielsen?
+  items:
+    - statement: A mensagem de erro diz só "dados inválidos".
+      answer: sim
+      why: "Quebra a 9: o erro deve dizer o que houve e como resolver."
+    - statement: O app mostra "Enviando..." enquanto envia.
+      answer: nao
+      why: "Isso cumpre a 1: mostrar o que está acontecendo."
+    - statement: Cada tela usa um ícone diferente para voltar.
+      answer: sim
+      why: "Quebra a 4: consistência e padrões."
+boss:
+  question: Você tem pouco tempo e dinheiro para avaliar a usabilidade de um app. O que você faria?
+  mustMention:
+    - heuristic evaluation
+    - usability testing
+  rubric: Propõe começar com uma heuristic evaluation (rápida, sem usuários, com as 10 heurísticas de Nielsen) e
+    depois um usability testing com cerca de 5 pessoas. Explica que a avaliação heurística complementa, mas
+    não substitui, o teste com usuários, e menciona priorizar por gravidade.
+  modelAnswer: "Começaria com uma heuristic evaluation: eu e mais dois avaliadores revisaríamos as telas
+    principais usando as 10 heurísticas de Nielsen, anotando cada problema e a gravidade. Isso é rápido e não
+    precisa de usuários. Depois faria um usability testing com cerca de cinco pessoas, porque a avaliação
+    heurística complementa, mas não substitui, ver pessoas reais usando."

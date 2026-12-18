@@ -108,3 +108,15 @@ Termos técnicos que apareceram durante a construção. Este arquivo alimenta o 
 - **Chrome DevTools Protocol (CDP):** forma de controlar o Chrome por código, usada aqui para testar cliques e tirar prints automaticamente.
 - **Search ranking:** ordenar os resultados da busca pelo que é mais relevante primeiro.
 - **Alias:** outro nome para a mesma coisa, como "protótipo" para "prototype".
+
+## Missões: novo formato de conteúdo (2026-12-18)
+
+- **User research com 1 usuário:** mesmo num produto pessoal, perguntar como a pessoa aprende mudou o produto inteiro.
+- **Prototype test:** testar uma versão jogável no celular antes de reconstruir tudo.
+- **Retrieval practice / testing effect:** tentar responder antes de ler fixa mais do que só ler. É a base do "desafio primeiro".
+- **Microlearning:** aprender em blocos curtos, de poucos minutos.
+- **Gamification:** XP, retorno imediato e "chefão" para dar sensação de progresso.
+- **Data-driven UI:** a tela é montada a partir de dados (o YAML), então uma missão nova não exige código novo.
+- **Discriminated union:** um tipo que pode ter formatos diferentes, escolhidos por um campo (aqui, `type: tap | choice | order`).
+- **Seeded shuffle:** embaralhar sempre na mesma ordem a partir de uma "semente", para o servidor e o navegador mostrarem igual.
+- **Hydration mismatch:** quando o HTML do servidor é diferente do que o React gera no navegador. Evitado com o seeded shuffle.

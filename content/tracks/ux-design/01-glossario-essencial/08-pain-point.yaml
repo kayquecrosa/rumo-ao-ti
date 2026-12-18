@@ -1,0 +1,94 @@
+title: O que mais te irrita no app que você mais usa?
+minutes: 5
+term:
+  term: pain point
+  aliases:
+    - dor
+    - ponto de dor
+  definition: Um problema, frustração ou dificuldade que a pessoa enfrenta ao tentar fazer algo. É o que mais
+    incomoda na experiência atual.
+  why: Pain points mostram onde está o valor. Um produto que resolve uma dor real tem motivo para ser usado.
+    Eles também ajudam a priorizar, porque nem toda dor tem o mesmo peso, e o time precisa escolher qual
+    resolver primeiro.
+  when: Eles aparecem na pesquisa, entram na persona e no user journey map, e depois viram critério para
+    priorizar o que construir.
+  how:
+    - Na pesquisa, preste atenção em reclamações, gambiarras e atalhos que as pessoas inventaram.
+    - Escreva cada dor do ponto de vista do usuário, por exemplo "não consigo achar a foto de ontem".
+    - Avalie cada dor por frequência (acontece sempre?) e impacto (atrapalha muito?).
+    - Escolha as dores mais frequentes e de maior impacto para resolver primeiro.
+  example:
+    context: Delivery de comida
+    story: Numa pesquisa com clientes de um app de delivery, três dores apareceram. Taxa de entrega alta, falta de
+      opções saudáveis e não saber onde o pedido está. A terceira era a mais frequente e gerava mais ligações
+      para o suporte. O time priorizou o rastreio do pedido em tempo real, e os chamados de "cadê meu pedido?"
+      caíram.
+  source:
+    name: Termo usado em pesquisa de usuários e em estratégia de produto (Nielsen Norman Group)
+challenge:
+  type: tap
+  prompt: Você está esperando a sua comida. Toque no que mais te deixa ansioso nesta tela.
+  screen:
+    - kind: title
+      label: "Pedido #4821"
+    - kind: image
+      label: Foto do restaurante
+    - kind: card
+      label: "Status: recebido (há 40 min)"
+      correct: true
+    - kind: button
+      label: Pedir de novo
+    - kind: link
+      label: Ajuda
+  success: "Isso! 40 minutos sem atualização é um pain point: a dor de não saber o que está acontecendo."
+  hint: Isso não incomoda tanto. O que te deixaria sem saber se a comida vem?
+concept:
+  text: "Isso é um pain point: uma dor ou frustração que a pessoa vive ao tentar fazer algo. É ali que um
+    produto ganha ou perde clientes."
+  highlight: Nem toda dor pesa igual. Resolva primeiro a mais frequente e a que mais atrapalha.
+realWorld:
+  prompt: Abra o app que você mais usa no dia. Qual é a maior dor dele?
+  input:
+    type: choice
+    options:
+      - label: Lento ou travando
+        feedback: Desempenho é um pain point clássico. Ninguém gosta de esperar.
+      - label: Difícil achar o que eu quero
+        feedback: Dor de navegação. Costuma ser problema de information architecture.
+      - label: Notificações demais
+        feedback: Dor de interrupção. Muitos apps perdem usuários por isso.
+      - label: Nada me irrita nele
+        feedback: Ótimo sinal para o app! É raro, e é por isso que você continua usando.
+case:
+  headline: US$ 40 de multa
+  title: A multa que inspirou a Netflix
+  story: "Reed Hastings conta que pagou 40 dólares de multa por devolver um filme atrasado na locadora. A dor
+    das multas virou a base da Netflix: aluguel por assinatura, sem multa por atraso. Anos depois, a
+    Blockbuster, que lucrava com essas multas, faliu."
+  source:
+    name: Reed Hastings em entrevistas. Marc Randolph, cofundador, conta outra versão no livro That Will Never
+      Work (2019)
+quiz:
+  question: Isso é um pain point?
+  items:
+    - statement: Ter que digitar o mesmo endereço toda vez.
+      answer: sim
+      why: Repetir trabalho à toa é uma dor clássica.
+    - statement: O app ter modo escuro.
+      answer: nao
+      why: Isso é um recurso, não uma dor.
+    - statement: Só descobrir o preço final no último passo da compra.
+      answer: sim
+      why: Surpresa no preço é dor e faz as pessoas desistirem.
+boss:
+  question: Como você decide qual pain point resolver primeiro?
+  mustMention:
+    - pain point
+    - user research
+  rubric: Explica que os pain points vêm da pesquisa e são priorizados por frequência e impacto (e esforço), com
+    um exemplo.
+  modelAnswer: Primeiro eu levanto os pain points com user research, ouvindo e observando pessoas reais. Depois
+    avalio cada um por frequência, se acontece sempre, e por impacto, se atrapalha muito ou faz a pessoa
+    desistir. Também considero o esforço para resolver. Num app de delivery, por exemplo, não saber onde está
+    o pedido era a dor mais frequente e gerava muitas ligações para o suporte, então foi a primeira a ser
+    resolvida.

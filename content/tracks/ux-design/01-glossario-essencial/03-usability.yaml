@@ -1,0 +1,95 @@
+title: Por que alguns apps parecem fáceis e outros dão raiva?
+minutes: 5
+term:
+  term: usability
+  aliases:
+    - usabilidade
+  definition: O quanto um produto é fácil de aprender e de usar para alcançar um objetivo, com eficiência,
+    poucos erros e satisfação.
+  why: Se a pessoa não consegue completar a tarefa, nenhum recurso importa. Medir usabilidade troca o achismo
+    por evidência, como quantas pessoas conseguiram, em quanto tempo e com quantos erros. Jakob Nielsen divide
+    a usabilidade em 5 qualidades, learnability (fácil de aprender), efficiency (rápido de usar), memorability
+    (fácil de lembrar), errors (poucos erros) e satisfaction (agradável).
+  when: Em qualquer momento em que exista algo para testar, até um rascunho em papel. Quanto mais cedo, mais
+    barato corrigir. Também depois do lançamento, para descobrir onde as pessoas travam.
+  how:
+    - Escolha uma tarefa importante, por exemplo fazer um Pix ou criar uma conta.
+    - Defina como medir, como taxa de sucesso, tempo e número de erros.
+    - Observe de 5 a 8 pessoas tentando a tarefa, sem ajudar e sem explicar.
+    - Anote onde elas travam, corrija o problema e teste de novo.
+  example:
+    context: Cadastro de um app de delivery
+    story: Uma equipe pediu para 5 pessoas criarem uma conta no app. Só 2 conseguiram. As outras 3 não perceberam
+      que o código chegava por SMS e ficaram esperando um email. A equipe trocou o texto da tela para
+      "Enviamos um código por SMS para o seu celular" e testou de novo. Desta vez, 5 de 5 conseguiram. A
+      usabilidade melhorou sem mudar nada no visual.
+  source:
+    name: Jakob Nielsen, artigo Usability 101 (Nielsen Norman Group)
+    url: https://www.nngroup.com/articles/usability-101-introduction-to-usability/
+challenge:
+  type: tap
+  prompt: Você tentou entrar num app e deu erro. Toque no que mais te atrapalha.
+  screen:
+    - kind: title
+      label: Entrar
+    - kind: field
+      label: seu@email.com
+    - kind: field
+      label: ••••••••••
+    - kind: error
+      label: Erro 403. Tente novamente.
+      correct: true
+    - kind: button-muted
+      label: Continuar
+    - kind: link
+      label: esqueci minha senha
+  success: Isso! A mensagem não diz o que deu errado nem como resolver.
+  hint: Esse está normal. O que te deixaria sem saber o que fazer?
+concept:
+  text: "Isso tem nome: usability. É o quanto um app é fácil de usar para fazer o que você quer, sem travar e
+    sem errar."
+  highlight: '"Erro 403" não diz o que você fez de errado nem como resolver. A tela é bonita, mas a usability é ruim.'
+realWorld:
+  prompt: Abra o app do seu banco agora e vá até a tela de fazer um Pix.
+  detail: Não precisa enviar nada. Só conte quantos toques levou.
+  input:
+    type: counter
+    unit: toques até a tela do Pix
+    ranges:
+      - max: 3
+        feedback: Ótima usability! O banco deixou o caminho curto.
+      - max: 6
+        feedback: Razoável. Dá para chegar, mas tem atrito no caminho.
+      - max: 99
+        feedback: "Tem problema aí. Times de UX medem exatamente isso: toques, tempo e erros."
+case:
+  headline: US$ 300 milhões
+  title: O botão que valia 300 milhões
+  story: 'Uma grande loja online obrigava as pessoas a criar conta antes de comprar, e muita gente desistia ali.
+    A solução foi trocar o botão "Cadastrar" por "Continuar", deixando comprar sem conta. Resultado: 300
+    milhões de dólares a mais em vendas no primeiro ano.'
+  source:
+    name: Jared Spool, The $300 Million Button (2009)
+quiz:
+  question: É problema de usability?
+  items:
+    - statement: Você não acha o botão de cancelar a assinatura.
+      answer: sim
+      why: Não achar uma ação importante é problema de usability.
+    - statement: Você acha a cor do app feia.
+      answer: nao
+      why: Gosto visual não é usability, desde que dê para usar bem.
+    - statement: O app apaga o que você digitou quando a internet cai.
+      answer: sim
+      why: Perder trabalho por um erro é uma falha grave de usability.
+boss:
+  question: O que é usability e como você mediria isso num app?
+  mustMention:
+    - usability
+  rubric: "Define usability como facilidade de usar para atingir um objetivo, com eficiência, poucos erros e
+    satisfação. Propõe medir com pessoas reais fazendo tarefas: taxa de sucesso, tempo e erros. Dá um
+    exemplo."
+  modelAnswer: "Usability é o quanto um produto é fácil de usar para alcançar um objetivo, com poucos erros. Eu
+    mediria com um teste: pediria para cinco pessoas fazerem uma tarefa, como um Pix, e mediria quantas
+    conseguem, em quanto tempo e quantos erros cometem. Hoje mesmo contei os toques até o Pix no meu banco, e
+    esse tipo de número mostra onde tem atrito."

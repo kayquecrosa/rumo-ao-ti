@@ -36,7 +36,7 @@ Por que existe: numa entrevista para UX Design / AI Engineer fiquei em 2º de 6 
 | Banco | PostgreSQL no Railway | Já tenho assinatura do Railway |
 | ORM | Prisma | Fácil de ler e de explicar |
 | Login | Better Auth com email e senha, um único usuário, cadastro desativado | Sucessor recomendado do Auth.js (que está em beta e em manutenção); senha com hash |
-| Conteúdo | Arquivos MDX no repositório | Aulas versionadas no Git, fáceis de editar |
+| Conteúdo | Missões em YAML no repositório, validadas com Zod | Conteúdo versionado no Git, curto e interativo |
 | Hospedagem | Railway (app + Postgres + cron) | Link público para portfólio |
 | Correção de exercícios | API da Anthropic (Claude), chave em `ANTHROPIC_API_KEY` | Corrige respostas abertas como um entrevistador |
 | Notificações | Web Push (PWA) | O iPhone recebe push de site instalado na tela inicial (iOS 16.4+) |
@@ -147,12 +147,20 @@ exercise:
 
 ## Trilhas de conteúdo
 
-Cada aula tem: objetivo, introdução, **termos-chave** (que entram no glossário automaticamente), flashcards e o exercício de entrevista (ver "Exercícios").
+**Formato do conteúdo: missões, não aulas para ler.** Eu não gosto de ler e aprendo fazendo, em pausas curtas (celular ou PC), com apps do dia a dia, histórias de empresas e jogos. Por isso cada termo-chave vira uma **missão de ~5 minutos**, um arquivo YAML em `/content/tracks/<trilha>/<NN-módulo>/<NN-missão>.yaml`, com 8 telas:
+1. **Abertura:** uma pergunta-gancho.
+2. **Desafio primeiro:** eu tento antes de qualquer explicação (tocar no problema de uma tela, escolher uma opção ou colocar em ordem).
+3. **Conceito:** no máximo 220 caracteres, com o desenho e um "Saiba mais" recolhido com o conteúdo completo.
+4. **Missão no mundo real:** uma tarefa num app do meu celular (banco, iFood, Instagram, WhatsApp, Uber) ou no meu trabalho com vídeo.
+5. **Caso real de empresa:** curto, com número e fonte.
+6. **Jogo rápido:** 3 perguntas de sim ou não.
+7. **Chefão:** a pergunta de entrevista, com resposta modelo.
+8. **Fim:** XP e próxima missão.
+A validação limita o tamanho de cada texto. Nada de parágrafos.
 
-**Todo termo-chave precisa ter fundamento, nunca só a definição.** Cada termo tem duas telas:
-1. **O que é:** definição curta, desenho (diagrama) quando o conceito é visual, **por que existe** (que problema resolve) e **quando usar** (em que momento do projeto).
-2. **Na prática:** **como usar** (passo a passo) e um **exemplo real** mostrando o termo sendo usado num projeto, de preferência próximo da minha realidade.
-Sempre com a **fonte** (de onde vem o conceito), para eu poder citar na entrevista. A validação do conteúdo exige todos esses campos.
+**Todo termo-chave precisa ter fundamento, nunca só a definição.** No YAML da missão, o termo tem: definição curta, **por que existe**, **quando usar**, **como usar** (passo a passo), um **exemplo** e a **fonte**, mais um desenho (diagrama SVG) quando o conceito é visual. Isso aparece no "Saiba mais" e no glossário. A validação exige todos esses campos.
+
+Ritmo e metas (aula nova 3x por semana, meta semanal) ainda falam em "aulas". Na Etapa 6 eu decido como isso fica com missões.
 
 ### 1. UX Design (prioridade)
 - Glossário essencial de UX para entrevista: user research, persona, user journey map, information architecture, wireframe, prototype, usability testing, heuristic evaluation (heurísticas de Nielsen), affordance, mental model, design thinking, double diamond, MVP, A/B test
@@ -238,7 +246,7 @@ Cada etapa só termina com: funcionando, commit feito e deploy no Railway atuali
 1. **Fundação:** criar o projeto Next.js + TypeScript + Tailwind, subir no GitHub, publicar um "hello world" no Railway e já deixar o site **instalável no celular** (web app manifest + ícone). Pronto quando: link público no ar e o app aparece na tela inicial do iPhone.
 2. **Design system:** tokens, tipografia, componentes base (Button, Card, Input, ProgressBar, Badge) e a página `/design-system`. Pronto quando: claro/escuro funcionando e contraste AA conferido.
 3. **Login + banco:** Postgres no Railway, Prisma, Better Auth com um usuário. Pronto quando: só eu acesso as páginas internas.
-4. **Conteúdo:** estrutura de trilhas/módulos/aulas em MDX. Começar pelo **glossário de UX**. Pronto quando: consigo ler uma aula e ver os termos no glossário.
+4. **Conteúdo:** trilhas, módulos e missões em YAML. Começar pelo **glossário de UX**. Pronto quando: consigo jogar uma missão e ver os termos no glossário.
 5. **Exercícios + progresso:** flashcards por aula, revisão diária com repetição espaçada, exercício de entrevista corrigido pela API da Anthropic, tempo ativo, conclusão de aula. Pronto quando: ser aprovado no exercício registra a aula como concluída no banco, e reprovar mostra o feedback.
 6. **Gamificação + projetos:** meta diária, meta semanal de 3 aulas, sequência, folga, XP, entrega e correção de projeto de módulo, página `/projects`. Pronto quando: o painel mostra o status do dia corretamente.
 7. **PWA + push:** manifest, service worker, inscrição em push, cron dos 3 lembretes. Pronto quando: recebo o lembrete no iPhone.
@@ -252,7 +260,7 @@ A partir da etapa 4, **cada hora construindo vale uma hora estudando** o conteú
 ## Estrutura de pastas sugerida
 
 ```
-/content/tracks/<track>/<module>/<lesson>.mdx
+/content/tracks/<track>/<NN-module>/<NN-mission>.yaml
 /docs/design-decisions.md
 /docs/learning-log.md
 /prisma/schema.prisma

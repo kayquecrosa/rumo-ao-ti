@@ -1,0 +1,84 @@
+title: Por que o ícone de salvar ainda é um disquete?
+minutes: 5
+term:
+  term: mental model
+  aliases:
+    - modelo mental
+  definition: A ideia que a pessoa tem na cabeça de como algo funciona, construída pelas experiências
+    anteriores. Ela usa esse modelo para prever o que vai acontecer quando agir.
+  why: As pessoas não leem manual. Elas usam um produto novo esperando que ele funcione como os que já conhecem.
+    Quando o produto segue o mental model delas, parece fácil. Quando contraria, parece difícil, mesmo que
+    seja logicamente correto.
+  when: Ao definir nomes, ícones, fluxos e a organização do produto. E ao investigar por que as pessoas erram
+    sempre no mesmo lugar, porque isso costuma ser um choque entre o modelo do usuário e o do sistema.
+  how:
+    - Na pesquisa, pergunte como a pessoa faz a tarefa hoje e o que ela espera que aconteça.
+    - Siga padrões que ela já conhece de outros apps (Jakob's Law, as pessoas passam a maior parte do tempo em
+      outros produtos).
+    - Use as palavras que ela usa, e não termos técnicos internos.
+    - Quando precisar fugir do padrão, explique a diferença no momento certo, dentro da interface.
+  example:
+    context: Botão de salvar
+    story: Um app de anotações salvava automaticamente, mas não mostrava isso. As pessoas, acostumadas com
+      programas antigos, procuravam um botão "Salvar", não achavam e ficavam com medo de perder o texto,
+      fazendo cópias no email. O mental model era "preciso salvar". A solução foi mostrar "Salvo agora"
+      discretamente no topo. O medo sumiu, sem mudar o funcionamento.
+  source:
+    name: Nielsen Norman Group, artigo Mental Models
+    url: https://www.nngroup.com/articles/mental-models/
+challenge:
+  type: choice
+  prompt: Quase ninguém usa disquete há 20 anos. Por que o ícone de salvar continua sendo um?
+  options:
+    - label: Os designers esqueceram de trocar
+      feedback: Não foi esquecimento. Trocar teria um custo para as pessoas.
+    - label: As pessoas já aprenderam que aquilo significa salvar
+      correct: true
+      feedback: Isso! O ícone vive na cabeça das pessoas, não na tecnologia.
+    - label: Porque é mais bonito
+      feedback: Beleza não é o motivo. O motivo está no que as pessoas esperam.
+concept:
+  text: "Isso é mental model: a ideia que a pessoa tem de como algo funciona, aprendida com outras experiências.
+    Ela usa isso para prever o que vai acontecer."
+  highlight: Siga o que as pessoas já conhecem. Elas passam a maior parte do tempo em outros apps, não no seu.
+realWorld:
+  prompt: Abra um app que você quase nunca usa. Você sabia como voltar para a tela anterior?
+  input:
+    type: choice
+    options:
+      - label: Sim, na seta do canto
+        feedback: "Mental model funcionando: você aprendeu isso em outros apps."
+      - label: Arrastei a tela para o lado
+        feedback: "Também é mental model: o gesto de voltar do iPhone."
+      - label: Fiquei perdido
+        feedback: O app fugiu do padrão. Isso quebra o mental model e frustra.
+case:
+  headline: Botão Iniciar
+  title: A Microsoft tirou o botão Iniciar e teve que voltar
+  story: Em 2012, o Windows 8 removeu o botão Iniciar, que existia desde 1995. Muita gente não sabia mais abrir
+    programas ou desligar o computador. A reação foi tão forte que a Microsoft trouxe o botão de volta no
+    Windows 8.1, em 2013.
+  source:
+    name: Microsoft, lançamentos do Windows 8 (2012) e do Windows 8.1 (2013)
+quiz:
+  question: Isso respeita o mental model das pessoas?
+  items:
+    - statement: O carrinho de compras no canto de cima da loja online.
+      answer: sim
+      why: Todo mundo já espera o carrinho ali.
+    - statement: Deslizar para a direita apaga tudo, sem aviso.
+      answer: nao
+      why: Gesto inesperado com consequência grave quebra a expectativa.
+    - statement: Um X no canto para fechar uma janela.
+      answer: sim
+      why: "Padrão conhecido: a pessoa nem pensa."
+boss:
+  question: O que é mental model e por que ele importa no design?
+  mustMention:
+    - mental model
+  rubric: Explica que é a expectativa construída por experiências anteriores, que produtos que seguem padrões
+    parecem fáceis, e dá um exemplo de quebra e de solução.
+  modelAnswer: Mental model é a ideia que a pessoa tem de como algo funciona, construída com o que ela já usou
+    antes. Quando o produto segue esse modelo, parece fácil. Quando contraria, parece difícil, mesmo sendo
+    lógico. O Windows 8, por exemplo, tirou o botão Iniciar e as pessoas se perderam, até a Microsoft trazer o
+    botão de volta. Por isso eu sigo padrões conhecidos e uso as palavras dos usuários.

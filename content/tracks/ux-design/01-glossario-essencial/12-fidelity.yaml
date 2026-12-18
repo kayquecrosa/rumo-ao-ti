@@ -1,0 +1,88 @@
+title: Um bloco de madeira pode ser um protótipo?
+minutes: 5
+term:
+  term: fidelity
+  aliases:
+    - fidelidade
+    - low-fi
+    - hi-fi
+  definition: O quanto um desenho ou protótipo se parece com o produto final. Baixa fidelidade (low-fi) é
+    rascunho. Alta fidelidade (hi-fi) parece o app de verdade, com cores, textos reais e interação.
+  why: Cada nível de fidelidade responde a perguntas diferentes e custa tempos diferentes. Usar alta fidelidade
+    cedo demais gasta tempo em detalhes que ainda vão mudar. Usar baixa fidelidade tarde demais não permite
+    testar coisas como legibilidade e microinterações.
+  when: Baixa fidelidade no começo, para explorar ideias e estrutura. Média para validar fluxos. Alta perto do
+    fim, para testar detalhes visuais, textos e o handoff para o desenvolvimento.
+  how:
+    - Pergunte primeiro o que você precisa descobrir com esse teste.
+    - Para estrutura e fluxo, use baixa fidelidade (papel ou wireframe).
+    - Para texto, hierarquia visual e sensação de uso, use alta fidelidade.
+    - Aumente a fidelidade aos poucos, conforme as decisões ficam mais certas.
+  example:
+    context: Redesign de um checkout
+    story: Um time queria testar se as pessoas entendiam o novo checkout em 2 etapas. Fizeram primeiro um
+      protótipo em papel e testaram com 5 pessoas numa tarde. Descobriram que a etapa de endereço confundia.
+      Só depois de corrigir isso montaram a versão de alta fidelidade no Figma, para testar textos, cores dos
+      botões e mensagens de erro.
+  diagram: fidelity-spectrum
+  source:
+    name: Nielsen Norman Group, artigo UX Prototypes, Low Fidelity vs. High Fidelity
+    url: https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/
+challenge:
+  type: choice
+  prompt: Você quer descobrir rápido se as pessoas entendem o caminho de compra do seu app. O que você usa?
+  options:
+    - label: Um rascunho em papel ou um wireframe simples
+      correct: true
+      feedback: Isso! Para testar caminho e estrutura, baixa fidelidade é rápida e barata.
+    - label: Um protótipo final com cores e animações
+      feedback: Funciona, mas leva dias. Para testar o caminho, é investimento cedo demais.
+    - label: Programar o app de verdade
+      feedback: É o jeito mais caro de descobrir que o caminho estava errado.
+concept:
+  text: "Isso é fidelity: o quanto um desenho ou protótipo se parece com o produto final. Baixa fidelidade é
+    rascunho. Alta parece o app real."
+  highlight: Pergunte primeiro o que você quer descobrir. A fidelidade certa é a mais barata que responde a pergunta.
+realWorld:
+  prompt: Seu cliente quer aprovar a ideia de um vídeo. O que você mostra primeiro?
+  input:
+    type: choice
+    options:
+      - label: Roteiro e storyboard rabiscado
+        feedback: "Baixa fidelidade: rápido de mudar, foco na ideia."
+      - label: Um trecho editado de 10 segundos
+        feedback: "Média fidelidade: bom para testar ritmo e estilo."
+      - label: O vídeo quase pronto
+        feedback: "Alta fidelidade: ótimo no final, caro se a ideia mudar."
+case:
+  headline: Bloco de madeira
+  title: O PalmPilot começou num pedaço de madeira
+  story: Jeff Hawkins, criador do PalmPilot, cortou um bloco de madeira do tamanho do aparelho e andou com ele
+    no bolso por semanas, fingindo anotar compromissos com um palito. Assim descobriu o tamanho certo e as
+    funções essenciais antes de gastar com eletrônica.
+  source:
+    name: Jeff Hawkins, em entrevistas sobre a criação do PalmPilot (1996)
+quiz:
+  question: Isso é baixa fidelidade?
+  items:
+    - statement: Um desenho de tela feito à mão.
+      answer: sim
+      why: Rascunho é a menor fidelidade.
+    - statement: Um protótipo no Figma com cores e animações.
+      answer: nao
+      why: Isso é alta fidelidade.
+    - statement: Um wireframe com caixas cinzas.
+      answer: sim
+      why: Wireframe é baixa ou média fidelidade.
+boss:
+  question: Quando você usaria baixa e quando usaria alta fidelidade?
+  mustMention:
+    - fidelity
+    - wireframe
+    - prototype
+  rubric: Baixa fidelidade no começo para explorar estrutura e fluxo de forma barata; alta no fim para testar
+    detalhes visuais, textos e interação; a escolha depende do que se quer descobrir.
+  modelAnswer: Eu escolho a fidelity pelo que preciso descobrir. No começo, para testar estrutura e caminho, uso
+    baixa fidelidade, como um rascunho ou um wireframe, porque é rápido e barato de mudar. Quando o fluxo já
+    está validado, uso um prototype de alta fidelidade para testar textos, hierarquia visual e
+    microinterações. Aumento a fidelidade aos poucos, conforme as decisões ficam mais seguras.

@@ -1,0 +1,81 @@
+title: Como contar um projeto numa entrevista sem se perder?
+minutes: 5
+term:
+  term: double diamond
+  aliases:
+    - diamante duplo
+  definition: Um modelo de processo com dois losangos. O primeiro explora e define o problema, o segundo explora
+    e entrega a solução.
+  why: Ele deixa claro que um projeto tem dois momentos de abrir (explorar muitas possibilidades) e dois de
+    fechar (escolher). Sem isso, é comum explorar soluções antes de ter certeza de qual é o problema. A ideia
+    central é resolver o problema certo antes de resolver o problema do jeito certo.
+  when: Para planejar e explicar um projeto inteiro, do zero até a entrega. Em entrevista, é uma forma clara de
+    contar como você conduziu um case.
+  how:
+    - Discover (abrir). Pesquise sem filtrar, com entrevistas, dados e concorrentes.
+    - Define (fechar). Resuma o que aprendeu e escolha um problema claro.
+    - Develop (abrir). Gere e prototipe várias soluções.
+    - Deliver (fechar). Teste, escolha a melhor e entregue. Depois meça e, se precisar, repita.
+  example:
+    context: Contando um case na entrevista
+    story: '"No Discover, entrevistei 6 clientes e li os chamados de suporte. No Define, percebi que o problema
+      não era o preço, e sim que as pessoas não entendiam o prazo de entrega. No Develop, testei 3 formas de
+      mostrar o prazo em protótipos. No Deliver, lançamos a versão com o prazo na página do produto, e os
+      chamados sobre entrega caíram." Contar assim mostra o seu processo, e não só a tela final.'
+  diagram: double-diamond
+  source:
+    name: Design Council, Reino Unido (2005)
+    url: https://www.designcouncil.org.uk/our-resources/the-double-diamond/
+challenge:
+  type: choice
+  prompt: 'Um cliente diz: "quero um vídeo para vender mais". Qual é o primeiro passo?'
+  options:
+    - label: Escolher a trilha sonora
+      feedback: Isso já é solução. Ainda não sabemos qual é o problema.
+    - label: Descobrir por que as vendas estão baixas
+      correct: true
+      feedback: Isso! Primeiro abrir o problema e entender. Só depois pensar na solução.
+    - label: Gravar três versões e ver qual fica melhor
+      feedback: Testar versões é ótimo, mas vem depois de entender o problema.
+concept:
+  text: "Esse raciocínio é o double diamond: dois losangos. O primeiro abre e fecha o problema. O segundo abre e
+    fecha a solução."
+  highlight: Resolver o problema certo antes de resolver o problema do jeito certo.
+realWorld:
+  prompt: Lembre de um trabalho recente seu, de vídeo ou qualquer outro.
+  detail: "Conte em voz alta, em 4 frases: o que descobriu, o que decidiu, o que testou e o que entregou."
+  input:
+    type: done
+    button: Contei em voz alta
+    feedback: Isso é contar um case no formato do double diamond. Recrutador adora.
+case:
+  headline: 11 marcas
+  title: O padrão que as grandes marcas seguiam
+  story: "O Design Council, do Reino Unido, apresentou o double diamond em 2005. Depois, num estudo com 11
+    marcas globais, entre elas LEGO, Sony, Starbucks e Microsoft, mostrou que todas seguiam o mesmo padrão:
+    abrir e fechar duas vezes, primeiro o problema, depois a solução."
+  source:
+    name: Design Council, The Double Diamond e o estudo Eleven Lessons (2007)
+    url: https://www.designcouncil.org.uk/our-resources/the-double-diamond/
+quiz:
+  question: Isso é um momento de abrir (explorar)?
+  items:
+    - statement: Entrevistar clientes sem filtrar nada.
+      answer: sim
+      why: "Discover é abrir: coletar tudo."
+    - statement: Escolher um único problema para resolver.
+      answer: nao
+      why: "Isso é fechar: a fase define."
+    - statement: Criar várias ideias de solução.
+      answer: sim
+      why: Develop é abrir de novo, agora para soluções.
+boss:
+  question: Como você conduziu um projeto do começo ao fim? Use o double diamond.
+  mustMention:
+    - double diamond
+  rubric: Organiza o relato em discover, define, develop e deliver, mostrando momentos de explorar e de decidir,
+    com um exemplo concreto e um resultado.
+  modelAnswer: "Eu uso o double diamond. No discover, entrevistei clientes e analisei dados para entender o
+    problema. No define, escolhi o problema principal: as pessoas não entendiam o prazo de entrega. No
+    develop, criei e testei três protótipos de como mostrar o prazo. No deliver, lançamos a melhor versão e os
+    chamados sobre entrega caíram. Primeiro garanti que era o problema certo, depois a solução certa."

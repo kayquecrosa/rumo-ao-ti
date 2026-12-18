@@ -1,0 +1,82 @@
+title: Por que você empurra portas que eram de puxar?
+minutes: 5
+term:
+  term: affordance
+  definition: A característica de um objeto ou elemento que sugere como ele deve ser usado. Um botão que parece
+    apertável, uma alça que parece puxável.
+  why: Quando a affordance é clara, a pessoa usa sem precisar de instrução. Quando é confusa, ela erra, como
+    empurrar uma porta que era de puxar. Na tela, boas affordances reduzem erros e a necessidade de textos
+    explicando o que fazer.
+  when: Ao desenhar qualquer elemento interativo, como botões, links, campos e cards clicáveis. E ao revisar
+    telas onde as pessoas não percebem que algo é clicável, ou clicam em algo que não é.
+  how:
+    - Faça elementos clicáveis parecerem clicáveis, com formato de botão, cor de destaque ou sublinhado nos
+      links.
+    - Não dê aparência de botão para o que não é clicável.
+    - Use convenções conhecidas, como o ícone de lixeira para apagar e o X para fechar.
+    - Mostre feedback ao tocar (estado de hover, pressionado e foco), para confirmar a ação.
+    - Teste com usuários e observe onde eles tentam tocar.
+  example:
+    context: Card que não parecia clicável
+    story: Num app de cursos, os cards das aulas eram clicáveis, mas pareciam apenas imagens com texto. No teste,
+      3 de 5 pessoas procuravam um botão "abrir". A equipe adicionou uma seta à direita de cada card e um leve
+      efeito ao tocar. No teste seguinte, todo mundo tocou direto no card. Nada mudou na função, só a
+      affordance.
+  diagram: affordance-door
+  source:
+    name: Don Norman, livro The Design of Everyday Things (1988), a partir do conceito de James Gibson
+challenge:
+  type: choice
+  prompt: Uma porta tem um puxador em forma de alça, mas só abre empurrando. O que acontece?
+  options:
+    - label: As pessoas puxam e erram
+      correct: true
+      feedback: Isso! A alça diz "puxe". Quando o formato mente, as pessoas erram.
+    - label: As pessoas leem a placa e acertam
+      feedback: Se precisa de placa, o design já falhou.
+    - label: Não faz diferença
+      feedback: Faz! É um dos exemplos mais famosos de design ruim.
+concept:
+  text: "Isso é affordance: quando o formato de algo sugere como usar. Alça sugere puxar, botão sugere apertar."
+  highlight: "Na tela é igual: se algo é clicável, precisa parecer clicável. Se não é, não pode parecer."
+realWorld:
+  prompt: Abra o app que você mais usa e procure algo que parece clicável e não é, ou o contrário.
+  input:
+    type: choice
+    options:
+      - label: Achei um texto que parece link e não é
+        feedback: "Affordance falsa: promete uma ação que não existe."
+      - label: Achei algo clicável que não parece
+        feedback: "Affordance escondida: a ação existe, mas ninguém descobre."
+      - label: Não achei nada
+        feedback: "Sinal de um app bem resolvido. Repare: todos os botões parecem botões."
+case:
+  headline: Norman door
+  title: Portas confusas ganharam nome de cientista
+  story: 'Don Norman, que criou o termo UX, ficou famoso por criticar portas que precisam de uma placa de
+    "empurre" ou "puxe". Hoje, porta confusa tem até apelido: "Norman door". O livro dele, de 1988, ainda é
+    leitura obrigatória para designers.'
+  source:
+    name: Don Norman, livro The Design of Everyday Things (1988)
+quiz:
+  question: Essa affordance está clara?
+  items:
+    - statement: Um texto azul e sublinhado que é um link.
+      answer: sim
+      why: Azul e sublinhado é a affordance clássica de link.
+    - statement: Um botão que parece só um texto solto.
+      answer: nao
+      why: Se não parece botão, muita gente não vai tocar.
+    - statement: Um card com uma seta indicando que abre.
+      answer: sim
+      why: A seta sugere que dá para tocar e seguir.
+boss:
+  question: O que é affordance? Dê um exemplo numa interface.
+  mustMention:
+    - affordance
+  rubric: Explica que affordance é a característica que sugere como usar algo, com exemplo físico e digital, e
+    como deixá-la clara (convenções, feedback ao tocar).
+  modelAnswer: Affordance é quando o formato de um elemento sugere como usá-lo, como uma alça que pede para
+    puxar. Numa interface, um botão precisa parecer um botão, com forma e cor de destaque, e um link costuma
+    ser sublinhado. Num app de cursos, os cards eram clicáveis mas pareciam imagens soltas. Colocamos uma seta
+    e um efeito ao tocar, e as pessoas passaram a tocar direto.

@@ -11,7 +11,7 @@ export default function GlossaryPage() {
       <header>
         <h1 className="text-2xl font-bold tracking-tight">Glossário</h1>
         <p className="mt-1 text-muted">
-          Todos os termos das aulas, com o porquê, o quando, o como e um exemplo. Os termos ficam em inglês, como são cobrados
+          Todos os termos das missões, com o porquê, o quando, o como e um exemplo. Os termos ficam em inglês, como são cobrados
           em entrevista.
         </p>
       </header>

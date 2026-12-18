@@ -1,0 +1,79 @@
+title: Por que designers desenham caixas cinzas antes do visual?
+minutes: 5
+term:
+  term: wireframe
+  definition: Um desenho simples da estrutura de uma tela, com caixas e linhas, sem cores, fotos ou estilo
+    final. Mostra o que existe na tela e onde, não como vai parecer.
+  why: Se a primeira versão já tem cores e imagens, as pessoas discutem o tom de laranja em vez de discutir se a
+    tela resolve o problema. O wireframe força a conversa sobre estrutura, conteúdo e prioridade, e é barato
+    de jogar fora e refazer.
+  when: Depois de definir o problema, o fluxo e a information architecture, e antes do visual final. É a fase de
+    experimentar várias organizações da tela rapidamente.
+  how:
+    - Comece pelo conteúdo e pela ação principal da tela, por exemplo "registrar uma foto da obra".
+    - Desenhe em papel ou no Figma usando só caixas, linhas e textos de exemplo.
+    - Marque imagens com um retângulo com um X e textos com linhas cinzas.
+    - Faça 2 ou 3 versões diferentes da mesma tela e compare.
+    - Mostre para o time e para usuários e pergunte se o caminho faz sentido, e não se está bonito.
+  example:
+    context: Tela de registro da obra
+    story: Para a tela principal do app de diário de obra, foram feitos 3 wireframes em 30 minutos. Um com lista
+      de obras, um com câmera aberta direto e um com calendário. Mostrando para 3 arquitetas, a versão com a
+      câmera aberta ganhou, porque a ação mais comum era fotografar. Se a equipe tivesse feito a tela final
+      direto, teria investido dias numa versão que ninguém escolheria.
+  diagram: wireframe-sketch
+  source:
+    name: Nielsen Norman Group, artigos sobre wireframes e sketching
+challenge:
+  type: choice
+  prompt: Você vai mostrar a primeira versão de uma tela para um cliente. Qual versão gera a conversa mais útil?
+  options:
+    - label: A tela final, com cores e fotos
+      feedback: O cliente vai discutir a cor do botão em vez de discutir se a tela resolve o problema.
+    - label: Caixas cinzas mostrando o que tem e onde
+      correct: true
+      feedback: "Isso! Sem estilo, a conversa fica no que importa: estrutura e prioridade."
+    - label: Só uma descrição em texto
+      feedback: Texto é vago demais. Cada pessoa imagina uma tela diferente.
+concept:
+  text: "Essas caixas cinzas se chamam wireframe: o desenho da estrutura da tela, sem cor nem estilo. Mostra o
+    que existe e onde, não como vai parecer."
+  highlight: Wireframe é barato de jogar fora. Faça 3 versões em vez de 1.
+realWorld:
+  prompt: Pegue um papel ou o app de notas e desenhe em 1 minuto a tela inicial do YouTube, só com caixas e linhas.
+  detail: Sem detalhes. Onde ficam a busca, os vídeos e o menu?
+  input:
+    type: done
+    button: Desenhei
+    feedback: Você acabou de fazer um wireframe. Repare como dá para pensar na organização sem se distrair com o
+      visual.
+case:
+  headline: Um caderno
+  title: O Twitter nasceu como um rabisco
+  story: Em 2000, Jack Dorsey desenhou num caderno a ideia de um serviço para contar o que você está fazendo
+    agora. Seis anos depois, esse rascunho virou o Twitter. Toda grande tela começa como um desenho simples,
+    que ajuda a pensar antes de construir.
+  source:
+    name: Jack Dorsey, que publicou o rascunho original em 2006
+quiz:
+  question: Isso deve ter num wireframe?
+  items:
+    - statement: Onde fica o botão principal.
+      answer: sim
+      why: Posição e prioridade são o foco do wireframe.
+    - statement: A foto final do produto.
+      answer: nao
+      why: Imagem vira um retângulo com X. A foto final vem depois.
+    - statement: A ordem dos blocos de conteúdo.
+      answer: sim
+      why: Hierarquia é a alma do wireframe.
+boss:
+  question: Por que fazer wireframes antes do visual final?
+  mustMention:
+    - wireframe
+  rubric: Explica que o wireframe foca estrutura, conteúdo e prioridade, é barato de mudar, permite explorar
+    várias versões e evita discussões de estilo cedo demais. Dá um exemplo.
+  modelAnswer: "Porque o wireframe deixa a conversa focada na estrutura: o que a tela precisa ter, em que ordem
+    e qual é a ação principal. Sem cores e fotos, ninguém se distrai discutindo estilo. Ele é barato, então dá
+    para fazer três versões da mesma tela em meia hora, mostrar para usuários e escolher a melhor antes de
+    investir no visual."

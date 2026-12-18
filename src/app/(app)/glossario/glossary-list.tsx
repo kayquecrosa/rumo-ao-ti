@@ -86,10 +86,10 @@ export function GlossaryList({ entries }: { entries: GlossaryEntry[] }) {
                 </div>
               </details>
               <Link
-                href={`/aulas/${entry.lesson.slug}`}
+                href={`/missoes/${entry.mission.slug}`}
                 className="mt-3 inline-block text-sm text-muted underline underline-offset-2 hover:text-foreground"
               >
-                Aula: {entry.lesson.title}
+                Fazer a missão
               </Link>
             </li>
           ))}

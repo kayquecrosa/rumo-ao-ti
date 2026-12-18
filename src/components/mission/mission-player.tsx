@@ -1,0 +1,539 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/cn";
+import type { MissionMeta } from "@/lib/content/schema";
+import { MockPhone } from "./mock-phone";
+
+type Feedback = { tone: "ok" | "no" | "info"; title: string; text: string } | null;
+
+const SCREENS = ["intro", "challenge", "concept", "realWorld", "case", "quiz", "boss", "end"] as const;
+type Screen = (typeof SCREENS)[number];
+
+const XP = { challengeFirstTry: 15, challengeRetry: 5, realWorld: 10, quizItem: 5, boss: 20 };
+
+/** Same order on the server and in the browser (no hydration mismatch), never the solved order. */
+function seededShuffle<T>(items: T[], seed: string): T[] {
+  let hash = 0;
+  for (const char of seed) hash = (hash * 31 + char.charCodeAt(0)) | 0;
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    hash = (hash * 1103515245 + 12345) | 0;
+    const j = Math.abs(hash) % (i + 1);
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  if (result.every((item, i) => item === items[i])) result.push(result.shift()!);
+  return result;
+}
+
+function Kicker({ children }: { children: ReactNode }) {
+  return <p className="text-xs font-extrabold tracking-widest text-on-accent-subtle uppercase">{children}</p>;
+}
+
+export function MissionPlayer({
+  mission,
+  slug,
+  nextHref,
+  diagram,
+  details,
+}: {
+  mission: MissionMeta;
+  slug: string;
+  nextHref: string | null;
+  diagram: ReactNode;
+  details: ReactNode;
+}) {
+  const [screenIndex, setScreenIndex] = useState(0);
+  const [xp, setXp] = useState(0);
+  const [feedback, setFeedback] = useState<Feedback>(null);
+  const [ready, setReady] = useState(true);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const screen: Screen = SCREENS[screenIndex];
+  const maxXp = XP.challengeFirstTry + XP.realWorld + XP.quizItem * mission.quiz.items.length + XP.boss;
+
+  // Challenge state
+  const [attempts, setAttempts] = useState(0);
+  const [solved, setSolved] = useState(false);
+  const [picked, setPicked] = useState<{ index: number; ok: boolean } | null>(null);
+  const shuffled = useMemo(
+    () => (mission.challenge.type === "order" ? seededShuffle(mission.challenge.items, slug) : []),
+    [mission.challenge, slug],
+  );
+  const [ordered, setOrdered] = useState<string[]>([]);
+
+  // Real world, quiz and boss state
+  const [count, setCount] = useState(0);
+  const [realDone, setRealDone] = useState(false);
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [quizAnswer, setQuizAnswer] = useState<"sim" | "nao" | null>(null);
+  const [showModel, setShowModel] = useState(false);
+
+  // Move keyboard and screen reader focus to the new screen's heading.
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, [screenIndex, quizIndex]);
+
+  function goTo(next: number) {
+    setScreenIndex(next);
+    setFeedback(null);
+    setPicked(null);
+    const nextScreen = SCREENS[next];
+    setReady(!["challenge", "realWorld", "quiz"].includes(nextScreen));
+    window.scrollTo({ top: 0 });
+  }
+
+  function solveChallenge(text: string) {
+    const gained = attempts === 0 ? XP.challengeFirstTry : XP.challengeRetry;
+    setXp((value) => value + gained);
+    setSolved(true);
+    setReady(true);
+    setFeedback({ tone: "ok", title: `+${gained} XP`, text });
+  }
+
+  function missChallenge(text: string) {
+    setAttempts((value) => value + 1);
+    setFeedback({ tone: "no", title: "Quase.", text });
+  }
+
+  function finishRealWorld(text: string) {
+    if (!realDone) setXp((value) => value + XP.realWorld);
+    setRealDone(true);
+    setReady(true);
+    setFeedback({ tone: "info", title: `+${XP.realWorld} XP`, text });
+  }
+
+  const challenge = mission.challenge;
+  const real = mission.realWorld;
+  const quizItem = mission.quiz.items[quizIndex];
+  const isLastQuiz = quizIndex === mission.quiz.items.length - 1;
+
+  function handleNext() {
+    if (screen === "realWorld" && real.input.type === "counter" && !realDone) {
+      if (count === 0) {
+        setFeedback({ tone: "no", title: "Conte os toques.", text: "Use o + e o − para marcar quantos foram." });
+        return;
+      }
+      const range = real.input.ranges.find((item) => count <= item.max) ?? real.input.ranges.at(-1)!;
+      finishRealWorld(range.feedback);
+      return;
+    }
+    if (screen === "quiz" && !isLastQuiz) {
+      setQuizIndex(quizIndex + 1);
+      setQuizAnswer(null);
+      setFeedback(null);
+      setReady(false);
+      return;
+    }
+    if (screen === "boss") setXp((value) => value + XP.boss);
+    if (screenIndex < SCREENS.length - 1) goTo(screenIndex + 1);
+  }
+
+  const nextLabel: Record<Screen, string> = {
+    intro: "Começar",
+    challenge: solved ? "Continuar" : "Responda para continuar",
+    concept: "Continuar",
+    realWorld: real.input.type === "counter" && !realDone ? "Pronto, contei" : "Continuar",
+    case: "Continuar",
+    quiz: !ready ? "Responda para continuar" : isLastQuiz ? "Continuar" : "Próxima",
+    boss: "Respondi em voz alta",
+    end: "",
+  };
+  const counterNeedsCheck = screen === "realWorld" && real.input.type === "counter" && !realDone;
+
+  return (
+    <div className="mx-auto flex min-h-screen w-full max-w-lg flex-col px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
+      <div className="flex items-center gap-3 py-2">
+        <Link href="/trilhas" aria-label="Sair da missão" className="flex size-10 items-center justify-center rounded-full text-xl text-muted hover:text-foreground">
+          ✕
+        </Link>
+        <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-border" aria-hidden="true">
+          <div
+            className="h-full rounded-full bg-accent transition-[width] duration-500 motion-reduce:transition-none"
+            style={{ width: `${(screenIndex / (SCREENS.length - 1)) * 100}%` }}
+          />
+        </div>
+        <p className="min-w-14 text-right text-sm font-extrabold text-accent tabular-nums" aria-live="polite">
+          {xp} XP
+        </p>
+      </div>
+
+      <main className="flex flex-1 flex-col gap-4 pt-5 pb-48">
+        {screen === "intro" && (
+          <>
+            <span className="self-start rounded-full bg-accent-subtle px-3 py-1.5 text-sm font-bold text-on-accent-subtle">
+              Missão · {mission.minutes} min · até {maxXp} XP
+            </span>
+            <h1 ref={headingRef} tabIndex={-1} className="text-3xl leading-tight font-extrabold tracking-tight outline-none">
+              {mission.title}
+            </h1>
+            <p className="text-lg">Você vai descobrir fazendo, não lendo.</p>
+            <p className="text-sm text-muted">
+              Termo que você vai dominar:{" "}
+              <span className="rounded-sm bg-accent-subtle px-1 font-bold text-on-accent-subtle" lang="en">
+                {mission.term.term}
+              </span>
+            </p>
+          </>
+        )}
+
+        {screen === "challenge" && (
+          <>
+            <Kicker>Desafio</Kicker>
+            <h2 ref={headingRef} tabIndex={-1} className="text-2xl leading-snug font-bold tracking-tight outline-none">
+              {challenge.prompt}
+            </h2>
+
+            {challenge.type === "tap" && (
+              <MockPhone
+                screen={challenge.screen}
+                picked={picked}
+                onTap={(index) => {
+                  if (solved) return;
+                  const ok = !!challenge.screen[index].correct;
+                  setPicked({ index, ok });
+                  if (ok) solveChallenge(challenge.success);
+                  else missChallenge(challenge.hint);
+                }}
+              />
+            )}
+
+            {challenge.type === "choice" && (
+              <div className="flex flex-col gap-3">
+                {challenge.options.map((option, index) => {
+                  const isPicked = picked?.index === index;
+                  return (
+                    <button
+                      key={option.label}
+                      type="button"
+                      disabled={solved && !option.correct}
+                      onClick={() => {
+                        if (solved) return;
+                        setPicked({ index, ok: !!option.correct });
+                        if (option.correct) solveChallenge(option.feedback);
+                        else missChallenge(option.feedback);
+                      }}
+                      className={cn(
+                        "min-h-14 rounded-lg border-2 bg-surface px-4 py-3 text-left font-semibold outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50",
+                        isPicked && picked.ok && "border-success bg-success-subtle text-success",
+                        isPicked && !picked.ok && "border-danger bg-danger-subtle text-danger",
+                        !isPicked && "border-border-strong",
+                      )}
+                    >
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {challenge.type === "order" && (
+              <div className="flex flex-col gap-3">
+                {shuffled.map((item) => {
+                  const position = ordered.indexOf(item);
+                  const done = position >= 0;
+                  return (
+                    <button
+                      key={item}
+                      type="button"
+                      disabled={done}
+                      onClick={() => {
+                        if (solved) return;
+                        const expected = challenge.items[ordered.length];
+                        if (item === expected) {
+                          const next = [...ordered, item];
+                          setOrdered(next);
+                          setFeedback(null);
+                          if (next.length === challenge.items.length) solveChallenge(challenge.success);
+                        } else {
+                          missChallenge(ordered.length === 0 ? "Esse não é o primeiro. O que vem antes de tudo?" : "Ainda não. O que vem logo depois?");
+                        }
+                      }}
+                      className={cn(
+                        "flex min-h-14 items-center gap-3 rounded-lg border-2 px-4 py-3 text-left font-semibold outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2",
+                        done ? "border-success bg-success-subtle text-success" : "border-border-strong bg-surface",
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-extrabold",
+                          done ? "bg-success text-on-accent" : "border border-border-strong text-muted",
+                        )}
+                      >
+                        {done ? position + 1 : ""}
+                      </span>
+                      {item}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </>
+        )}
+
+        {screen === "concept" && (
+          <>
+            <Kicker>O que você acabou de descobrir</Kicker>
+            <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold tracking-tight outline-none">
+              Isso tem nome:{" "}
+              <span className="rounded-sm bg-accent-subtle px-1 text-on-accent-subtle" lang="en">
+                {mission.term.term}
+              </span>
+            </h2>
+            <p className="text-lg leading-relaxed">{mission.concept.text}</p>
+            {mission.concept.highlight && (
+              <div className="rounded-lg border border-border bg-surface p-4 text-lg leading-relaxed font-semibold">
+                {mission.concept.highlight}
+              </div>
+            )}
+            {diagram}
+            <details className="rounded-lg border border-border bg-surface p-4">
+              <summary className="cursor-pointer font-semibold text-on-accent-subtle outline-focus-ring focus-visible:outline-2">
+                Saiba mais (para quem quiser ler)
+              </summary>
+              <div className="mt-3">{details}</div>
+            </details>
+          </>
+        )}
+
+        {screen === "realWorld" && (
+          <>
+            <Kicker>Missão no mundo real</Kicker>
+            <h2 ref={headingRef} tabIndex={-1} className="text-2xl leading-snug font-bold tracking-tight outline-none">
+              {real.prompt}
+            </h2>
+            {real.detail && <p className="text-lg">{real.detail}</p>}
+
+            {real.input.type === "counter" && (
+              <div className="flex flex-col items-center gap-2 py-4">
+                <div className="flex items-center gap-6" role="group" aria-label={real.input.unit}>
+                  <button
+                    type="button"
+                    aria-label="Menos um"
+                    disabled={realDone}
+                    onClick={() => setCount(Math.max(0, count - 1))}
+                    className="size-16 rounded-full border-2 border-border-strong bg-surface text-3xl font-bold outline-focus-ring focus-visible:outline-2 disabled:opacity-50"
+                  >
+                    −
+                  </button>
+                  <output aria-live="polite" className="min-w-20 text-center text-5xl font-extrabold tabular-nums">
+                    {count}
+                  </output>
+                  <button
+                    type="button"
+                    aria-label="Mais um"
+                    disabled={realDone}
+                    onClick={() => setCount(Math.min(99, count + 1))}
+                    className="size-16 rounded-full border-2 border-border-strong bg-surface text-3xl font-bold outline-focus-ring focus-visible:outline-2 disabled:opacity-50"
+                  >
+                    +
+                  </button>
+                </div>
+                <p className="text-sm text-muted">{real.input.unit}</p>
+              </div>
+            )}
+
+            {real.input.type === "choice" && (
+              <div className="flex flex-col gap-3">
+                {real.input.options.map((option, index) => (
+                  <button
+                    key={option.label}
+                    type="button"
+                    onClick={() => {
+                      setPicked({ index, ok: true });
+                      finishRealWorld(option.feedback);
+                    }}
+                    className={cn(
+                      "min-h-14 rounded-lg border-2 bg-surface px-4 py-3 text-left font-semibold outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2",
+                      realDone && picked?.index === index ? "border-accent bg-accent-subtle" : "border-border-strong",
+                    )}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {real.input.type === "done" && !realDone && (
+              <Button variant="secondary" onClick={() => finishRealWorld(real.input.type === "done" ? real.input.feedback : "")}>
+                {real.input.button}
+              </Button>
+            )}
+          </>
+        )}
+
+        {screen === "case" && (
+          <>
+            <Kicker>Caso real</Kicker>
+            <p className="text-4xl leading-none font-black tracking-tight text-accent">{mission.case.headline}</p>
+            <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold tracking-tight outline-none">
+              {mission.case.title}
+            </h2>
+            <p className="text-lg leading-relaxed">{mission.case.story}</p>
+            <p className="text-sm text-muted">
+              Fonte:{" "}
+              {mission.case.source.url ? (
+                <a href={mission.case.source.url} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                  {mission.case.source.name}
+                </a>
+              ) : (
+                mission.case.source.name
+              )}
+            </p>
+          </>
+        )}
+
+        {screen === "quiz" && quizItem && (
+          <>
+            <Kicker>Jogo rápido</Kicker>
+            <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold tracking-tight outline-none">
+              {mission.quiz.question}
+            </h2>
+            <div className="rounded-lg border border-border bg-surface p-4">
+              <p className="text-sm font-bold text-muted">
+                {quizIndex + 1} de {mission.quiz.items.length}
+              </p>
+              <p className="mt-1 text-xl leading-snug font-bold">{quizItem.statement}</p>
+            </div>
+            <div className="flex gap-3">
+              {(["sim", "nao"] as const).map((answer) => {
+                const isPicked = quizAnswer === answer;
+                const right = answer === quizItem.answer;
+                return (
+                  <button
+                    key={answer}
+                    type="button"
+                    disabled={quizAnswer !== null}
+                    onClick={() => {
+                      setQuizAnswer(answer);
+                      if (right) setXp((value) => value + XP.quizItem);
+                      setFeedback({
+                        tone: right ? "ok" : "no",
+                        title: right ? `Certo! +${XP.quizItem} XP` : "Não exatamente.",
+                        text: quizItem.why,
+                      });
+                      setReady(true);
+                    }}
+                    className={cn(
+                      "h-14 flex-1 rounded-lg border-2 bg-surface text-lg font-extrabold outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2",
+                      isPicked && right && "border-success bg-success-subtle text-success",
+                      isPicked && !right && "border-danger bg-danger-subtle text-danger",
+                      !isPicked && "border-border-strong",
+                    )}
+                  >
+                    {answer === "sim" ? "Sim" : "Não"}
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        )}
+
+        {screen === "boss" && (
+          <>
+            <Kicker>Chefão: a entrevista</Kicker>
+            <div className="rounded-lg border-2 border-accent bg-surface p-4">
+              <p className="text-sm text-muted">O entrevistador pergunta:</p>
+              <h2 ref={headingRef} tabIndex={-1} className="mt-1 text-xl leading-snug font-bold outline-none">
+                {mission.boss.question}
+              </h2>
+            </div>
+            <p className="text-lg">
+              Responda <strong>em voz alta</strong>, como numa entrevista. Tente usar:{" "}
+              {mission.boss.mustMention.map((term, i) => (
+                <span key={term}>
+                  <span className="font-semibold" lang="en">
+                    {term}
+                  </span>
+                  {i < mission.boss.mustMention.length - 1 ? ", " : "."}
+                </span>
+              ))}
+            </p>
+            {showModel ? (
+              <div className="rounded-lg border border-border bg-surface p-4">
+                <p className="text-sm font-bold text-on-accent-subtle">Resposta modelo</p>
+                <p className="mt-2 text-lg leading-relaxed">{mission.boss.modelAnswer}</p>
+              </div>
+            ) : (
+              <Button variant="secondary" onClick={() => setShowModel(true)}>
+                Ver uma resposta modelo
+              </Button>
+            )}
+          </>
+        )}
+
+        {screen === "end" && (
+          <div className="flex flex-col items-center gap-4 pt-6 text-center">
+            <p className="text-5xl" aria-hidden="true">
+              🏆
+            </p>
+            <h1 ref={headingRef} tabIndex={-1} className="text-3xl font-extrabold tracking-tight outline-none">
+              Missão concluída!
+            </h1>
+            <div className="grid w-full grid-cols-3 gap-3">
+              {[
+                [`${xp}`, "XP"],
+                [`${mission.minutes} min`, "de estudo"],
+                ["1", "termo novo"],
+              ].map(([value, label]) => (
+                <div key={label} className="rounded-lg border border-border bg-surface p-3">
+                  <p className="text-2xl font-extrabold text-accent">{value}</p>
+                  <p className="text-sm text-muted">{label}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-lg">
+              Agora você sabe explicar{" "}
+              <span className="rounded-sm bg-accent-subtle px-1 font-bold text-on-accent-subtle" lang="en">
+                {mission.term.term}
+              </span>{" "}
+              com um exemplo seu.
+            </p>
+          </div>
+        )}
+      </main>
+
+      <div className="fixed inset-x-0 bottom-0 border-t border-border bg-background px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="mx-auto flex max-w-lg flex-col gap-3">
+          {feedback && (
+            <div
+              role="status"
+              className={cn(
+                "rounded-lg px-4 py-3 leading-snug",
+                feedback.tone === "ok" && "bg-success-subtle text-success",
+                feedback.tone === "no" && "bg-danger-subtle text-danger",
+                feedback.tone === "info" && "bg-accent-subtle text-on-accent-subtle",
+              )}
+            >
+              <p className="font-extrabold">{feedback.title}</p>
+              <p className="text-sm">{feedback.text}</p>
+            </div>
+          )}
+          {screen === "end" ? (
+            <div className="flex gap-3">
+              <Link
+                href="/trilhas"
+                className="inline-flex h-12 flex-1 items-center justify-center rounded-md border border-border-strong bg-surface font-semibold outline-focus-ring focus-visible:outline-2"
+              >
+                Trilhas
+              </Link>
+              {nextHref && (
+                <Link
+                  href={nextHref}
+                  className="inline-flex h-12 flex-1 items-center justify-center rounded-md bg-accent font-bold text-on-accent outline-focus-ring hover:bg-accent-hover focus-visible:outline-2"
+                >
+                  Próxima missão
+                </Link>
+              )}
+            </div>
+          ) : (
+            <Button className="h-12 text-lg" disabled={!ready && !counterNeedsCheck} onClick={handleNext}>
+              {nextLabel[screen]}
+            </Button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

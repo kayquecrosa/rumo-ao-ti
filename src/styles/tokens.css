@@ -47,6 +47,8 @@
   --font-size-xl: 1.5625rem; /* 25px */
   --font-size-2xl: 1.953rem; /* 31px */
   --font-size-3xl: 2.441rem; /* 39px */
+  --font-size-4xl: 3.052rem; /* 49px: big numbers, like XP and case headlines */
+  --font-size-5xl: 3.815rem; /* 61px: hero moments, like the trophy and counters */
 
   /* ---------- Primitive: spacing (4px grid) ---------- */
   --space-unit: 0.25rem; /* 4px. Tailwind multiplies it: p-4 = 16px */

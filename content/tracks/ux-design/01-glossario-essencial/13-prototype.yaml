@@ -1,0 +1,83 @@
+title: Como testar um app antes de ele existir?
+minutes: 5
+term:
+  term: prototype
+  aliases:
+    - protótipo
+  definition: Uma versão simulada do produto em que dá para clicar ou tocar e navegar entre telas, usada para
+    testar uma ideia antes de programar. Pode ser de baixa ou de alta fidelidade.
+  why: Programar custa caro e mudar depois custa mais ainda. O protótipo deixa você ver pessoas usando a ideia
+    de verdade, descobrir problemas e mudar em minutos, antes de qualquer linha de código. Ele também comunica
+    a ideia ao time melhor que qualquer documento.
+  when: Sempre que você precisar testar um fluxo com usuários, convencer alguém de uma ideia ou mostrar ao
+    desenvolvimento como algo deve funcionar.
+  how:
+    - Defina o fluxo que será testado, por exemplo "registrar uma foto e adicionar uma nota".
+    - Monte só as telas desse fluxo, ligadas entre si no Figma (ou em papel, trocando as folhas).
+    - Use conteúdo realista. Textos de exemplo como "lorem ipsum" escondem problemas.
+    - Teste com usuários pedindo uma tarefa e observando, sem explicar como fazer.
+    - Ajuste e teste de novo.
+  example:
+    context: Este próprio app
+    story: Antes de construir o Rumo ao TI, as 3 opções de layout da aula (leitura contínua, passo a passo e abas)
+      foram feitas como protótipos simples no tamanho de um iPhone. A escolha do passo a passo aconteceu
+      olhando o protótipo, antes de programar. Mudar ali custou minutos. Mudar depois de pronto custaria
+      horas.
+  source:
+    name: Nielsen Norman Group, artigo UX Prototypes, Low Fidelity vs. High Fidelity
+    url: https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/
+challenge:
+  type: choice
+  prompt: Você tem uma ideia de app e pouco dinheiro. Qual é o jeito mais barato de saber se as pessoas
+    conseguem usar?
+  options:
+    - label: Contratar um programador
+      feedback: Caro e lento. E se a ideia estiver errada?
+    - label: Fazer telas clicáveis no Figma e testar com pessoas
+      correct: true
+      feedback: Isso! Um protótipo simula o app e mostra problemas antes do código.
+    - label: Perguntar nas redes sociais se elas usariam
+      feedback: Opinião sobre o futuro engana. Ver alguém usando é muito mais confiável.
+concept:
+  text: "Isso é um prototype: uma versão simulada do produto, em que dá para tocar e navegar, feita para testar
+    antes de programar."
+  highlight: Mudar um protótipo custa minutos. Mudar um app pronto custa semanas.
+realWorld:
+  prompt: Desenhe 3 telas de um app para pedir orçamento de vídeo, em 3 papéis ou 3 notas.
+  detail: 'Mostre para alguém e diga: "toque onde você pediria o orçamento". Troque o papel conforme a pessoa toca.'
+  input:
+    type: done
+    button: Testei com alguém
+    feedback: Isso é um protótipo em papel, técnica usada por grandes empresas. Você testou uma ideia sem
+      programar nada.
+case:
+  headline: Desodorante
+  title: O primeiro mouse da Apple
+  story: Em 1980, a Apple pediu a um pequeno estúdio, que depois virou a IDEO, um mouse barato de produzir. Um
+    dos primeiros protótipos usou a bolinha de um desodorante roll-on e uma manteigueira de plástico. Feio,
+    mas provou a ideia rápido e barato.
+  source:
+    name: IDEO, história do mouse criado para a Apple
+quiz:
+  question: Isso é um prototype?
+  items:
+    - statement: Telas no Figma ligadas entre si, que dá para clicar.
+      answer: sim
+      why: "Interativo e simulando o uso: é protótipo."
+    - statement: Um documento descrevendo as funções.
+      answer: nao
+      why: Um documento não deixa testar o uso.
+    - statement: Telas em papel que você troca quando a pessoa toca.
+      answer: sim
+      why: Protótipo de papel também conta, e é baratíssimo.
+boss:
+  question: Qual é a diferença entre wireframe e prototype?
+  mustMention:
+    - wireframe
+    - prototype
+  rubric: Explica que o wireframe é estático e mostra estrutura, e o prototype é interativo e simula o uso para
+    testar fluxos, ambos antes de programar. Dá um exemplo.
+  modelAnswer: "O wireframe é um desenho estático da estrutura da tela: mostra o que existe e onde, sem estilo.
+    O prototype é interativo: dá para tocar e navegar entre telas, simulando o uso. Eu uso o wireframe para
+    pensar a organização e o prototype para testar um fluxo com pessoas reais antes de programar, porque mudar
+    um protótipo custa minutos e mudar o app pronto custa semanas."

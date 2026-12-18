@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from "react";
 
-/* Diagrams for lessons 2 to 6 of the UX track. Same rules as index.tsx:
+/* More diagrams for the UX track missions. Same rules as index.tsx:
  * design tokens for colors, and a <title> and <desc> on every drawing. */
 
 export const c = {

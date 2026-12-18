@@ -1,0 +1,87 @@
+title: Para quem você está criando, afinal?
+minutes: 5
+term:
+  term: persona
+  definition: Um personagem fictício, construído a partir de dados reais de pesquisa, que representa um grupo de
+    usuários com objetivos, contexto e dores parecidos.
+  why: É difícil decidir pensando em "todos os usuários". A persona dá um rosto ao público e ajuda o time a
+    fazer perguntas concretas, como "a Ana conseguiria fazer isso com uma mão só, no sol?". Ela também alinha
+    todo mundo sobre para quem o produto é, e para quem não é.
+  when: Logo depois da pesquisa, para resumir o que você aprendeu. Depois ela é usada durante todo o projeto,
+    para priorizar funcionalidades e avaliar se uma solução faz sentido.
+  how:
+    - Parta da pesquisa. Persona sem pesquisa é estereótipo, não persona.
+    - Agrupe as pessoas entrevistadas por objetivos e comportamentos parecidos, e não por idade ou gênero.
+    - Escreva para cada grupo o objetivo principal, as dores (pain points), o contexto de uso e uma frase real
+      dita na pesquisa.
+    - Dê nome e uma imagem simples, para o time lembrar dela.
+    - Revise a persona quando novas pesquisas mostrarem mudanças.
+  example:
+    context: App de diário de obra
+    story: Com a pesquisa, a equipe criou a persona "Ana, 34, arquiteta". Objetivo, acompanhar várias obras sem ir
+      a todas todo dia. Dor, perder fotos e informações no WhatsApp. Contexto, usa o celular no carro entre
+      uma obra e outra. Quando alguém sugeriu um painel cheio de gráficos, a pergunta foi "isso ajuda a Ana a
+      achar a foto de ontem em 10 segundos?". A ideia foi adiada.
+  diagram: persona-card
+  source:
+    name: Alan Cooper, livro The Inmates Are Running the Asylum (1999), onde as personas foram popularizadas
+challenge:
+  type: choice
+  prompt: Qual destas descrições ajuda mais a decidir como fazer um app de diário de obra?
+  options:
+    - label: Homens de 25 a 45 anos, classe B
+      feedback: Isso é dado demográfico. Não diz o que a pessoa precisa nem como ela usa.
+    - label: Ana, arquiteta, acompanha 4 obras, usa o celular no carro e perde fotos no WhatsApp
+      correct: true
+      feedback: Isso! Objetivo, contexto e dor reais. Isso é uma persona.
+    - label: Todo mundo que trabalha com construção
+      feedback: Criar para todo mundo é criar para ninguém.
+concept:
+  text: "Isso é uma persona: um personagem fictício, feito com dados reais de pesquisa, que representa um grupo
+    de usuários."
+  highlight: 'Persona sem pesquisa é estereótipo. Com pesquisa, ela vira a pergunta: "a Ana conseguiria fazer isso?"'
+realWorld:
+  prompt: Pense nos seus clientes de vídeo. Qual tipo aparece mais?
+  input:
+    type: choice
+    options:
+      - label: Pequenos negócios querendo vender mais
+        feedback: "Daria uma persona: objetivo vender, dores pouco tempo e verba curta."
+      - label: Profissionais querendo autoridade
+        feedback: "Outra persona possível: objetivo passar confiança, dor medo de parecer amador."
+      - label: Eventos e momentos pessoais
+        feedback: "Persona diferente, com outro objetivo: guardar memória e emoção."
+case:
+  headline: "1983"
+  title: A primeira persona se chamava Kathy
+  story: Alan Cooper, considerado o pai das personas, criava um software em 1983. Para decidir as funções, ele
+    imaginava conversas com "Kathy", baseada numa usuária real que tinha entrevistado. Anos depois,
+    transformou isso num método usado no mundo todo.
+  source:
+    name: Alan Cooper, The Origin of Personas (2008)
+quiz:
+  question: Isso deve estar numa persona?
+  items:
+    - statement: O objetivo principal da pessoa.
+      answer: sim
+      why: Sem objetivo, a persona não ajuda a decidir nada.
+    - statement: A cor favorita, inventada para ficar divertido.
+      answer: nao
+      why: Detalhe inventado e irrelevante atrapalha. Use dados da pesquisa.
+    - statement: As dores e frustrações (pain points).
+      answer: sim
+      why: As dores mostram o que o produto precisa resolver.
+boss:
+  question: O que é uma persona e por que ela precisa vir de user research? Dê um exemplo.
+  mustMention:
+    - persona
+    - user research
+    - pain point
+  rubric: Explica que a persona é um personagem fictício que representa um grupo real de usuários, construído a
+    partir de pesquisa, e que sem pesquisa vira estereótipo. Cita objetivo, contexto e pain points e dá um
+    exemplo de como ela ajudou a decidir.
+  modelAnswer: "Uma persona é um personagem fictício que representa um grupo real de usuários, com objetivo,
+    contexto e pain points. Ela precisa vir de user research porque, sem dados, vira estereótipo baseado no
+    que o time imagina. Por exemplo, depois de entrevistar arquitetas, criamos a Ana, que acompanha quatro
+    obras e perde fotos no WhatsApp. Quando surgiu a ideia de um painel cheio de gráficos, a pergunta foi:
+    isso ajuda a Ana a achar a foto de ontem?"

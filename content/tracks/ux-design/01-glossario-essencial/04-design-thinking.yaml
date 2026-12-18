@@ -1,0 +1,88 @@
+title: Como um aparelho de exame deixou de assustar crianças?
+minutes: 5
+term:
+  term: design thinking
+  aliases:
+    - pensamento de design
+  definition: Um processo para resolver problemas centrado nas pessoas, em cinco fases que se repetem,
+    empathize, define, ideate, prototype e test.
+  why: Times costumam pular direto para a solução que já tinham na cabeça. O design thinking obriga a entender
+    as pessoas e definir o problema antes, e a testar de forma barata antes de investir. Isso diminui o risco
+    de construir algo que ninguém precisa.
+  when: No começo de um projeto ou de uma funcionalidade nova, quando o problema ainda não está claro. E sempre
+    que um teste mostrar que a solução não funcionou, para voltar à fase que precisar.
+  how:
+    - Empathize. Converse com as pessoas e observe o contexto real de uso.
+    - Define. Escreva o problema numa frase, do ponto de vista de quem usa.
+    - Ideate. Gere muitas ideias antes de escolher uma.
+    - Prototype. Construa algo rápido e barato, em papel ou no Figma.
+    - Test. Veja pessoas usando, aprenda e volte para a fase necessária.
+  example:
+    context: App de diário de obra
+    story: Para criar um app de diário de obra, a equipe acompanhou 3 mestres de obra no canteiro (empathize) e
+      viu que eles anotavam tudo no fim do dia, de memória. O problema virou "o mestre de obras precisa
+      registrar ocorrências na hora, mesmo com as mãos sujas" (define). Surgiram ideias como foto com áudio e
+      botões grandes (ideate), que viraram um protótipo no Figma (prototype) testado no próprio canteiro
+      (test). O teste mostrou que o áudio era o recurso mais usado, e a equipe voltou à ideação com esse foco.
+  diagram: design-thinking
+  source:
+    name: Modelo de 5 fases da Stanford d.school, popularizado pela IDEO
+    url: https://dschool.stanford.edu/
+challenge:
+  type: order
+  prompt: Coloque as 5 fases do design thinking na ordem. Toque na primeira.
+  items:
+    - "Empathize: entender as pessoas"
+    - "Define: escrever o problema"
+    - "Ideate: gerar ideias"
+    - "Prototype: construir rápido"
+    - "Test: testar com pessoas"
+  success: "Isso! E o processo se repete: um teste costuma mandar você de volta para uma fase anterior."
+concept:
+  text: "Esse processo é o design thinking: resolver problemas começando pelas pessoas, em 5 fases que se
+    repetem. Primeiro entender, depois inventar."
+  highlight: O erro mais comum é pular direto para a solução que você já tinha na cabeça.
+realWorld:
+  prompt: Pense no seu trabalho com vídeo. Quando um cliente pede um vídeo, por onde você começa?
+  input:
+    type: choice
+    options:
+      - label: Já começo a gravar
+        feedback: É pular direto para o prototype. Funciona, mas o risco de refazer é alto.
+      - label: Pergunto o objetivo e quem vai assistir
+        feedback: Isso é empathize e define. É assim que se evita refação.
+      - label: Mando ideias de roteiro
+        feedback: É ideate. Ótimo, desde que venha depois de entender o problema.
+case:
+  headline: Navio pirata
+  title: O exame de ressonância que virou aventura
+  story: Doug Dietz, designer da GE, viu uma menina chorar de medo da máquina de ressonância magnética que ele
+    mesmo tinha projetado. Em vez de mudar a máquina, ele foi entender as crianças e transformou o exame numa
+    aventura de navio pirata. O número de crianças que precisavam de sedação caiu muito.
+  source:
+    name: Tom e David Kelley, livro Creative Confidence (2013), e a palestra TEDx de Doug Dietz
+quiz:
+  question: Isso é design thinking?
+  items:
+    - statement: Entrevistar clientes antes de criar uma solução.
+      answer: sim
+      why: É a fase empathize.
+    - statement: Lançar o produto final sem testar com ninguém.
+      answer: nao
+      why: Sem prototype e test, não é design thinking.
+    - statement: Voltar para as ideias depois de um teste ruim.
+      answer: sim
+      why: "As fases se repetem: o teste ensina e você volta."
+boss:
+  question: Me conte como você usaria design thinking num projeto.
+  mustMention:
+    - design thinking
+    - prototype
+  rubric: Descreve as 5 fases (empathize, define, ideate, prototype, test) aplicadas a um exemplo concreto,
+    explica que o processo começa entendendo as pessoas e que é iterativo, voltando a fases anteriores depois
+    do teste.
+  modelAnswer: Num projeto de vídeo para um cliente, eu começaria no empathize, entendendo quem vai assistir e o
+    que o cliente quer alcançar. No define, escreveria o problema numa frase. No ideate, levantaria várias
+    ideias de roteiro. No prototype, faria um rascunho rápido, como um storyboard, e no test mostraria para o
+    cliente e para algumas pessoas do público. Se o teste mostrasse um problema, eu voltaria para a fase
+    necessária.

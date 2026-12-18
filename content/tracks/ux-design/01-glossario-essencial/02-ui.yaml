@@ -1,0 +1,93 @@
+title: Por que você sempre sabe qual botão apertar?
+minutes: 5
+term:
+  term: UI (User Interface)
+  aliases:
+    - interface do usuário
+    - interface
+  definition: A camada visual e interativa do produto, como telas, botões, ícones, cores, tipografia e
+    animações. É uma parte da UX, não a UX inteira.
+  why: É por onde a pessoa conversa com o produto. Uma UI clara mostra o que dá para fazer, o que é mais
+    importante e o que aconteceu depois de cada ação. Uma UI confusa faz até um bom fluxo parecer difícil.
+  when: Depois que o problema e o fluxo estão definidos pela UX. Primeiro se decide o que a tela precisa fazer,
+    depois como ela vai parecer.
+  how:
+    - Parta do fluxo e do conteúdo já definidos, nunca de um visual bonito.
+    - Organize a hierarquia. O que é mais importante aparece primeiro e com mais destaque.
+    - Use um design system (cores, tipografia e componentes) para manter tudo consistente.
+    - Garanta acessibilidade, como contraste, área de toque e estados de hover, foco e erro.
+  example:
+    context: Este próprio app
+    story: Na tela de aula do Rumo ao TI, o botão Continuar é laranja, grande e fixo embaixo, no alcance do
+      polegar. Isso é decisão de UI. A cor de destaque aparece só na ação principal, o botão tem 44px de
+      altura para o dedo e fica sempre no mesmo lugar, então você nunca precisa procurar. A decisão anterior,
+      de dividir a aula em telas curtas para estudar no celular, foi de UX.
+  diagram: ux-vs-ui
+  source:
+    name: Nielsen Norman Group
+challenge:
+  type: tap
+  prompt: Você quer confirmar um Pix. Toque no botão que você apertaria sem pensar.
+  screen:
+    - kind: title
+      label: Confirmar Pix
+    - kind: text
+      label: R$ 50,00 para Maria Souza
+    - kind: card
+      label: "Banco Exemplo, chave: celular"
+    - kind: button
+      label: Confirmar
+      correct: true
+    - kind: link
+      label: Cancelar
+  success: Você achou na hora porque o botão principal tem cor, tamanho e posição de destaque. Isso é decisão de UI.
+  hint: Esse não é a ação principal. Qual elemento mais chama a sua atenção?
+concept:
+  text: "Essa camada que você vê e toca tem nome: UI (User Interface). Botões, cores, ícones e textos. Ela é uma
+    parte da UX, não a UX inteira."
+  highlight: Boa UI faz o mais importante saltar aos olhos. Você nem pensa, só toca.
+realWorld:
+  prompt: Abra o Instagram e ache o botão de criar um post.
+  detail: O que te ajudou a achar?
+  input:
+    type: choice
+    options:
+      - label: O ícone de +
+        feedback: Ícones conhecidos são a UI usando o que você já sabe.
+      - label: A posição na tela
+        feedback: Posição fixa e previsível é decisão de UI.
+      - label: Demorei para achar
+        feedback: Isso também é informação! Quando você procura, a UI falhou em destacar.
+case:
+  headline: 41 tons de azul
+  title: O Google testou 41 azuis para os links
+  story: O Google não conseguia decidir qual tom de azul usar nos links da busca. Em vez de discutir, testou 41
+    tons com usuários reais. Segundo a empresa, o azul vencedor rendeu cerca de 200 milhões de dólares a mais
+    por ano. Detalhe de UI vira dinheiro.
+  source:
+    name: The Guardian, Why Google has 200m reasons to put engineers over designers (2014)
+quiz:
+  question: Isso é uma decisão de UI?
+  items:
+    - statement: A cor do botão de comprar.
+      answer: sim
+      why: Cor, tamanho e forma são UI.
+    - statement: Entrevistar clientes para saber por que desistem da compra.
+      answer: nao
+      why: Isso é pesquisa, parte da UX. A UI vem depois.
+    - statement: Usar o ícone de lixeira para apagar.
+      answer: sim
+      why: Ícones fazem parte da interface.
+boss:
+  question: Qual é a diferença entre UX e UI? Dê um exemplo.
+  mustMention:
+    - user experience
+    - user interface
+    - usability
+  rubric: Explica que a UI é a camada visual e interativa (telas, botões, tipografia) e a UX é a experiência
+    inteira de usar o produto, incluindo se é útil e fácil de usar (usability). Deixa claro que a UI é parte
+    da UX e dá um exemplo concreto em que uma UI bonita tem uma UX ruim, ou o contrário.
+  modelAnswer: "UI, ou user interface, é a camada que a pessoa vê e toca: botões, cores e tipografia. UX, ou
+    user experience, é a experiência inteira de usar o produto, incluindo se ele é útil e fácil de usar, a
+    usability. A UI é uma parte da UX. Por exemplo, um app de banco pode ter uma UI linda e uma UX ruim se
+    fazer um Pix exige sete toques e o botão de confirmar fica escondido."
