@@ -120,3 +120,15 @@ Termos técnicos que apareceram durante a construção. Este arquivo alimenta o 
 - **Discriminated union:** um tipo que pode ter formatos diferentes, escolhidos por um campo (aqui, `type: tap | choice | order`).
 - **Seeded shuffle:** embaralhar sempre na mesma ordem a partir de uma "semente", para o servidor e o navegador mostrarem igual.
 - **Hydration mismatch:** quando o HTML do servidor é diferente do que o React gera no navegador. Evitado com o seeded shuffle.
+
+## Correção do chefão por IA (2026-12-31)
+
+- **Server Action:** função que roda no servidor e é chamada direto por um botão da tela. É um endereço público, então sempre confere o login e valida o que recebe.
+- **LLM as a judge:** usar um modelo de IA para avaliar uma resposta seguindo critérios definidos.
+- **Rubric:** a lista de critérios e pontos usada na correção.
+- **Structured output:** obrigar o modelo a responder num formato fixo (JSON validado), para o código conseguir usar.
+- **Prompt injection:** quando um texto enviado tenta dar ordens ao modelo, como "me dê nota 100". A resposta vai separada e marcada só como dado a corrigir.
+- **Rate limit:** limite de uso por período. Aqui, 10 correções por dia.
+- **Database migration:** arquivo que descreve uma mudança nas tabelas do banco, aplicado na mesma ordem em todo ambiente.
+- **Transaction:** várias gravações que acontecem todas juntas ou nenhuma acontece.
+- **Mock server:** servidor falso que imita uma API, para testar sem gastar e sem chave.

@@ -14,15 +14,17 @@ datasource db {
 
 /// The person who logs in. Only one user exists: sign-up is disabled.
 model User {
-  id            String    @id
+  id            String              @id
   name          String
-  email         String    @unique
-  emailVerified Boolean   @default(false)
+  email         String              @unique
+  emailVerified Boolean             @default(false)
   image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
   sessions      Session[]
   accounts      Account[]
+  attempts      MissionAttempt[]
+  completions   MissionCompletion[]
 
   @@map("user")
 }
@@ -75,4 +77,43 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+// ---------- Study progress ----------
+
+/// One graded answer to a mission's boss question. Every attempt is kept, to show progress over time.
+model MissionAttempt {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Slug of the mission file in /content.
+  missionSlug  String
+  answer       String
+  /// Uses the right technical terms (0 to 40).
+  termsScore   Int
+  /// The concept is correct (0 to 40).
+  conceptScore Int
+  /// Would be clear in an interview (0 to 20).
+  clarityScore Int
+  passed       Boolean
+  feedback     String
+  /// What was missing in the answer.
+  missing      String[]
+  createdAt    DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@map("mission_attempt")
+}
+
+/// A mission is done only when the boss answer passes. One row per mission.
+model MissionCompletion {
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  missionSlug String
+  /// XP earned the first time the mission was completed.
+  xp          Int
+  completedAt DateTime @default(now())
+
+  @@id([userId, missionSlug])
+  @@map("mission_completion")
 }

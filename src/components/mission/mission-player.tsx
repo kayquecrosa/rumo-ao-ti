@@ -1,18 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
+import { submitBossAnswer } from "@/app/(mission)/missoes/[slug]/actions";
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/cn";
 import type { MissionMeta } from "@/lib/content/schema";
+import { ANSWER_MAX, ANSWER_MIN, type Grade } from "@/lib/grading/rules";
+import { maxXpBeforeBoss, XP } from "@/lib/xp";
+import { BossResult } from "./boss-result";
 import { MockPhone } from "./mock-phone";
 
 type Feedback = { tone: "ok" | "no" | "info"; title: string; text: string } | null;
 
 const SCREENS = ["intro", "challenge", "concept", "realWorld", "case", "quiz", "boss", "end"] as const;
 type Screen = (typeof SCREENS)[number];
-
-const XP = { challengeFirstTry: 15, challengeRetry: 5, realWorld: 10, quizItem: 5, boss: 20 };
 
 /** Same order on the server and in the browser (no hydration mismatch), never the solved order. */
 function seededShuffle<T>(items: T[], seed: string): T[] {
@@ -51,7 +54,7 @@ export function MissionPlayer({
   const [ready, setReady] = useState(true);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const screen: Screen = SCREENS[screenIndex];
-  const maxXp = XP.challengeFirstTry + XP.realWorld + XP.quizItem * mission.quiz.items.length + XP.boss;
+  const maxXp = maxXpBeforeBoss(mission.quiz.items.length) + XP.boss;
 
   // Challenge state
   const [attempts, setAttempts] = useState(0);
@@ -68,12 +71,14 @@ export function MissionPlayer({
   const [realDone, setRealDone] = useState(false);
   const [quizIndex, setQuizIndex] = useState(0);
   const [quizAnswer, setQuizAnswer] = useState<"sim" | "nao" | null>(null);
-  const [showModel, setShowModel] = useState(false);
+  const [answer, setAnswer] = useState("");
+  const [grade, setGrade] = useState<Grade | null>(null);
+  const [isGrading, startGrading] = useTransition();
 
   // Move keyboard and screen reader focus to the new screen's heading.
   useEffect(() => {
     headingRef.current?.focus();
-  }, [screenIndex, quizIndex]);
+  }, [screenIndex, quizIndex, grade]);
 
   function goTo(next: number) {
     setScreenIndex(next);
@@ -104,6 +109,25 @@ export function MissionPlayer({
     setFeedback({ tone: "info", title: `+${XP.realWorld} XP`, text });
   }
 
+  function submitAnswer() {
+    setFeedback(null);
+    startGrading(async () => {
+      try {
+        const result = await submitBossAnswer({ slug, answer, earnedXp: xp });
+        if (!result.ok) {
+          setFeedback({ tone: "no", title: "Ainda não corrigi.", text: result.error });
+          return;
+        }
+        setGrade(result.grade);
+        window.scrollTo({ top: 0 });
+        if (result.grade.passed) setXp((value) => value + XP.boss);
+      } catch {
+        // No connection: the answer stays on the screen.
+        setFeedback({ tone: "no", title: "Sem conexão.", text: "Sua resposta continua aqui. Tente enviar de novo." });
+      }
+    });
+  }
+
   const challenge = mission.challenge;
   const real = mission.realWorld;
   const quizItem = mission.quiz.items[quizIndex];
@@ -126,7 +150,14 @@ export function MissionPlayer({
       setReady(false);
       return;
     }
-    if (screen === "boss") setXp((value) => value + XP.boss);
+    if (screen === "boss" && !grade) {
+      submitAnswer();
+      return;
+    }
+    if (screen === "boss" && !grade?.passed) {
+      setGrade(null); // Back to the question, with the answer still there to improve.
+      return;
+    }
     if (screenIndex < SCREENS.length - 1) goTo(screenIndex + 1);
   }
 
@@ -137,9 +168,10 @@ export function MissionPlayer({
     realWorld: real.input.type === "counter" && !realDone ? "Pronto, contei" : "Continuar",
     case: "Continuar",
     quiz: !ready ? "Responda para continuar" : isLastQuiz ? "Continuar" : "Próxima",
-    boss: "Respondi em voz alta",
+    boss: isGrading ? "Corrigindo" : !grade ? "Enviar resposta" : grade.passed ? "Continuar" : "Tentar de novo",
     end: "",
   };
+  const answerTooShort = screen === "boss" && !grade && answer.trim().length < ANSWER_MIN;
   const counterNeedsCheck = screen === "realWorld" && real.input.type === "counter" && !realDone;
 
   return (
@@ -430,7 +462,7 @@ export function MissionPlayer({
           </>
         )}
 
-        {screen === "boss" && (
+        {screen === "boss" && !grade && (
           <>
             <Kicker>Chefão: a entrevista</Kicker>
             <div className="rounded-lg border-2 border-accent bg-surface p-4">
@@ -439,8 +471,8 @@ export function MissionPlayer({
                 {mission.boss.question}
               </h2>
             </div>
-            <p className="text-lg">
-              Responda <strong>em voz alta</strong>, como numa entrevista. Tente usar:{" "}
+            <p>
+              Tente usar:{" "}
               {mission.boss.mustMention.map((term, i) => (
                 <span key={term}>
                   <span className="font-semibold" lang="en">
@@ -450,16 +482,24 @@ export function MissionPlayer({
                 </span>
               ))}
             </p>
-            {showModel ? (
-              <div className="rounded-lg border border-border bg-surface p-4">
-                <p className="text-sm font-bold text-on-accent-subtle">Resposta modelo</p>
-                <p className="mt-2 text-lg leading-relaxed">{mission.boss.modelAnswer}</p>
-              </div>
-            ) : (
-              <Button variant="secondary" onClick={() => setShowModel(true)}>
-                Ver uma resposta modelo
-              </Button>
-            )}
+            <Textarea
+              label="Sua resposta"
+              hint="Prefere falar? Toque no microfone do teclado. Duas ou três frases bastam, com um exemplo."
+              value={answer}
+              maxLength={ANSWER_MAX}
+              disabled={isGrading}
+              onChange={(event) => setAnswer(event.target.value)}
+            />
+          </>
+        )}
+
+        {screen === "boss" && grade && (
+          <>
+            <Kicker>Chefão: resultado</Kicker>
+            <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold tracking-tight outline-none">
+              {grade.passed ? `Você passou! +${XP.boss} XP` : "Ainda não foi desta vez."}
+            </h2>
+            <BossResult grade={grade} modelAnswer={mission.boss.modelAnswer} />
           </>
         )}
 
@@ -528,7 +568,7 @@ export function MissionPlayer({
               )}
             </div>
           ) : (
-            <Button className="h-12 text-lg" disabled={!ready && !counterNeedsCheck} onClick={handleNext}>
+            <Button className="h-12 text-lg" disabled={(!ready && !counterNeedsCheck) || answerTooShort} loading={isGrading} onClick={handleNext}>
               {nextLabel[screen]}
             </Button>
           )}

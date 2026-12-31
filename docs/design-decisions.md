@@ -120,3 +120,10 @@ Each entry records what was decided, the alternatives considered and why.
 - **Alternatives:** Keep the lessons and add narration (paused earlier); curated videos; shorter text lessons.
 - **Why:** User research with the only user. A short questionnaire showed he learns by doing, studies in short breaks on phone or computer, likes everyday apps, company stories and games, and quits because of long text and forgetting to come back. A playable prototype was tested on his phone and approved before the rebuild. Text limits are enforced by the content schema, and challenges are data-driven, so a new mission needs no new code.
 - **Also:** The type scale gained two steps (4xl, 5xl) with the same 1.25 ratio for big numbers, instead of off-scale sizes.
+
+## 021. A mission is done only when the boss answer passes
+
+- **Decision:** The boss question is answered in writing (or with the phone's dictation) and graded on the server by a small Claude model (`claude-haiku-5-5`) with the mission's rubric: technical terms (0 to 40), concept (0 to 40) and clarity (0 to 20). 70 points pass. Every attempt is saved in `mission_attempt`; passing creates one row in `mission_completion`, with the XP earned the first time. The model gives the three scores, and the app adds them up and decides who passes.
+- **Alternatives:** Keep "I answered out loud" (no proof, against the main rule of the project); a multiple choice check (trains recognition, not recall); a larger model (better nuance, higher cost, not needed for short answers with a rubric).
+- **Why:** Failing to recall and use terms under pressure is what cost the interview. The feedback shows what was missing and a model answer, and the text stays in the field for the next try. If the API fails or the reply has an invalid shape, nothing is saved and the attempt does not count. A limit of 10 gradings a day protects against bugs and loops.
+- **Privacy:** Only the question, rubric and answer are sent to the API, never the name or email.
