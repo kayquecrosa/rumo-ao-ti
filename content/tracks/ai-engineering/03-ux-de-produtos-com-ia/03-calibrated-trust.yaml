@@ -1,0 +1,97 @@
+title: Confiar demais na IA é tão ruim quanto não confiar
+minutes: 5
+term:
+  term: calibrated trust
+  aliases:
+    - confiança calibrada
+    - explainability
+  definition: "Quando a pessoa confia na IA na medida certa: aceita onde ela costuma acertar e confere onde ela
+    costuma errar."
+  why: Quem confia demais aceita erros sem ver. Quem confia de menos perde tempo refazendo tudo. O design
+    influencia os dois lados.
+  when: Ao mostrar qualquer resposta de IA que leve a uma decisão, principalmente com dinheiro, saúde, direito
+    ou reputação.
+  how:
+    - Mostre a fonte ou o motivo, e não só o resultado.
+    - Diga quando há pouca certeza, com palavras simples.
+    - Peça revisão onde o erro custa caro, e não em tudo.
+    - "Meça: as pessoas corrigem a IA quando ela erra?"
+  example:
+    context: Transcrição de entrevista
+    story: O app marca só as palavras em que tem dúvida e toca o trecho do áudio com um toque. Em vez de confiar
+      em tudo ou ouvir uma hora inteira, a pessoa confere dois minutos e publica com segurança.
+  visual:
+    type: compare
+    left:
+      title: Confia demais
+      items:
+        - Aceita sem conferir
+        - O erro passa
+    right:
+      title: Confia na medida
+      items:
+        - Confere o que é arriscado
+        - Usa o resto
+  source:
+    name: "Google PAIR, People + AI Guidebook: Explainability + Trust"
+    url: https://pair.withgoogle.com/chapter/explainability-trust/
+challenge:
+  type: choice
+  prompt: A IA sugeriu o valor de um orçamento. Qual tela ajuda a decidir melhor?
+  options:
+    - label: '"R$ 4.200. Certeza de 97,3%"'
+      feedback: Parece preciso, mas não diz o porquê. Número bonito gera confiança demais.
+    - label: '"R$ 4.200, com base em 3 projetos parecidos", com os links'
+      correct: true
+      feedback: Isso! A pessoa confere o motivo e decide.
+    - label: '"R$ 4.200. Pode estar errado."'
+      feedback: Assusta, mas não ajuda a saber onde conferir.
+concept:
+  text: "Confiar na medida certa é calibrated trust: usar a IA onde ela acerta e conferir onde ela erra."
+  highlight: Mostrar o motivo ajuda mais do que mostrar uma porcentagem.
+realWorld:
+  prompt: Pense na última resposta de IA que você usou no trabalho.
+  detail: Você conferiu antes de usar?
+  input:
+    type: choice
+    options:
+      - label: Conferi tudo
+        feedback: Seguro, mas lento. Dava para conferir só o mais arriscado?
+      - label: Conferi o importante
+        feedback: "É essa a ideia: atenção onde o erro custa caro."
+      - label: Usei direto
+        feedback: Comum, e perigoso se havia número, nome ou citação.
+case:
+  headline: AU$ 440 mil
+  title: A Deloitte devolveu dinheiro ao governo
+  story: Em 2025, a Deloitte entregou ao governo da Austrália um relatório de 440 mil dólares australianos. Um
+    pesquisador achou até 20 erros, como estudos que não existem e uma frase falsa atribuída a um juiz. A nova
+    versão admitiu o uso de IA, e a empresa aceitou devolver a última parcela.
+  source:
+    name: Fortune, Deloitte AI report in Australia (2025)
+    url: https://fortune.com/2025/10/07/deloitte-ai-australia-government-report-hallucinations-technology-290000-refund/
+quiz:
+  question: Isso ajuda a confiar na medida certa?
+  items:
+    - statement: Mostrar de qual documento saiu cada frase.
+      answer: sim
+      why: Dá para conferir rápido onde importa.
+    - statement: Uma voz muito segura em todas as respostas.
+      answer: nao
+      why: O tom igual esconde quando há dúvida.
+    - statement: Pedir confirmação só antes de pagar ou apagar.
+      answer: sim
+      why: A atenção vai para onde o erro custa caro.
+boss:
+  question: O que é calibrated trust e como o design pode ajudar a chegar nela?
+  mustMention:
+    - calibrated trust
+    - hallucination
+    - human in the loop
+  rubric: Confiança proporcional à confiabilidade; evitar excesso e falta; mostrar fontes e motivos, sinalizar
+    incerteza, revisar o que é de alto risco; medir correções; exemplo.
+  modelAnswer: Calibrated trust é confiar na IA na medida em que ela merece. Se a pessoa confia demais, uma
+    hallucination passa. Se confia de menos, refaz tudo. O design ajuda mostrando a fonte de cada resposta,
+    avisando quando há dúvida e pedindo human in the loop só onde o erro custa caro. Por exemplo, numa
+    transcrição eu marco as palavras incertas, e a pessoa confere dois minutos em vez de uma hora. Depois eu
+    meço se ela corrige os erros.

@@ -1,0 +1,95 @@
+title: Dá para criar um sistema sem programar?
+minutes: 5
+term:
+  term: no-code vs low-code
+  aliases:
+    - sem código
+    - pouco código
+  definition: "Dois jeitos de criar sistemas em telas visuais: um sem escrever nada de programação, e outro em
+    que dá para completar com um pouco dela."
+  why: Programar tudo do zero é caro e lento. Montar com blocos deixa quem conhece o problema criar a solução, e
+    o pouco de código resolve o que os blocos não alcançam.
+  when: No-code para tarefas simples e comuns. Low-code quando há regras próprias ou sistemas sem conector pronto.
+  how:
+    - Escreva o que o sistema precisa fazer hoje e daqui a um ano.
+    - Teste o caso mais estranho antes de escolher a ferramenta.
+    - Veja quanto custa quando o uso crescer e como tirar seus dados de lá.
+  example:
+    context: Controle de clientes de vídeo
+    story: "Começa em no-code: formulário ligado a uma planilha. Depois surge uma regra de preço por minuto e por
+      cidade. No n8n, que é low-code, um pequeno trecho de JavaScript calcula o valor, e o resto continua em
+      blocos."
+  visual:
+    type: compare
+    left:
+      title: No-code
+      items:
+        - Só blocos prontos
+        - Rápido de começar
+    right:
+      title: Low-code
+      items:
+        - Blocos e um pouco de código
+        - Aguenta regra própria
+  source:
+    name: IBM, What is low-code?
+    url: https://www.ibm.com/think/topics/low-code
+challenge:
+  type: choice
+  prompt: Você precisa de uma regra de preço só sua, com 6 condições. O que escolher?
+  options:
+    - label: Um formulário simples sem programação
+      feedback: Ótimo para começar, mas não calcula uma regra dessas.
+    - label: Blocos visuais, com um trecho pequeno de código
+      correct: true
+      feedback: Isso! O visual resolve o fluxo, e o código resolve a regra.
+    - label: Programar um sistema inteiro do zero
+      feedback: Funciona, mas custa muito mais do que o problema pede.
+concept:
+  text: Só blocos é no-code. Blocos com um pouco de código é low-code. É a comparação no-code vs low-code.
+  highlight: Zapier puxa para o no-code. n8n é low-code. Make fica no meio do caminho.
+realWorld:
+  prompt: Pense no seu site, na sua planilha ou no seu app de agenda.
+  detail: Você já montou algo assim sem programar?
+  input:
+    type: choice
+    options:
+      - label: Sim, com modelos prontos
+        feedback: Você já usou no-code. Diga isso numa entrevista.
+      - label: Sim, e mexi um pouco no código
+        feedback: Isso já é low-code.
+      - label: Ainda não
+        feedback: O projeto deste módulo vai ser o primeiro.
+case:
+  headline: US$ 80 milhões
+  title: Meses de vida, equipe de oito pessoas
+  story: O israelense Maor Shlomo criou o Base44, que monta aplicativos a partir de uma conversa com IA, sem
+    programar. Sem investidores e com cerca de oito pessoas, a empresa foi vendida à Wix em junho de 2025 por
+    80 milhões de dólares. Ela tinha mais ou menos seis meses.
+  source:
+    name: TechCrunch, Base44 sells to Wix for $80M cash (2025)
+    url: https://techcrunch.com/2025/06/18/6-month-old-solo-owned-vibe-coder-base44-sells-to-wix-for-80m-cash
+quiz:
+  question: No-code basta aqui?
+  items:
+    - statement: Salvar respostas de um formulário numa planilha.
+      answer: sim
+      why: Tarefa comum, com conector pronto.
+    - statement: Um cálculo de imposto com dezenas de exceções.
+      answer: nao
+      why: Blocos viram um labirinto. Use um pouco de código.
+    - statement: Mandar um lembrete um dia antes da gravação.
+      answer: sim
+      why: Gatilho de horário e uma mensagem. Simples.
+boss:
+  question: Qual é a diferença entre no-code e low-code, e como você escolhe?
+  mustMention:
+    - no-code
+    - low-code
+  rubric: "No-code só visual, rápido, limitado; low-code visual com código para casos próprios; critérios:
+    complexidade, integrações, custo ao crescer, manutenção, saída dos dados; exemplo."
+  modelAnswer: No-code é montar só com blocos prontos. Low-code usa blocos, mas permite escrever um pouco de
+    código quando falta algo. Eu começo pelo mais simples que resolve. Para salvar um formulário numa
+    planilha, no-code basta. Se existe uma regra de preço própria ou um sistema sem conector, prefiro
+    low-code, como o n8n. Também olho o custo quando o uso crescer, quem vai manter e se consigo levar meus
+    dados embora depois.

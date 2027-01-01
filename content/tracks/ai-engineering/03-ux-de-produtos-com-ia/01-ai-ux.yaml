@@ -1,0 +1,91 @@
+title: Como desenhar para algo que às vezes erra?
+minutes: 5
+term:
+  term: AI UX
+  aliases:
+    - UX de IA
+    - design para IA
+  definition: O desenho da experiência de produtos com inteligência artificial, que precisa cuidar de respostas
+    incertas, erros e controle da pessoa.
+  why: Um botão comum faz sempre a mesma coisa. Um modelo pode acertar hoje e errar amanhã. A tela precisa
+    preparar a pessoa para isso.
+  when: "Sempre que uma função usa IA: chat, sugestão, resumo, busca ou geração de imagem."
+  how:
+    - "Antes: diga o que a IA faz bem e o que não faz."
+    - "Durante: mostre de onde veio a resposta."
+    - "Quando errar: deixe corrigir, desfazer e pedir ajuda humana com facilidade."
+    - Pergunte se a tarefa precisa mesmo de IA.
+  example:
+    context: Legendas automáticas de vídeo
+    story: O app avisa "revise nomes próprios", marca em amarelo as palavras em que tem dúvida e deixa corrigir
+      com um toque. Quem edita revisa só o que importa, em vez de assistir a tudo de novo.
+  visual:
+    type: flow
+    steps:
+      - Dizer o que faz
+      - Mostrar a fonte
+      - Deixar corrigir
+      - Aprender com o erro
+  source:
+    name: Microsoft, Guidelines for Human-AI Interaction
+    url: https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/
+challenge:
+  type: choice
+  prompt: A IA do seu app resume contratos. O que a tela precisa ter?
+  options:
+    - label: Só o resumo, com visual bem confiante
+      feedback: Se houver erro, ninguém percebe até ser tarde.
+    - label: Um aviso enorme de "a IA pode errar" e mais nada
+      feedback: O aviso sozinho não ajuda a achar o erro.
+    - label: O resumo com links para os trechos do contrato
+      correct: true
+      feedback: Isso! Dá para conferir cada ponto na fonte.
+concept:
+  text: "Isso é AI UX: desenhar para respostas incertas. Expectativa clara, fonte à vista e correção fácil."
+  highlight: A pergunta principal não é "e quando acertar?". É "e quando errar?".
+realWorld:
+  prompt: Abra um app com IA que você usa, como o ChatGPT ou a busca do Google.
+  detail: Como ele mostra que pode errar?
+  input:
+    type: choice
+    options:
+      - label: Mostra as fontes
+        feedback: Ótimo. Dá para conferir sem sair da tela.
+      - label: Só um aviso pequeno
+        feedback: Cumpre o mínimo, mas não ajuda a achar o erro.
+      - label: Não avisa nada
+        feedback: "Anote: é uma boa crítica para contar numa entrevista."
+case:
+  headline: US$ 116 milhões
+  title: O broche de IA que durou menos de um ano
+  story: A Humane lançou em 2024 um broche com IA por 699 dólares, para substituir o celular. As críticas foram
+    duras, e por alguns meses houve mais devoluções do que vendas. Em fevereiro de 2025, a empresa vendeu
+    quase tudo à HP por 116 milhões e desligou os aparelhos. A promessa era maior que a experiência.
+  source:
+    name: TechCrunch, Humane's AI Pin is dead (2025)
+    url: https://techcrunch.com/2025/02/18/humanes-ai-pin-is-dead-as-hp-buys-startups-assets-for-116m
+quiz:
+  question: Isso é boa AI UX?
+  items:
+    - statement: Um botão de desfazer depois que a IA reescreve seu texto.
+      answer: sim
+      why: O controle continua com a pessoa.
+    - statement: Mandar o email escrito pela IA sem mostrar antes.
+      answer: nao
+      why: Se houver erro, já foi. Mostre e peça confirmação.
+    - statement: Dizer "não encontrei isso nos seus documentos".
+      answer: sim
+      why: Admitir o limite é melhor do que inventar.
+boss:
+  question: O que muda no design de UX quando o produto usa IA? Dê um exemplo.
+  mustMention:
+    - AI UX
+    - hallucination
+    - user
+  rubric: Resultado incerto e variável; definir expectativas, mostrar fontes, permitir corrigir, desfazer e
+    recusar, caminho humano; avaliar se IA é necessária; exemplo concreto.
+  modelAnswer: "Muda que a resposta é incerta: o mesmo pedido pode dar certo ou gerar uma hallucination. Por
+    isso, em AI UX eu desenho três momentos. Antes, digo o que a IA faz bem. Durante, mostro a fonte, para o
+    user conferir. Depois, deixo corrigir e desfazer com um toque. Por exemplo, num resumo de contrato, cada
+    frase tem um link para o trecho original. E sempre pergunto se a tarefa precisa de IA ou se uma busca
+    comum resolve melhor."

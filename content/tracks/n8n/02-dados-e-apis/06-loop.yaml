@@ -1,0 +1,92 @@
+title: Mandar 500 emails sem ser bloqueado
+minutes: 5
+term:
+  term: loop
+  aliases:
+    - repetição
+    - Loop Over Items
+    - lotes
+  definition: Repetir os mesmos passos para cada item de uma lista, um por vez ou em pequenos grupos, até a lista acabar.
+  why: Mandar tudo de uma vez pode estourar o limite do outro sistema. Repetir em grupos, com pausa, mantém o
+    controle e mostra onde parou.
+  when: Quando há muitos itens e o outro lado tem limite, ou quando cada item precisa de vários passos. No n8n,
+    muitos blocos já passam por todos os itens sozinhos.
+  how:
+    - Confira se o bloco já trata a lista inteira sozinho.
+    - Defina o tamanho do grupo, como 10 por vez, e uma pausa.
+    - Garanta a condição de parada.
+    - Coloque um teto de repetições e um alerta.
+  example:
+    context: Aviso para 500 clientes
+    story: O serviço de email aceita 100 por minuto. O workflow manda 50, espera 1 minuto e repete. Depois de 10
+      voltas, a lista acaba e ele para. Se uma volta falhar, você sabe exatamente qual.
+  visual:
+    type: flow
+    steps:
+      - Pega 10 itens
+      - Faz os passos
+      - Espera
+      - Ainda tem? Volta
+      - "Acabou: segue"
+  source:
+    name: n8n Docs, Loop Over Items
+    url: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.splitinbatches/
+challenge:
+  type: order
+  prompt: Monte a repetição para avisar 500 clientes sem passar do limite.
+  items:
+    - Pegar os próximos 50 clientes
+    - Mandar as mensagens
+    - Esperar 1 minuto
+    - Ver se ainda sobra alguém
+    - Parar quando a lista acabar
+  success: Isso! Grupos pequenos, pausa e um fim garantido.
+concept:
+  text: "Repetir até a lista acabar é um loop. Duas perguntas salvam você: quando ele para? E se não parar?"
+  highlight: Sem condição de parada, um loop gasta dinheiro e derruba sistemas.
+realWorld:
+  prompt: Abra o app Relógio do celular e olhe um alarme que se repete.
+  detail: Como ele sabe quando parar?
+  input:
+    type: choice
+    options:
+      - label: Só nos dias marcados
+        feedback: "É a condição: repete só enquanto a regra valer."
+      - label: Não para nunca
+        feedback: Um loop sem fim. Para um alarme tudo bem, para envios não.
+      - label: Não uso alarme repetido
+        feedback: "Pense numa playlist no modo repetir: é um loop sem fim."
+case:
+  headline: 12 de setembro de 2025
+  title: A Cloudflare atacou a si mesma
+  story: Um erro no painel da Cloudflare, feito em React, fazia a tela repetir o mesmo pedido à API sem
+    necessidade. Com muita gente usando o painel, a enxurrada derrubou um serviço interno, e o painel e várias
+    APIs ficaram fora do ar por mais de uma hora. Depois, a empresa criou um limite global de pedidos.
+  source:
+    name: Cloudflare, Deep dive into the Sept 12 outage (2025)
+    url: https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage/
+quiz:
+  question: Esse loop está seguro?
+  items:
+    - statement: Repete em grupos de 50 e para quando a lista acaba.
+      answer: sim
+      why: Tem tamanho, pausa e fim claro.
+    - statement: Repete até o site responder, sem limite de vezes.
+      answer: nao
+      why: Se o site caiu, vai repetir para sempre.
+    - statement: Tenta no máximo 5 vezes e depois avisa alguém.
+      answer: sim
+      why: O teto evita surpresa na conta.
+boss:
+  question: Que cuidados você toma ao criar um loop num workflow?
+  mustMention:
+    - loop
+    - rate limit
+    - workflow
+  rubric: Condição de parada, tamanho do lote, pausa para respeitar rate limit, teto de repetições, tratamento
+    de erro por item, saber que nodes do n8n já iteram; exemplo.
+  modelAnswer: Primeiro vejo se preciso mesmo de um loop, porque muitos nodes do n8n já passam por todos os
+    itens. Se preciso, defino a condição de parada, o tamanho do grupo e uma pausa para respeitar o rate limit
+    do outro sistema. Por exemplo, para avisar 500 clientes, mando 50 por minuto. Também coloco um teto de
+    repetições e um alerta, porque um loop sem fim gasta dinheiro e pode derrubar um serviço. E registro onde
+    parou, para continuar sem repetir.

@@ -1,0 +1,83 @@
+title: Cadê a mensagem que não chegou?
+minutes: 5
+term:
+  term: execution (n8n)
+  aliases:
+    - execução
+    - histórico de execuções
+  definition: Uma rodada completa de um workflow, do gatilho ao último passo, com o registro do que entrou e
+    saiu em cada bloco.
+  why: Quando algo dá errado, não adianta adivinhar. O registro mostra em qual passo parou e com quais dados.
+  when: Ao testar, ao investigar uma falha e ao calcular o custo, porque alguns serviços cobram por rodada.
+  how:
+    - Abra a lista de execuções e filtre pelas que falharam.
+    - Veja o primeiro bloco com erro e os dados que ele recebeu.
+    - Corrija e rode de novo com os mesmos dados.
+    - Combine por quanto tempo guardar o histórico, porque ele pode ter dados pessoais.
+  example:
+    context: Cliente sem confirmação
+    story: O cliente diz que não recebeu o email. Você abre a rodada das 14h02, vê que o bloco de email falhou e
+      que o endereço veio com um espaço no fim. Arruma a limpeza do campo e roda de novo.
+  visual:
+    type: flow
+    steps:
+      - Gatilho dispara
+      - Blocos rodam
+      - Sucesso ou erro
+      - Fica no histórico
+  source:
+    name: n8n Docs, Executions
+    url: https://docs.n8n.io/workflows/executions/
+challenge:
+  type: order
+  prompt: Um cliente não recebeu o aviso. Em que ordem você investiga?
+  items:
+    - Abrir o histórico daquele horário
+    - Achar o primeiro bloco com erro
+    - Ver os dados que entraram nele
+    - Corrigir a causa
+    - Rodar de novo e conferir
+  success: Isso! Do registro para a causa, sem adivinhar.
+concept:
+  text: Cada rodada completa é uma execution. O histórico mostra o que entrou e saiu em cada bloco.
+  highlight: Workflow é a receita. Execution é cada vez que você cozinha.
+realWorld:
+  prompt: Abra o histórico de pedidos do iFood ou de corridas da Uber.
+  detail: Cada linha é uma rodada do mesmo processo.
+  input:
+    type: done
+    button: Vi meu histórico
+    feedback: "Igual ao n8n: cada linha tem hora, resultado e detalhes para investigar."
+case:
+  headline: Cobrança por rodada
+  title: O n8n cobra a viagem, não cada passo
+  story: "Muitas plataformas cobram por passo: um workflow de 20 passos custa 20 por vez. No n8n, a conta é por
+    execution. Uma rodada com 2 ou com 200 passos custa igual, e a quantidade de workflows é livre em todos os
+    planos da nuvem. Saber a unidade de cobrança muda como você desenha."
+  source:
+    name: n8n, Everything you need to know about n8n's new pricing
+    url: https://blog.n8n.io/build-without-limits-everything-you-need-to-know-about-n8ns-new-pricing
+quiz:
+  question: Isso é uma execution?
+  items:
+    - statement: O workflow que rodou às 8h de hoje e deu certo.
+      answer: sim
+      why: Uma rodada completa, com registro.
+    - statement: O bloco que envia o email.
+      answer: nao
+      why: Isso é um node, uma parte da rodada.
+    - statement: A rodada das 14h02, que parou com erro no terceiro passo.
+      answer: sim
+      why: Rodada com falha também conta e fica no histórico.
+boss:
+  question: Um workflow falhou ontem. Como você usa as executions para descobrir o motivo?
+  mustMention:
+    - execution
+    - node
+    - workflow
+  rubric: Abrir o histórico, filtrar por erro e horário, achar o primeiro node com falha, comparar entrada e
+    saída, corrigir, repetir com os mesmos dados, criar alerta para o futuro; cuidado com dados pessoais.
+  modelAnswer: Cada execution é uma rodada do workflow, com o registro do que entrou e saiu em cada node. Eu
+    filtro pelas que falharam ontem, abro uma e procuro o primeiro node com erro. Depois olho os dados que ele
+    recebeu. Por exemplo, descubro que o email veio com um espaço no fim. Corrijo, rodo de novo com os mesmos
+    dados e confirmo. Por fim, crio um alerta, para eu saber antes do cliente na próxima vez.

@@ -1,0 +1,94 @@
+title: Uma estante organizada por assunto
+minutes: 5
+term:
+  term: vector store
+  aliases:
+    - banco vetorial
+    - vector database
+    - base de conhecimento
+  definition: Um banco de dados que guarda textos pelo significado e encontra rápido os trechos mais parecidos
+    com uma pergunta.
+  why: Uma busca comum procura palavras iguais. Quem pergunta "posso cancelar?" não acha um texto que fala em
+    "desistência". Guardar pelo sentido resolve isso.
+  when: Quando um agente precisa responder com base em muitos documentos. Com poucas páginas, coloque o texto
+    direto no prompt.
+  how:
+    - Divida os documentos em trechos pequenos e completos.
+    - Gere o embedding de cada trecho e guarde com a fonte e a data.
+    - Na pergunta, busque os trechos mais próximos e entregue ao modelo.
+    - Atualize quando o documento mudar e apague o que não vale mais.
+  example:
+    context: Regras da produtora
+    story: O contrato, a tabela de preços e as dúvidas comuns viram 60 trechos. O cliente pergunta "e se chover no
+      dia?". A busca acha o trecho "remarcação por clima", mesmo sem a palavra chuva, e o agente responde
+      citando a fonte.
+  visual:
+    type: flow
+    steps:
+      - Documentos
+      - Trechos
+      - Embeddings
+      - Guardar
+      - Buscar os mais parecidos
+  source:
+    name: n8n Docs, Understand vector databases
+    url: https://docs.n8n.io/advanced-ai/examples/understand-vector-databases/
+challenge:
+  type: order
+  prompt: Como um documento vira resposta de um agente? Coloque em ordem.
+  items:
+    - Dividir o documento em trechos
+    - Gerar o embedding de cada trecho
+    - Guardar os trechos com a fonte
+    - Buscar os mais parecidos com a pergunta
+    - O modelo responde com esses trechos
+  success: Isso! Primeiro prepara e guarda, depois busca e responde.
+concept:
+  text: Esse banco que busca pelo sentido é o vector store. Ele guarda embeddings e é a memória de consulta do RAG.
+  highlight: Se o trecho guardado está velho, a resposta sai errada com toda a confiança.
+realWorld:
+  prompt: Na galeria do celular, busque "praia" ou "cachorro".
+  detail: Ele achou fotos sem você ter dado nome a elas?
+  input:
+    type: choice
+    options:
+      - label: Sim
+        feedback: É busca por significado, a mesma ideia do vector store.
+      - label: Mais ou menos
+        feedback: A busca por sentido acha o mais parecido, e nem sempre o certo.
+      - label: Não funcionou
+        feedback: Alguns celulares ainda buscam só por data e lugar.
+case:
+  headline: Até 10 vezes mais rápido
+  title: Como o Spotify acha músicas parecidas
+  story: O Spotify transforma músicas em listas de números e procura as vizinhas para recomendar. Em 2013, abriu
+    ao público o Annoy, sua ferramenta para isso. Dez anos depois, lançou o Voyager, até 10 vezes mais rápido
+    e com 4 vezes menos memória. É a mesma busca por proximidade de um vector store.
+  source:
+    name: Spotify Engineering, Introducing Voyager (2023)
+    url: https://engineering.atspotify.com/introducing-voyager-spotifys-new-nearest-neighbor-search-library
+quiz:
+  question: Vale usar um vector store?
+  items:
+    - statement: Responder dúvidas com base em 300 documentos.
+      answer: sim
+      why: Não cabe tudo no prompt, e a busca acha o trecho certo.
+    - statement: Uma tabela de preços com 10 linhas.
+      answer: nao
+      why: Cabe no prompt. Um banco desses só complica.
+    - statement: Buscar o pedido de número 4821.
+      answer: nao
+      why: É uma busca exata. Um banco comum resolve melhor.
+boss:
+  question: O que é um vector store e qual é o papel dele num agente com RAG?
+  mustMention:
+    - vector store
+    - embedding
+    - RAG
+  rubric: Banco que guarda embeddings e busca por similaridade; passos de divisão, indexação e consulta; fonte e
+    atualização; quando não usar (poucos textos, busca exata); exemplo.
+  modelAnswer: 'Um vector store é um banco que guarda o embedding de cada trecho de texto e encontra os mais
+    próximos de uma pergunta pelo significado. No RAG, ele é a etapa de busca: o agente recebe a pergunta,
+    pega os trechos mais parecidos e responde com base neles, citando a fonte. Por exemplo, "e se chover?"
+    acha a regra de remarcação por clima. Com poucos textos, prefiro colocar tudo no prompt. E cuido da
+    atualização, porque trecho velho gera resposta errada.'

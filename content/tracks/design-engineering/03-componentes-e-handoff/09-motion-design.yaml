@@ -1,0 +1,100 @@
+title: Por que uma tela bonita deu enjoo?
+minutes: 5
+term:
+  term: motion design
+  aliases:
+    - animação de interface
+    - easing
+    - motion
+  definition: "Usar movimento na interface com uma função: mostrar de onde algo veio, para onde foi ou que o
+    sistema respondeu."
+  why: Mudanças bruscas confundem. Um movimento curto liga o antes e o depois. Em excesso, ele atrasa, distrai e
+    pode até causar enjoo em algumas pessoas.
+  when: Em mudanças de tela, itens que entram ou saem e respostas ao toque. Não use só para enfeitar.
+  how:
+    - Diga a função em uma frase. Se não conseguir, tire o movimento.
+    - Use tempos curtos, em geral de 100 a 300 milissegundos.
+    - "Use easing: a entrada desacelera no fim e a saída acelera."
+    - Respeite prefers-reduced-motion, a opção de reduzir movimento do aparelho.
+  example:
+    context: Apagar um projeto da lista
+    story: O cartão some em 200 milissegundos, e os de baixo sobem devagar para o lugar. A pessoa entende o que
+      saiu. Para quem pediu menos movimento, o cartão só desaparece, sem deslizar.
+  visual:
+    type: compare
+    left:
+      title: Movimento de enfeite
+      items:
+        - Não explica nada
+        - Faz esperar
+        - Pode dar enjoo
+    right:
+      title: Movimento com função
+      items:
+        - Mostra de onde veio
+        - Curto, 100 a 300 ms
+        - Respeita quem reduz
+  source:
+    name: MDN, prefers-reduced-motion
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+challenge:
+  type: choice
+  prompt: O menu abre do lado da tela. Qual animação é melhor?
+  options:
+    - label: Desliza em 200 ms a partir do botão tocado
+      correct: true
+      feedback: Isso! É rápido e mostra de onde o menu veio.
+    - label: Gira e quica por 1 segundo
+      feedback: Divertido na primeira vez, cansativo na décima.
+    - label: Aparece do nada, trocando a tela toda
+      feedback: A pessoa pode achar que mudou de página.
+concept:
+  text: "Movimento com função é motion design: explica uma mudança em poucos milissegundos. O ritmo dele se
+    chama easing."
+  highlight: No celular existe a opção Reduzir Movimento. Seu app precisa obedecer.
+realWorld:
+  prompt: No iPhone, abra Ajustes, Acessibilidade, Movimento. No Android, procure "remover animações".
+  detail: Ligue a opção e abra alguns apps.
+  input:
+    type: choice
+    options:
+      - label: Mudou bastante
+        feedback: Agora você viu a tela como quem precisa dessa opção vê.
+      - label: Quase não mudou
+        feedback: Muitos apps ignoram essa escolha. É uma falha de acessibilidade.
+      - label: Não achei a opção
+        feedback: Procure por "movimento" na busca dos Ajustes.
+case:
+  headline: iOS 7
+  title: O celular que deixou gente enjoada
+  story: Em setembro de 2013, a Apple lançou o iOS 7 com zoom e efeitos de profundidade ao abrir apps. Logo
+    surgiram relatos de tontura e enjoo nos fóruns da empresa. O caso mostra por que a opção de reduzir
+    movimento importa. Em 2017, o Safari passou a avisar os sites sobre essa escolha.
+  source:
+    name: TidBITS, iOS 7 Animations Cause Nausea for Some (2013)
+    url: https://tidbits.com/2013/09/25/ios-7-animations-cause-nausea-for-some/
+quiz:
+  question: Esse movimento tem função?
+  items:
+    - statement: O item desliza até o carrinho ao ser adicionado.
+      answer: sim
+      why: Mostra para onde o item foi.
+    - statement: O logo gira sem parar no canto da tela.
+      answer: nao
+      why: Não explica nada e distrai.
+    - statement: O campo treme de leve quando a senha está errada.
+      answer: sim
+      why: Responde à ação. Junto, mostre também um texto.
+boss:
+  question: Como você decide quando usar motion design numa interface?
+  mustMention:
+    - motion design
+    - easing
+    - prefers-reduced-motion
+  rubric: Função clara (origem, destino, resposta), duração curta, easing adequado, não bloquear a tarefa,
+    respeitar prefers-reduced-motion, não depender só do movimento para informar.
+  modelAnswer: "Eu só uso motion design quando ele explica algo: de onde um menu veio, para onde um item foi ou
+    que o toque funcionou. Mantenho entre 100 e 300 milissegundos, com easing para parecer natural, e nunca
+    faço a pessoa esperar a animação. Por exemplo, ao apagar um cartão, ele some e os outros sobem. Também
+    respeito prefers-reduced-motion, porque movimento pode causar enjoo, e mostro a informação em texto, não
+    só no movimento."

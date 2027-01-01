@@ -1,0 +1,9 @@
+title: "Redesenhe uma função com IA"
+pitch: "Escolha uma função com IA de um app que você usa e melhore o que acontece quando ela erra."
+deliverable: "Um protótipo ou telas de antes e depois, com a explicação das escolhas."
+checklist:
+  - "Mostra um erro real da IA e o que a pessoa faz hoje"
+  - "Deixa claro o que a IA faz e de onde veio a resposta"
+  - "Permite corrigir ou desfazer com facilidade"
+  - "Foi testado com pelo menos 1 pessoa real, sem expor quem é"
+rubric: "Um bom trabalho parte de um erro real, usa AI UX para tratar expectativa, fonte e correção, fala de calibrated trust e human in the loop, e mostra o que aprendeu no teste com uma pessoa."

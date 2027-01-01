@@ -1,0 +1,93 @@
+title: Quem apresenta um app para o outro?
+minutes: 5
+term:
+  term: iPaaS (integration Platform as a Service)
+  aliases:
+    - plataforma de integração
+    - Zapier
+    - Make
+  definition: Um serviço na nuvem que conecta vários apps entre si, com conectores prontos, para os dados
+    passarem de um para o outro.
+  why: Uma empresa usa dezenas de sistemas que não se conhecem. Ligar cada par por conta própria vira um
+    emaranhado difícil de manter.
+  when: Quando dados precisam circular entre três ou mais apps, e não vale a pena manter integrações feitas à mão.
+  how:
+    - Liste os apps que precisam conversar e confira se existe conector.
+    - "Compare a cobrança: por tarefa, por operação ou por execução."
+    - Veja onde os dados passam e quem pode ver as credenciais.
+  example:
+    context: Produtora pequena
+    story: Formulário, agenda, Drive e WhatsApp não se falam. Com uma plataforma no meio, um cliente novo no
+      formulário vira evento na agenda, pasta no Drive e mensagem de boas-vindas. Trocar a agenda depois muda
+      só um ponto.
+  visual:
+    type: parts
+    steps:
+      - Conectores prontos
+      - Editor visual
+      - Execução na nuvem
+      - Histórico e alertas
+  source:
+    name: IBM, What is iPaaS?
+    url: https://www.ibm.com/think/topics/ipaas
+challenge:
+  type: choice
+  prompt: Sua empresa usa 8 apps que não se falam. Qual é o melhor caminho?
+  options:
+    - label: Alguém copia os dados todo dia
+      feedback: Custa horas e gera erro.
+    - label: Criar uma ligação própria para cada par de apps
+      feedback: Com 8 apps, podem ser 28 ligações para manter.
+    - label: Uma plataforma no meio, com conectores prontos
+      correct: true
+      feedback: Isso! Cada app se liga uma vez só.
+concept:
+  text: "Essa plataforma no meio é o iPaaS: liga apps com conectores prontos. Zapier, Make e n8n são exemplos
+    conhecidos."
+  highlight: "É como um adaptador de tomada universal: cada aparelho se liga nele, e não um no outro."
+realWorld:
+  prompt: Conte os apps que você usa para atender um cliente, do primeiro contato ao pagamento.
+  detail: Quantos são?
+  input:
+    type: choice
+    options:
+      - label: Até 3
+        feedback: Ainda dá para cuidar na mão, mas já há cópia de dados.
+      - label: De 4 a 6
+        feedback: Bom momento para ligar os mais usados.
+      - label: 7 ou mais
+        feedback: Aqui uma plataforma no meio economiza horas.
+case:
+  headline: US$ 5 bilhões
+  title: O Zapier cresceu quase sem investidores
+  story: "O Zapier recebeu cerca de 1,3 milhão de dólares de investidores em 2012 e não captou mais. Ligando
+    apps com conectores prontos, chegou em 2021 ao valor de 5 bilhões de dólares, numa venda de ações entre
+    investidores. O problema era simples e de todo mundo: apps que não se falam."
+  source:
+    name: Zapier, Newsroom
+    url: https://zapier.com/press
+quiz:
+  question: Isso é trabalho para um iPaaS?
+  items:
+    - statement: Passar cada venda da loja para o sistema financeiro.
+      answer: sim
+      why: Dois sistemas, dados que se repetem e conector provável.
+    - statement: Editar a cor de um vídeo.
+      answer: nao
+      why: É trabalho dentro de um app só.
+    - statement: Criar uma pasta no Drive para cada cliente do formulário.
+      answer: sim
+      why: Dados de um app geram ação em outro.
+boss:
+  question: O que é um iPaaS e por que uma empresa usaria um?
+  mustMention:
+    - iPaaS
+    - API
+    - workflow
+  rubric: Plataforma na nuvem que integra apps com conectores; reduz integrações ponto a ponto; monitoramento
+    central; cuidados com custo, credenciais e dependência; exemplos.
+  modelAnswer: iPaaS é uma plataforma na nuvem que liga vários apps com conectores prontos, sem cada um precisar
+    conhecer a API do outro. Uma empresa usa para não copiar dados à mão nem manter dezenas de ligações
+    próprias. Por exemplo, um workflow pega o cliente novo do formulário, cria o evento na agenda e avisa a
+    equipe. Ao escolher entre Zapier, Make ou n8n, comparo os conectores, a forma de cobrança e a segurança
+    das credenciais.

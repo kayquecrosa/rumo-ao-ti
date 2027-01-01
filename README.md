@@ -31,7 +31,7 @@ My first version had long reading lessons. I did not want to use it. A short que
 4. **Daily goal.** 30 minutes of active time and a review with 80% right keep the streak alive.
 5. **Project.** Each module ends with a real project and a graded case study. Approved ones appear on a public page.
 
-There are 85 missions and 12 projects in 5 tracks: UX Design, Design Engineering, AI Engineering, automation with n8n, and Cybersecurity. The interface is in Portuguese, and technical terms stay in English, as interviewers use them.
+There are 103 missions and 15 projects in 5 tracks: UX Design, Design Engineering, AI Engineering, automation with n8n, and Cybersecurity. The interface is in Portuguese, and technical terms stay in English, as interviewers use them.
 
 ## Decisions worth explaining
 

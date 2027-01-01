@@ -1,0 +1,10 @@
+title: "Agente de atendimento com limites"
+pitch: "Crie um agente que responde dúvidas de clientes de vídeo usando os seus documentos e sabe quando chamar você."
+deliverable: "Uma demonstração em vídeo ou print, com dados fictícios, e o arquivo JSON sem credenciais."
+checklist:
+  - "Responde com base em documentos próprios e cita a fonte"
+  - "Usa pelo menos 1 ferramenta, como consultar a agenda"
+  - "Passa para uma pessoa quando não sabe ou quando há risco"
+  - "Foi testado com pelo menos 20 mensagens e mostra o resultado"
+  - "Diz quanto custa cada conversa"
+rubric: "Um bom trabalho explica chat model, memory, tools e vector store, justifica por que usou um agente e não um workflow comum, mostra testes com números e define limites e aprovação humana."

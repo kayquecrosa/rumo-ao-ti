@@ -1,0 +1,91 @@
+title: Entrar com o Google sem dar a senha
+minutes: 5
+term:
+  term: OAuth
+  aliases:
+    - Continuar com Google
+    - autorização delegada
+    - OAuth 2.0
+  definition: Um padrão em que você autoriza um app a acessar parte da sua conta em outro serviço, sem entregar
+    a sua senha.
+  why: Antes, apps pediam a sua senha do email para importar contatos. Isso dava acesso a tudo, e não havia como
+    tirar depois.
+  when: Ao ligar o n8n, ou qualquer app, a contas como Google, Instagram ou Notion em nome de uma pessoa.
+  how:
+    - Leia a lista de permissões (scopes) e aceite só o necessário.
+    - Confira o nome do app e de quem é, e não só o logotipo.
+    - Revise os acessos de tempos em tempos e remova os que não usa.
+  example:
+    context: n8n e Google Drive
+    story: Você clica em conectar, o Google mostra "n8n quer criar arquivos no seu Drive", e você aceita. O n8n
+      recebe uma chave temporária só para isso. Se quiser parar, remove o acesso na sua conta Google, sem
+      trocar a senha.
+  visual:
+    type: flow
+    steps:
+      - App pede acesso
+      - Google pergunta a você
+      - Você aceita
+      - App recebe uma chave limitada
+  source:
+    name: OAuth.net, OAuth 2.0
+    url: https://oauth.net/2/
+challenge:
+  type: order
+  prompt: O que acontece ao conectar o n8n ao seu Google? Coloque em ordem.
+  items:
+    - Você clica em conectar no n8n
+    - O Google abre a própria tela de login
+    - O Google mostra o que o app vai poder fazer
+    - Você aceita
+    - O n8n recebe uma chave limitada
+  success: Isso! Sua senha só é digitada no Google. O outro app nunca a vê.
+concept:
+  text: "Essa autorização sem senha é o OAuth: o app recebe uma chave limitada, que você pode cancelar."
+  highlight: API key é uma chave do sistema. OAuth é uma permissão dada por uma pessoa.
+realWorld:
+  prompt: Abra myaccount.google.com/connections no navegador.
+  detail: Veja quais apps têm acesso à sua conta.
+  input:
+    type: choice
+    options:
+      - label: Conheço todos
+        feedback: Ótimo. Repita essa revisão a cada poucos meses.
+      - label: Tem apps que nem uso mais
+        feedback: Remova agora. Leva um minuto e fecha uma porta.
+      - label: Tem algo que não reconheço
+        feedback: Remova e troque sua senha por segurança.
+case:
+  headline: 1 milhão de pessoas
+  title: O "Google Docs" que não era do Google
+  story: Em 3 de maio de 2017, emails convidavam a abrir um documento. O link levava à tela real do Google,
+    pedindo acesso para um app chamado "Google Docs", que era falso. Quem aceitava espalhava o golpe aos
+    contatos. Cerca de 1 milhão de pessoas podem ter sido atingidas em poucas horas, sem roubo de senha.
+  source:
+    name: BankInfoSecurity, Attackers Unleash OAuth Worm (2017)
+    url: https://www.bankinfosecurity.com/attackers-unleash-oauth-worm-via-google-docs-app-a-9888
+quiz:
+  question: Isso é um bom uso de OAuth?
+  items:
+    - statement: Um app de agenda pede acesso só ao seu calendário.
+      answer: sim
+      why: Permissão pequena e ligada à função.
+    - statement: Um app de lanterna pede para ler seus emails.
+      answer: nao
+      why: O pedido não combina com a função. Recuse.
+    - statement: Você remove o acesso de um app antigo sem mudar a senha.
+      answer: sim
+      why: Poder cancelar é uma das vantagens.
+boss:
+  question: O que é OAuth e por que ele é melhor do que entregar a sua senha para um app?
+  mustMention:
+    - OAuth
+    - scope
+    - access token
+  rubric: Autorização delegada; login na tela do provedor; token limitado por scopes e revogável; senha não é
+    compartilhada; risco de conceder a app falso; diferença para API key é bônus.
+  modelAnswer: 'OAuth é um padrão para autorizar um app a usar parte da minha conta sem receber minha senha. Eu
+    faço login na tela do próprio Google, vejo os scopes, ou seja, o que o app poderá fazer, e aceito. O app
+    recebe um access token limitado, que eu posso cancelar quando quiser. Com a senha, ele teria acesso a
+    tudo. O cuidado é ler quem está pedindo: em 2017, um app falso chamado "Google Docs" enganou muita gente
+    na tela verdadeira.'

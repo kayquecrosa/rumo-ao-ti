@@ -1,0 +1,97 @@
+title: Como o email sabe o nome do cliente?
+minutes: 5
+term:
+  term: expression (n8n)
+  aliases:
+    - expressão
+    - mapeamento de campos
+    - data mapping
+  definition: Um pedacinho de código entre chaves duplas que busca um valor de um passo anterior, como o nome
+    que chegou no formulário.
+  why: Um texto fixo manda a mesma mensagem para todos. Buscar o valor na hora faz o mesmo workflow servir para
+    cada pessoa.
+  when: "Em qualquer campo que muda a cada rodada: nome, data, valor, assunto do email."
+  how:
+    - Rode o passo anterior para ter dados de exemplo.
+    - Arraste o campo que você quer. O n8n escreve a expressão.
+    - "Trate o vazio: e se o nome não vier?"
+    - Confira o resultado que aparece logo abaixo do campo.
+  example:
+    context: Mensagem de boas-vindas
+    story: 'No campo de texto: Oi, {{ $json.nome }}! Sua gravação é dia {{ $json.data }}. Quando a Ana preenche,
+      sai "Oi, Ana!". Quando é o Beto, sai "Oi, Beto!". O workflow é o mesmo.'
+  visual:
+    type: compare
+    left:
+      title: Texto fixo
+      items:
+        - Oi, cliente!
+        - Igual para todos
+    right:
+      title: Com o valor
+      items:
+        - Oi, {{ $json.nome }}!
+        - Certo para cada um
+  source:
+    name: n8n Docs, Expressions
+    url: https://docs.n8n.io/data/expressions/
+challenge:
+  type: choice
+  prompt: Qual texto cumprimenta cada cliente pelo nome?
+  options:
+    - label: Oi, nome!
+      feedback: Sai a palavra "nome" para todo mundo.
+    - label: Oi, {{ $json.nome }}!
+      correct: true
+      feedback: Isso! As chaves buscam o valor de cada rodada.
+    - label: Oi, Ana!
+      feedback: Funciona só para a Ana. O Beto vai estranhar.
+concept:
+  text: "Esse trecho entre chaves é uma expression: busca um valor do passo anterior. Ligar campo com campo se
+    chama mapear."
+  highlight: Lembra da mala direta do Word? É a mesma ideia, com dados vivos.
+realWorld:
+  prompt: Procure no seu email uma mensagem automática de loja.
+  detail: O que nela muda de pessoa para pessoa?
+  input:
+    type: choice
+    options:
+      - label: Nome e número do pedido
+        feedback: Cada um veio de um campo, como numa expression.
+      - label: Só o nome
+        feedback: Um campo só já faz diferença.
+      - label: Veio "Olá, {nome}"
+        feedback: Alguém errou a expressão. Acontece até com empresa grande.
+case:
+  headline: 5 países de fora
+  title: O erro de planilha que entrou na política
+  story: "Em 2010, dois economistas famosos publicaram um estudo sobre dívida pública, citado por governos para
+    cortar gastos. Em 2013, o estudante Thomas Herndon abriu a planilha e viu que uma fórmula pegava linhas de
+    menos: cinco países ficaram fora da média. Os autores admitiram o erro."
+  source:
+    name: IEEE Spectrum, Excel spreadsheet error heard around the world (2013)
+    url: https://spectrum.ieee.org/it-hiccups-of-the-week-excel-spreadsheet-error-heard-around-the-world
+quiz:
+  question: Aqui você usaria uma expression?
+  items:
+    - statement: O assunto do email com o número do pedido.
+      answer: sim
+      why: O número muda a cada rodada.
+    - statement: O nome da sua empresa na assinatura.
+      answer: nao
+      why: É sempre igual. Texto fixo resolve.
+    - statement: A data da gravação de cada cliente.
+      answer: sim
+      why: Vem do formulário e muda sempre.
+boss:
+  question: O que é uma expression no n8n e que cuidado você toma ao usar uma?
+  mustMention:
+    - expression
+    - JSON
+    - node
+  rubric: "Busca valores dinâmicos de nodes anteriores via JSON; mapeamento de campos; cuidados: valor vazio,
+    nome do campo, formato de data, testar com dados reais; exemplo."
+  modelAnswer: 'Uma expression busca um valor de um node anterior, usando o JSON que passou por ele, como {{
+    $json.nome }}. Assim o mesmo workflow serve para cada cliente. Ligar o campo do formulário ao campo do
+    email se chama mapear dados. Meu cuidado é testar com dados reais e com dados ruins: nome vazio, data em
+    outro formato, campo que mudou de nome. Para o vazio, deixo um valor padrão, como "Oi, tudo bem?".'

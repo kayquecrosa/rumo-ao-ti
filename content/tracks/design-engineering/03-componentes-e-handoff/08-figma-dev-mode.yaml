@@ -1,0 +1,88 @@
+title: Como o dev sabe que o espaço é 16?
+minutes: 5
+term:
+  term: Figma Dev Mode
+  aliases:
+    - Dev Mode
+    - modo de desenvolvedor
+  definition: "Um modo do Figma feito para quem programa: mostra medidas, tokens, código de apoio e o que está
+    pronto para construir."
+  why: Num arquivo de design há rascunhos, versões antigas e ideias. Quem programa precisa saber o que vale e
+    quais são os valores exatos, sem perguntar tudo.
+  when: Na passagem do design para o código e durante a construção, para tirar dúvidas de medida, cor e
+    comportamento.
+  how:
+    - Marque como "Ready for dev" só o que está decidido.
+    - Use tokens (variables) no design, para aparecer o nome e não só o valor.
+    - "Escreva anotações sobre o que a imagem não mostra: estados, regras e acessibilidade."
+    - Compare versões quando o design mudar.
+  example:
+    context: Cartão de produto
+    story: O designer marca a tela como pronta e anota "o título corta em 2 linhas". No Dev Mode, quem programa
+      clica no cartão e vê o espaço com o nome space-4 e a cor surface. Usa os mesmos nomes no código, sem
+      medir nada no olho.
+  visual:
+    type: flow
+    steps:
+      - Design decidido
+      - Ready for dev
+      - Dev inspeciona
+      - Código com tokens
+  source:
+    name: Figma Help, Guide to Dev Mode
+    url: https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode
+challenge:
+  type: choice
+  prompt: Você vai entregar uma tela para quem programa. O que ajuda mais?
+  options:
+    - label: Um print no WhatsApp
+      feedback: Sem medidas, sem nomes e sem saber se é a versão final.
+    - label: O arquivo inteiro, com todos os rascunhos
+      feedback: A pessoa vai construir a versão errada.
+    - label: A tela marcada como pronta, com tokens e anotações
+      correct: true
+      feedback: Isso! Fica claro o que vale, com quais valores e quais regras.
+concept:
+  text: "Esse modo para quem programa é o Figma Dev Mode: medidas, tokens e anotações do que está pronto para
+    construir."
+  highlight: O código sugerido é ponto de partida. Quem decide a tag certa e a acessibilidade é você.
+realWorld:
+  prompt: Abra um arquivo do Figma no computador, ou pesquise "Figma Dev Mode" no YouTube.
+  detail: Ache onde aparecem as medidas de um elemento.
+  input:
+    type: done
+    button: Achei as medidas
+    feedback: Repare se aparece um nome, como space-4, ou só um número. Com nome é melhor.
+case:
+  headline: 30% eram devs
+  title: O Figma percebeu quem mais usava o arquivo
+  story: O Figma nasceu para designers. Em 2023, segundo a Forrester, 30% dos usuários já eram desenvolvedores,
+    que abriam o arquivo para copiar medidas. Em junho daquele ano, a empresa lançou o Dev Mode, um espaço só
+    para eles no mesmo arquivo, com inspeção, status e comparação de mudanças.
+  source:
+    name: Forrester, Figma's Embrace Of Developers And AI (2023)
+    url: https://www.forrester.com/blogs/figmas-embrace-of-developers-and-ai-expands-and-evolves-design
+quiz:
+  question: O Dev Mode resolve isso?
+  items:
+    - statement: Descobrir o espaço exato entre dois elementos.
+      answer: sim
+      why: Ele mostra medidas e, se houver, o nome do token.
+    - statement: Decidir se o botão deve ser button ou link no HTML.
+      answer: nao
+      why: Isso depende da função. Quem programa decide.
+    - statement: Ver o que mudou no design desde ontem.
+      answer: sim
+      why: Dá para comparar versões de uma tela.
+boss:
+  question: Como o Figma Dev Mode ajuda no design handoff, e o que ele não resolve sozinho?
+  mustMention:
+    - Figma Dev Mode
+    - design handoff
+    - design token
+  rubric: Inspecionar medidas, tokens, anotações, status ready for dev, comparar mudanças; não substitui
+    conversa, estados não desenhados, semântica e acessibilidade; código gerado é ponto de partida.
+  modelAnswer: O Figma Dev Mode melhora o design handoff porque mostra medidas, o nome de cada design token,
+    anotações e o que está pronto para construir. Assim ninguém mede no olho nem usa um rascunho. Mas ele não
+    resolve tudo. Não mostra estados que ninguém desenhou nem escolhe a tag HTML certa, e o código sugerido é
+    só um começo. Por isso eu anoto loading, erro e texto longo, e converso cedo com quem vai construir.

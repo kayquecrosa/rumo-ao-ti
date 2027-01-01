@@ -1,0 +1,96 @@
+title: Por que o ChatGPT escreve aos poucos?
+minutes: 5
+term:
+  term: streaming (LLM)
+  aliases:
+    - resposta em tempo real
+    - perceived performance
+  definition: Mostrar a resposta do modelo enquanto ela é gerada, pedaço por pedaço, em vez de esperar o texto inteiro.
+  why: Uma resposta longa pode levar muitos segundos. Ver as primeiras palavras logo faz a espera parecer menor
+    e deixa a pessoa parar se o rumo estiver errado.
+  when: Em respostas longas que alguém lê na hora. Não use quando o resultado precisa ser conferido inteiro
+    antes, como um JSON ou uma nota.
+  how:
+    - Mostre um sinal em até 1 segundo, mesmo que seja "pensando".
+    - Mostre o texto conforme chega e mantenha um botão de parar.
+    - Não puxe a rolagem se a pessoa subiu para reler.
+    - Avise o leitor de tela no fim, e não a cada palavra.
+  example:
+    context: Ideias de roteiro
+    story: Gerar cinco roteiros leva 15 segundos. Com uma tela parada, o cliente acha que travou. Com o texto
+      aparecendo, ele começa a ler a primeira ideia em 1 segundo e já pode pedir outra direção.
+  visual:
+    type: compare
+    left:
+      title: Esperar tudo
+      items:
+        - 15 s de tela parada
+        - Parece travado
+    right:
+      title: Aos poucos
+      items:
+        - Lê em 1 s
+        - Pode parar no meio
+  source:
+    name: "Nielsen Norman Group, Response Times: The 3 Important Limits"
+    url: https://www.nngroup.com/articles/response-times-3-important-limits/
+challenge:
+  type: order
+  prompt: Como uma resposta aparece aos poucos na tela? Coloque em ordem.
+  items:
+    - A pessoa envia a pergunta
+    - A tela mostra que está trabalhando
+    - As primeiras palavras aparecem
+    - O texto cresce, com botão de parar
+    - A resposta termina e as ações aparecem
+  success: Isso! O primeiro sinal chega rápido, e a pessoa tem controle o tempo todo.
+concept:
+  text: "Isso é streaming: mostrar a resposta enquanto ela nasce. O tempo total é parecido, mas a espera parece
+    menor."
+  highlight: "Três limites: 0,1 s parece instantâneo, 1 s mantém o raciocínio, 10 s é o máximo de atenção."
+realWorld:
+  prompt: Peça um texto longo para uma IA no seu celular.
+  detail: Conte quanto tempo passa até a primeira palavra.
+  input:
+    type: choice
+    options:
+      - label: Menos de 1 segundo
+        feedback: Dentro do limite que mantém o raciocínio.
+      - label: De 1 a 5 segundos
+        feedback: Aceitável, se a tela mostrar que está trabalhando.
+      - label: Mais de 5 segundos
+        feedback: Aí um texto como "lendo seus arquivos" ajuda muito.
+case:
+  headline: 0,5 segundo
+  title: Meio segundo a mais, 20% a menos
+  story: "Em 2006, Marissa Mayer, do Google, contou um teste: mostrar 30 resultados em vez de 10. O tráfego caiu
+    cerca de 20%. Ela culpou a demora, porque a página levava 0,9 segundo em vez de 0,4. Críticos lembram que
+    o teste mudou duas coisas ao mesmo tempo, então vale como alerta e não como prova."
+  source:
+    name: Greg Linden, sobre a palestra de Marissa Mayer (2009)
+    url: https://glinden.blogspot.com/2009/06/new-google-study-on-speed-in-search.html?m=1
+quiz:
+  question: Streaming ajuda aqui?
+  items:
+    - statement: Um chat que escreve explicações longas.
+      answer: sim
+      why: A pessoa já lê enquanto o resto chega.
+    - statement: Uma nota de prova em JSON que o sistema vai conferir.
+      answer: nao
+      why: Precisa estar completa e válida antes de aparecer.
+    - statement: Um resumo de reunião de duas páginas.
+      answer: sim
+      why: Texto longo, lido por uma pessoa na hora.
+boss:
+  question: Por que usar streaming numa resposta de IA, e quando você não usaria?
+  mustMention:
+    - streaming
+    - LLM
+    - latency
+  rubric: Reduz a latência percebida, mostra progresso, permite interromper; não reduz muito o tempo total; não
+    usar quando a saída precisa ser validada inteira; cuidados com acessibilidade e rolagem.
+  modelAnswer: "Um LLM gera o texto aos poucos, então o streaming mostra cada pedaço assim que fica pronto. O
+    tempo total quase não muda, mas a latency percebida cai muito: a pessoa lê em 1 segundo em vez de olhar
+    uma tela parada por 15. Ela também pode parar se o rumo estiver errado. Eu não usaria quando preciso
+    validar tudo antes, como um JSON ou uma nota. E aviso o leitor de tela só no fim, para não repetir cada
+    palavra."

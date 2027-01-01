@@ -1,0 +1,9 @@
+title: "Relatório que se monta sozinho"
+pitch: "Junte dados de dois lugares que você usa no trabalho e receba um resumo pronto toda semana."
+deliverable: "Um print do workflow, um exemplo do resultado e o arquivo JSON, sem credenciais nem dados de clientes."
+checklist:
+  - "Busca dados em pelo menos 2 fontes, uma delas por API"
+  - "Explica o HTTP method e a autenticação usados"
+  - "Junta os dados por um campo único e confere a contagem"
+  - "Mostra o que acontece com dados vazios ou sem par"
+rubric: "Um bom trabalho explica as chamadas de API, o uso de OAuth ou API key, as expressions, e como faz o merge sem perder itens. Mostra um resultado real e útil, e não só blocos ligados."

@@ -1,0 +1,98 @@
+title: Nem todo trabalho precisa do modelo mais caro
+minutes: 5
+term:
+  term: chat model
+  aliases:
+    - modelo de chat
+    - escolha de modelo
+  definition: O modelo de linguagem que você liga a um agente ou app para conversar e raciocinar. Dá para trocar
+    por outro.
+  why: Modelos diferem em preço, velocidade e capacidade. Usar o maior para tudo é caro. Usar o menor para tudo
+    gera erro.
+  when: Ao montar um agente, quando a conta sobe ou quando sai um modelo novo.
+  how:
+    - Junte de 20 a 50 casos reais com a resposta esperada.
+    - Teste primeiro um modelo pequeno.
+    - Suba de modelo só se os testes mostrarem que precisa.
+    - Compare custo por tarefa resolvida, e não só por token.
+  example:
+    context: Triagem de mensagens
+    story: Um modelo pequeno separa as mensagens em orçamento, dúvida ou reclamação e acerta 48 de 50. Só as
+      reclamações vão para um modelo maior, que escreve um rascunho. A conta cai, e a qualidade fica onde
+      importa.
+  visual:
+    type: compare
+    left:
+      title: Modelo pequeno
+      items:
+        - Rápido e barato
+        - Classificar, extrair
+    right:
+      title: Modelo grande
+      items:
+        - Mais caro e capaz
+        - Raciocínio difícil
+  source:
+    name: n8n Docs, Advanced AI
+    url: https://docs.n8n.io/advanced-ai/
+challenge:
+  type: choice
+  prompt: Você quer separar 10 mil mensagens em 3 categorias. Por onde começar?
+  options:
+    - label: Pelo modelo mais potente, para garantir
+      feedback: Pode funcionar, mas você paga muito mais sem saber se precisa.
+    - label: Pelo modelo pequeno, testado com 50 exemplos
+      correct: true
+      feedback: Isso! Se ele acerta, você economiza. Se não, sobe um nível.
+    - label: Pelo que está na moda
+      feedback: Moda não mede acerto na sua tarefa.
+concept:
+  text: "O modelo ligado ao agente é o chat model. Ele é uma peça que se troca: escolha por teste, preço e
+    velocidade."
+  highlight: "É como câmera: para um story, o celular basta. Para cinema, não."
+realWorld:
+  prompt: Abra um app de IA e procure onde se escolhe o modelo.
+  detail: Quais opções aparecem?
+  input:
+    type: choice
+    options:
+      - label: Um rápido e um que pensa mais
+        feedback: "É a mesma escolha: velocidade ou capacidade."
+      - label: Só um
+        feedback: O app escolhe por você, para simplificar.
+      - label: Nunca tinha reparado
+        feedback: Agora você sabe que existe uma decisão ali.
+case:
+  headline: 280 vezes mais barato
+  title: O preço da IA despencou em dois anos
+  story: Em novembro de 2022, usar um modelo no nível do GPT-3.5 custava 20 dólares por milhão de tokens. Em
+    outubro de 2024, um modelo com o mesmo nível custava 7 centavos, mais de 280 vezes menos, segundo
+    Stanford. Por isso vale rever a escolha do modelo de tempos em tempos.
+  source:
+    name: Stanford HAI, AI Index Report 2025
+    url: https://hai.stanford.edu/ai-index/2025-ai-index-report/research-and-development
+quiz:
+  question: Essa é uma boa escolha de modelo?
+  items:
+    - statement: Testar com exemplos reais antes de decidir.
+      answer: sim
+      why: O teste mostra o que a sua tarefa precisa.
+    - statement: Usar o maior para tudo, sem medir.
+      answer: nao
+      why: Você paga por capacidade que talvez não use.
+    - statement: Rever a escolha quando sai um modelo novo.
+      answer: sim
+      why: Preço e qualidade mudam rápido.
+boss:
+  question: Como você escolhe o chat model de um agente?
+  mustMention:
+    - chat model
+    - evals
+    - token
+  rubric: Testar com casos reais (evals), começar pelo menor que atende, considerar custo por tarefa, latência,
+    privacidade, janela de contexto; poder trocar; rever com o tempo.
+  modelAnswer: "Eu trato o chat model como uma peça trocável. Junto de 20 a 50 casos reais com a resposta
+    esperada, que são meus evals, e testo primeiro um modelo pequeno. Se ele acerta o suficiente, fico com
+    ele, porque é mais rápido e gasta menos por token. Se não, subo um nível. Também posso dividir: o pequeno
+    classifica as mensagens, e o maior responde às difíceis. Repito o teste quando sai um modelo novo, porque
+    os preços mudam rápido."

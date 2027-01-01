@@ -165,3 +165,9 @@ Each entry records what was decided, the alternatives considered and why.
 - **Decision:** A Railway cron service runs a script that reads the database, sends the push and exits. There are at most 3 reminders a day (20:00, 21:30 and 23:00 in São Paulo), only if the goal is not met.
 - **Alternatives:** A cron that calls the web app (wakes it and keeps it on for several minutes each time); a timer inside the app (never sleeps).
 - **Why:** The job is billed only for the seconds it runs. Railway can start a run a few minutes late, so the script accepts a 25-minute window. The service worker only shows notifications and does not cache pages, so the app is never out of date. The server only sends to known push services, which blocks requests to other addresses.
+
+## 028. Plan coverage check and 18 more missions
+
+- **Decision:** The content plan in `CLAUDE.md` was compared with the 85 missions, topic by topic. UX and Cybersecurity were complete. 18 missions and 3 modules were added: component variants, Figma Dev Mode and motion; UX of AI products; and, for n8n, no-code and low-code, iPaaS, executions, HTTP methods, OAuth, expressions, Code node, Merge, Loop, AI Agent node, chat models and vector stores. The total is 103 missions in 15 modules, each with a project.
+- **Alternatives:** Mention these topics inside existing missions (no practice, no review card and no interview question for them).
+- **Why:** The n8n track had the largest gap, and it is often asked for in AI jobs. Two missions (agent memory and human in the loop) moved to the new modules, where they fit better. Progress is saved by mission slug, so moving a file never loses it.

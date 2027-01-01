@@ -1,0 +1,85 @@
+title: Quando os blocos prontos não bastam
+minutes: 5
+term:
+  term: Code node
+  aliases:
+    - JavaScript no n8n
+    - nó de código
+  definition: Um bloco do n8n em que você escreve um pouco de JavaScript ou Python para transformar os dados do
+    seu jeito.
+  why: Alguns cálculos exigiriam dez blocos ligados. Cinco linhas de código ficam mais claras, desde que alguém
+    consiga manter.
+  when: Quando não há bloco pronto para a transformação. Antes, procure em Edit Fields, IF, Merge e nas expressões.
+  how:
+    - Escreva em português o que entra e o que sai.
+    - Peça ajuda a uma IA, mas leia e entenda cada linha.
+    - Teste com dados vazios e estranhos.
+    - Comente o porquê e nunca escreva senhas ali.
+  example:
+    context: Preço por minuto
+    story: O formulário traz a duração "2:30". Um trecho curto separa minutos e segundos, multiplica pelo preço e
+      devolve o valor. O resto do workflow continua em blocos, e qualquer pessoa entende o caminho.
+  visual:
+    type: flow
+    steps:
+      - Dados entram
+      - Poucas linhas de código
+      - Dados saem no formato certo
+  source:
+    name: n8n Docs, Code node
+    url: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.code/
+challenge:
+  type: choice
+  prompt: Você precisa só trocar o nome de um campo. O que usar?
+  options:
+    - label: Um bloco pronto de editar campos
+      correct: true
+      feedback: Isso! Se existe bloco pronto, ele é mais fácil de manter.
+    - label: Um trecho de JavaScript
+      feedback: Funciona, mas cria código para algo que o bloco já faz.
+    - label: Uma IA que reescreve os dados a cada vez
+      feedback: Caro, lento e pode errar numa tarefa exata.
+concept:
+  text: O bloco em que você escreve código é o Code node. Use para o que os blocos prontos não fazem.
+  highlight: "Código é como tempero: um pouco resolve, e muito ninguém consegue consertar."
+realWorld:
+  prompt: 'Peça a uma IA: "escreva em JavaScript uma função que transforma 2:30 em segundos".'
+  detail: Leia a resposta e tente explicar cada linha.
+  input:
+    type: done
+    button: Consegui explicar
+    feedback: "Essa é a regra: só use código que você consegue explicar."
+case:
+  headline: 11 linhas
+  title: O código minúsculo que parou a internet
+  story: Em março de 2016, um programador retirou do ar o left-pad, um pacote de 11 linhas que só colocava
+    espaços antes de um texto. Milhares de projetos dependiam dele e pararam de funcionar. O npm teve de
+    republicar o código. Até um trecho pequeno precisa de dono e cuidado.
+  source:
+    name: The Register, How one developer just broke Node, Babel and thousands of projects (2016)
+    url: https://www.theregister.com/2016/03/23/npm_left_pad_chaos
+quiz:
+  question: Vale usar o Code node?
+  items:
+    - statement: Uma regra de preço com faixas, cidade e desconto.
+      answer: sim
+      why: Muitos blocos ficariam confusos. Poucas linhas resolvem.
+    - statement: Mandar uma mensagem no Slack.
+      answer: nao
+      why: Já existe um bloco pronto para isso.
+    - statement: Guardar a senha da API para usar depois.
+      answer: nao
+      why: Senha vai em credentials, nunca no código.
+boss:
+  question: Quando você usaria um Code node no n8n, e quando evitaria?
+  mustMention:
+    - Code node
+    - JavaScript
+    - node
+  rubric: Usar para transformações sem bloco pronto ou que exigiriam muitos blocos; evitar quando há node
+    pronto; manter curto, comentado, testado, sem segredos; custo de manutenção.
+  modelAnswer: Uso o Code node quando não existe node pronto, ou quando precisaria de muitos blocos para uma
+    regra só, como um preço com faixas e desconto. Escrevo poucas linhas de JavaScript, comento o motivo e
+    testo com dados vazios. Evito quando um node já resolve, como renomear um campo, porque código precisa de
+    alguém que saiba manter. E nunca coloco senha ali. Se uso IA para escrever, só aceito o que consigo
+    explicar.

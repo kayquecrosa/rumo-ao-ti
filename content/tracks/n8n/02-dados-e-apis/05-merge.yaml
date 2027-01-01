@@ -1,0 +1,95 @@
+title: Duas listas, um resultado
+minutes: 5
+term:
+  term: merge
+  aliases:
+    - juntar dados
+    - Merge node
+    - combinar
+  definition: Juntar dados que vêm de dois caminhos num só, ligando cada item pelo campo que os dois têm em comum.
+  why: A informação quase nunca está num lugar só. O pedido está na loja, o telefone está na planilha. Juntar
+    errado mistura clientes ou perde linhas.
+  when: Quando dois ramos do workflow precisam se encontrar, ou quando você completa uma lista com dados de outra.
+  how:
+    - Escolha um campo único nos dois lados, como email ou código.
+    - 'Limpe antes: espaços e maiúsculas fazem "Ana" ser diferente de "ana ".'
+    - Decida o que fazer com quem só aparece em um lado.
+    - Conte os itens antes e depois.
+  example:
+    context: Pedido e telefone
+    story: A loja traz email e produto. A planilha traz email e telefone. Juntando pelo email, cada pedido ganha o
+      telefone certo, e a mensagem de entrega pode sair. Dois pedidos sem telefone vão para uma lista de
+      revisão.
+  visual:
+    type: compare
+    left:
+      title: Loja
+      items:
+        - email e produto
+        - 50 pedidos
+    right:
+      title: Planilha
+      items:
+        - email e telefone
+        - 48 encontrados
+  source:
+    name: n8n Docs, Merge
+    url: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.merge/
+challenge:
+  type: choice
+  prompt: Você vai juntar a lista de pedidos com a de telefones. Por qual campo?
+  options:
+    - label: Pelo primeiro nome
+      feedback: Existem muitas Anas. Os dados vão se misturar.
+    - label: Pelo email
+      correct: true
+      feedback: Isso! Quase sempre é único e está nos dois lados.
+    - label: Pela ordem das linhas
+      feedback: Basta faltar uma linha para tudo ficar trocado.
+concept:
+  text: Juntar dois caminhos em um é o merge. Ele liga cada item por um campo igual nos dois lados.
+  highlight: "Sempre conte: entraram 50, quantos saíram? Número diferente pede explicação."
+realWorld:
+  prompt: Pense na sua lista de clientes no celular e na sua lista de pagamentos.
+  detail: Qual campo aparece igual nas duas?
+  input:
+    type: choice
+    options:
+      - label: O telefone ou o email
+        feedback: "Bom candidato: costuma ser único."
+      - label: Só o nome
+        feedback: Arriscado. Comece a guardar um código por cliente.
+      - label: Nenhum
+        feedback: Sem campo em comum, não há como juntar com segurança.
+case:
+  headline: 15.841 casos
+  title: A planilha que perdeu doentes de covid
+  story: Em 2020, a saúde pública da Inglaterra juntava resultados de vários laboratórios num formato antigo do
+    Excel, com limite de 65 mil linhas. O que passava do limite ficava de fora, sem ninguém notar. Assim,
+    15.841 casos deixaram de ser contados por dias, e o rastreio de contatos atrasou.
+  source:
+    name: The Register, Excel and England's Covid-19 cases (2020)
+    url: https://www.theregister.com/2020/10/05/excel_england_coronavirus_contact_error/
+quiz:
+  question: Esse merge é seguro?
+  items:
+    - statement: Juntar pelo código do cliente, que é único.
+      answer: sim
+      why: Cada item encontra o par certo.
+    - statement: Juntar e não conferir quantos itens saíram.
+      answer: nao
+      why: Foi assim que milhares de casos sumiram.
+    - statement: Separar numa lista quem não encontrou par.
+      answer: sim
+      why: Nada some em silêncio.
+boss:
+  question: Como você junta dados de duas fontes num workflow sem perder nem misturar informação?
+  mustMention:
+    - merge
+    - workflow
+  rubric: Campo único em comum, limpeza e padronização, decidir o que fazer com itens sem par, conferir contagem
+    antes e depois, alertar; exemplo.
+  modelAnswer: "Eu uso um merge por um campo único que existe nos dois lados, como email ou código do cliente,
+    nunca pelo nome ou pela ordem. Antes, limpo os dados: tiro espaços e deixo tudo em minúsculas. Depois
+    decido o que fazer com quem não tem par. No workflow, eles vão para uma lista de revisão, e não somem. Por
+    fim, comparo a contagem: se entraram 50 pedidos e saíram 48, preciso saber quem são os 2."

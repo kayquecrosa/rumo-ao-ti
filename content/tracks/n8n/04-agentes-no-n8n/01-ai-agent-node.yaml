@@ -1,0 +1,93 @@
+title: Um bloco que decide o que fazer
+minutes: 5
+term:
+  term: AI Agent node
+  aliases:
+    - agente no n8n
+    - nó de agente
+  definition: O bloco do n8n que junta um modelo, uma memória e ferramentas, e deixa a IA escolher os passos
+    para cumprir um pedido.
+  why: Num workflow comum, você desenha cada caminho. Quando os pedidos chegam de mil jeitos diferentes, é
+    impossível desenhar todos.
+  when: Quando o pedido é aberto e varia muito, como mensagens de clientes. Se o caminho é sempre igual, um
+    workflow comum é mais barato e seguro.
+  how:
+    - Ligue um chat model, que é o cérebro.
+    - Dê poucas ferramentas, com nome e descrição claros.
+    - Escreva no system prompt o papel, os limites e quando chamar uma pessoa.
+    - Coloque um teto de passos e teste com mensagens reais.
+  example:
+    context: Atendimento da produtora
+    story: Um cliente escreve "dá pra mudar pra sexta?". O agente entende, consulta a agenda com uma ferramenta,
+      vê sexta livre e propõe o horário. Para confirmar a mudança, pede o OK de uma pessoa.
+  visual:
+    type: parts
+    steps:
+      - "Chat model: o cérebro"
+      - "Memory: a conversa"
+      - "Tools: as mãos"
+      - "System prompt: as regras"
+  source:
+    name: n8n Docs, AI Agent
+    url: https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/
+challenge:
+  type: choice
+  prompt: Qual destas tarefas pede um agente?
+  options:
+    - label: Salvar cada formulário numa planilha
+      feedback: O caminho é sempre igual. Um workflow comum basta.
+    - label: Mandar um lembrete às 18h
+      feedback: Regra fixa. Não precisa de IA.
+    - label: Responder mensagens variadas consultando a agenda
+      correct: true
+      feedback: Isso! Cada mensagem pede um caminho diferente.
+concept:
+  text: "Esse bloco é o AI Agent node: junta modelo, memória e ferramentas, e a IA escolhe os passos."
+  highlight: O agente sugere. Para ações que não têm volta, peça o OK de uma pessoa.
+realWorld:
+  prompt: Abra suas últimas 10 conversas com clientes no WhatsApp.
+  detail: Quantas um agente poderia resolver só consultando agenda e preços?
+  input:
+    type: choice
+    options:
+      - label: Quase todas
+        feedback: "Ótimo começo: perguntas repetidas com dados claros."
+      - label: Metade
+        feedback: Comece por essas e passe o resto para você.
+      - label: Poucas
+        feedback: Então a conversa exige você. Automatize só os lembretes.
+case:
+  headline: 200 horas por mês
+  title: O workflow que devolveu tempo à Delivery Hero
+  story: "A Delivery Hero recebia cerca de 800 pedidos por mês de funcionários sem acesso à conta, e cada um
+    levava uns 35 minutos. Com um workflow do n8n, em que o gestor continua aprovando, economizou 200 horas
+    por mês. E sem agente nenhum: se o caminho é fixo, o workflow simples ganha."
+  source:
+    name: "n8n, Case study: Delivery Hero"
+    url: https://n8n.io/case-studies/delivery-hero/
+quiz:
+  question: Vale usar o AI Agent node?
+  items:
+    - statement: Entender pedidos escritos de jeitos muito diferentes.
+      answer: sim
+      why: O caminho varia, e a IA ajuda a escolher.
+    - statement: Somar os valores de uma planilha.
+      answer: nao
+      why: É conta exata. Use uma fórmula ou um bloco comum.
+    - statement: Devolver dinheiro ao cliente sem ninguém ver.
+      answer: nao
+      why: Ação cara e sem volta precisa de aprovação.
+boss:
+  question: Quais são as partes de um AI Agent node, e quando um workflow comum é melhor?
+  mustMention:
+    - AI Agent node
+    - chat model
+    - memory
+    - tools
+  rubric: Modelo, memória, ferramentas, system prompt, limites; usar para pedidos variados; workflow fixo é mais
+    barato, previsível e testável; aprovação humana para ações irreversíveis.
+  modelAnswer: "O AI Agent node junta quatro partes: o chat model, que pensa, a memory, que guarda a conversa,
+    as tools, que executam ações, e o system prompt, com as regras. Uso quando os pedidos variam muito, como
+    mensagens de clientes que pedem consulta à agenda. Se o caminho é sempre igual, prefiro um workflow comum:
+    custa menos, é previsível e fácil de testar. Para ações sem volta, como devolver dinheiro, o agente só
+    propõe e uma pessoa aprova."

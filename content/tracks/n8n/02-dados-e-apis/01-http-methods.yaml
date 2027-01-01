@@ -1,0 +1,92 @@
+title: O verbo que pode apagar tudo
+minutes: 5
+term:
+  term: HTTP methods
+  aliases:
+    - métodos HTTP
+    - GET, POST, PUT, DELETE
+    - HTTP Request node
+  definition: "Os verbos que dizem a uma API o que fazer: GET lê, POST cria, PUT e PATCH alteram e DELETE apaga."
+  why: O endereço diz sobre o que é o pedido. O verbo diz qual é a ação. Com um padrão, qualquer sistema entende
+    o pedido e sabe o que é seguro repetir.
+  when: Ao configurar o HTTP Request node do n8n, ler a documentação de uma API ou criar um webhook.
+  how:
+    - Leia na documentação da API o verbo e o endereço.
+    - Teste primeiro com GET, que só lê.
+    - Em POST e PUT, envie os dados em JSON.
+    - "Confira o código da resposta: 200 deu certo, 400 erro seu, 500 erro do outro lado."
+  example:
+    context: Cadastro de cliente numa API
+    story: GET /clientes lista todos. POST /clientes cria a Ana. PATCH /clientes/7 muda só o telefone dela. DELETE
+      /clientes/7 apaga. O endereço quase não muda. O verbo muda tudo.
+  visual:
+    type: parts
+    steps:
+      - "GET: ler"
+      - "POST: criar"
+      - "PUT ou PATCH: alterar"
+      - "DELETE: apagar"
+  source:
+    name: MDN, HTTP request methods
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods
+challenge:
+  type: choice
+  prompt: Você quer só ver a lista de clientes pela API. Qual pedido faz?
+  options:
+    - label: POST /clientes
+      feedback: Esse cria um cliente novo.
+    - label: DELETE /clientes
+      feedback: Cuidado! Esse apaga.
+    - label: GET /clientes
+      correct: true
+      feedback: Isso! GET só lê e não muda nada.
+concept:
+  text: "Esses verbos são os HTTP methods: GET lê, POST cria, PUT e PATCH alteram, DELETE apaga."
+  highlight: "GET precisa ser seguro: pedir mil vezes não pode mudar nada."
+realWorld:
+  prompt: "Abra o Instagram e pense em três ações: ver o feed, postar e apagar um post."
+  detail: Qual delas usa GET?
+  input:
+    type: choice
+    options:
+      - label: Ver o feed
+        feedback: Isso! Só lê.
+      - label: Postar uma foto
+        feedback: Essa cria algo novo, então é POST.
+      - label: Apagar um post
+        feedback: Essa é DELETE. Ver o feed é GET.
+case:
+  headline: Backpack, 2005
+  title: O acelerador do Google que apagava páginas
+  story: 'Em 2005, o Google lançou um acelerador que abria os links de uma página antes do clique. No Backpack,
+    da 37signals, apagar era um link comum, um GET. O programa "visitava" o link e apagava as páginas dos
+    usuários. A lição ficou famosa: GET nunca deve mudar dados.'
+  source:
+    name: "Signal v. Noise, Google Web Accelerator: Hey, not so fast (2005)"
+    url: https://signalvnoise.com/archives2/google_web_accelerator_hey_not_so_fast_an_alert_for_web_app_designers
+quiz:
+  question: O verbo está certo?
+  items:
+    - statement: GET para buscar os pedidos de hoje.
+      answer: sim
+      why: Só lê, sem mudar nada.
+    - statement: GET para cancelar uma assinatura.
+      answer: nao
+      why: Muda dados. Um robô poderia abrir esse link sozinho.
+    - statement: POST para criar um novo contato.
+      answer: sim
+      why: POST cria algo novo.
+boss:
+  question: Explique os principais HTTP methods e por que GET não deve alterar dados.
+  mustMention:
+    - HTTP methods
+    - GET
+    - POST
+    - API
+  rubric: GET lê, POST cria, PUT/PATCH alteram, DELETE apaga; GET é seguro porque navegadores, caches e robôs o
+    repetem ou antecipam; exemplo; códigos de resposta são bônus.
+  modelAnswer: Os HTTP methods dizem à API qual ação fazer. GET lê, POST cria, PUT e PATCH alteram e DELETE
+    apaga. GET não deve alterar dados porque navegadores, caches e robôs podem abrir um endereço sozinhos ou
+    repetir o pedido. Em 2005, um acelerador do Google abria links antes do clique e acabou apagando páginas
+    de usuários, porque o "apagar" era um GET. No n8n, escolho o método no HTTP Request node e testo primeiro
+    com GET.

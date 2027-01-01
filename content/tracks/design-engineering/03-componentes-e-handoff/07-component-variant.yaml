@@ -1,0 +1,93 @@
+title: Quantos botões diferentes cabem num app?
+minutes: 5
+term:
+  term: component variant
+  aliases:
+    - variante
+    - variants
+  definition: Uma versão oficial do mesmo componente, com outra aparência ou tamanho para outro uso, como botão
+    primário e secundário.
+  why: Sem versões combinadas, cada pessoa cria o seu botão. O app fica cheio de peças quase iguais, e quem usa
+    não sabe qual é a ação principal.
+  when: Quando a função é a mesma e só muda a importância, o tamanho ou o tom. Se a função muda, é outro
+    componente.
+  how:
+    - "Liste os usos reais: ação principal, ação secundária, ação perigosa."
+    - Dê nomes pelo papel, como primary e danger, e não pela cor.
+    - Use as mesmas opções no Figma e no código.
+    - Recuse uma versão nova se uma que já existe resolve.
+  example:
+    context: Tela de orçamento
+    story: '"Aprovar" usa a versão primary, "Pedir ajuste" usa a secondary e "Cancelar projeto" usa a danger. É o
+      mesmo Button, com o mesmo tamanho de toque e o mesmo foco. Só muda a prop variant.'
+  visual:
+    type: parts
+    steps:
+      - "Primary: ação principal"
+      - "Secondary: alternativa"
+      - "Ghost: ação discreta"
+      - "Danger: não dá para desfazer"
+  source:
+    name: Figma Help, Create and use variants
+    url: https://help.figma.com/hc/en-us/articles/360056440594-Create-and-use-variants
+challenge:
+  type: choice
+  prompt: Uma tela tem "Salvar" e "Cancelar". Como devem ser os botões?
+  options:
+    - label: Os dois iguais e bem fortes
+      feedback: Se tudo chama atenção, nada é principal.
+    - label: "O mesmo botão em duas versões: uma forte e uma discreta"
+      correct: true
+      feedback: Isso! Mesma peça, com papéis diferentes.
+    - label: Dois componentes feitos do zero
+      feedback: Dobra o trabalho, e um dia eles ficam diferentes sem querer.
+concept:
+  text: "Cada versão oficial é uma component variant: mesma peça, outro papel. Primary para o principal,
+    secondary para o resto."
+  highlight: Variant é escolha de quem monta a tela. State, como hover, acontece sozinho com o uso.
+realWorld:
+  prompt: Abra o app do seu banco na tela inicial.
+  detail: Quantos estilos de botão você vê?
+  input:
+    type: choice
+    options:
+      - label: 1 ou 2
+        feedback: Bem controlado. Dá para saber o que é principal.
+      - label: 3 ou 4
+        feedback: Normal, se cada um tiver um papel claro.
+      - label: 5 ou mais
+        feedback: Sinal de que faltou combinar as versões.
+case:
+  headline: 6 botões "principais"
+  title: A HubSpot achou mais de 100 tons de cinza
+  story: "Antes de criar seu design system, a HubSpot listou tudo que tinha feito em dez anos. Achou mais de 100
+    tons de cinza, 40 estilos de texto e 6 botões primários diferentes. A equipe brincou: com 6, não havia
+    nenhum principal. Juntar tudo em poucas versões virou a base do novo sistema."
+  source:
+    name: HubSpot Product, How Building a Design System Empowers Your Team (2018)
+    url: https://product.hubspot.com/blog/how-building-a-design-system-empowers-your-team-to-focus-on-people-not-pixels
+quiz:
+  question: Isso é uma variant?
+  items:
+    - statement: O mesmo botão em tamanho pequeno e grande.
+      answer: sim
+      why: Mesma função, outra versão escolhida por quem monta a tela.
+    - statement: O botão mais escuro quando o mouse passa em cima.
+      answer: nao
+      why: Isso é um state (hover), e acontece com o uso.
+    - statement: Um aviso em versão de sucesso e outro em versão de erro.
+      answer: sim
+      why: Mesmo componente, com tons diferentes para cada papel.
+boss:
+  question: O que é uma component variant e como ela é diferente de um component state?
+  mustMention:
+    - variant
+    - state
+    - component
+  rubric: Variant é uma versão do componente escolhida por design ou código (primary, secondary, tamanho); state
+    muda com a interação ou o sistema (hover, disabled, loading); nomes por papel; evita duplicação.
+  modelAnswer: Uma variant é uma versão oficial do mesmo component, escolhida por quem monta a tela, como
+    primary, secondary e danger. Um state acontece com o uso, como hover, disabled ou loading. Cada variant
+    tem todos os states. Dou nomes pelo papel, e não pela cor, e uso os mesmos no Figma e nas props do código.
+    Por exemplo, "Aprovar" é primary e "Cancelar projeto" é danger, mas os dois são o mesmo Button, então uma
+    correção de foco vale para ambos.
