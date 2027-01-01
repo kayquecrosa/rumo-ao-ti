@@ -1,0 +1,9 @@
+title: "Recriar uma tela com design tokens"
+pitch: "Escolha uma tela de app que você admira e recrie em código, no claro e no escuro."
+deliverable: "Um site no ar ou repositório público."
+checklist:
+  - "Usa design tokens para cor, espaço e tipografia"
+  - "Funciona no celular e no computador"
+  - "Tem modo claro e escuro com contraste AA"
+  - "Explica onde usou flexbox e onde usou grid"
+rubric: "Um bom trabalho explica os design tokens e seus nomes, justifica flexbox ou grid em cada parte, e mostra responsive design de verdade. Diz que é um estudo e dá crédito à tela original."

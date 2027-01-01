@@ -1,0 +1,9 @@
+title: "Workflow que não quebra em silêncio"
+pitch: "Pegue o seu workflow e faça ele aguentar erro, repetição e dado estranho."
+deliverable: "Um print do workflow e a documentação de como ele falha e se recupera."
+checklist:
+  - "Simula pelo menos 2 falhas e mostra o que acontece"
+  - "Tenta de novo sozinho e avisa alguém se continuar falhando"
+  - "Não repete a ação se rodar duas vezes"
+  - "Tem instruções para outra pessoa manter"
+rubric: "Um bom trabalho prova o error handling com falhas simuladas, explica retry e idempotency com um exemplo concreto e deixa documentação que outra pessoa conseguiria seguir."

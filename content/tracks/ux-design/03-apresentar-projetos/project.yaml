@@ -1,0 +1,11 @@
+title: "Seu estudo de caso de portfólio"
+pitch: "Transforme um projeto seu num estudo de caso que um recrutador lê em 3 minutos."
+capstone: true
+deliverable: "Uma página pública: Notion, site, Behance ou o README do GitHub."
+checklist:
+  - "Explica o problema e para quem ele existe"
+  - "Mostra o processo com pesquisa ou teste com pessoa real"
+  - "Explica pelo menos 2 decisões e as alternativas descartadas"
+  - "Mostra um resultado, com número ou fala de usuário"
+  - "Diz o que você faria diferente"
+rubric: "Um bom trabalho conta uma história clara: problema, processo, decisões com trade-offs, resultado medido e reflexão honesta. Lista de telas ou de ferramentas, sem o porquê, vale pouco."

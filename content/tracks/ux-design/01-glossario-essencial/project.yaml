@@ -1,0 +1,9 @@
+title: "Raio X de um app que você usa"
+pitch: "Escolha um app que te irrita e ache 5 problemas de verdade, com os termos certos."
+deliverable: "Um documento ou post público com prints, os problemas e uma sugestão para cada um."
+checklist:
+  - "Diz qual é o app e quem é a pessoa que usa"
+  - "Mostra 5 problemas, cada um com a heuristic de Nielsen que ele quebra"
+  - "Dá uma nota de gravidade para cada problema"
+  - "Propõe uma melhoria para o problema mais grave"
+rubric: "Um bom trabalho faz uma heuristic evaluation real: problemas específicos, ligados à heuristic certa, com severity e impacto na pessoa. Opinião de gosto, sem heuristic nem impacto, vale pouco."

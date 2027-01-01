@@ -1,0 +1,11 @@
+title: "Tutor que responde com fonte"
+pitch: "Crie um assistente que responde dúvidas usando só o seu material, como o glossário desta plataforma."
+capstone: true
+deliverable: "Um repositório ou demonstração no ar."
+checklist:
+  - "Busca trechos certos antes de responder (RAG)"
+  - "Mostra a fonte de cada resposta"
+  - "Diz que não sabe quando a resposta não está no material"
+  - "Tem um eval com pelo menos 20 perguntas"
+  - "Diz quanto custa cada pergunta"
+rubric: "Um bom trabalho explica a busca, os embeddings ou outra forma de recuperar trechos, mostra um eval com números, trata hallucination e pensa no custo e na experiência de quem usa."

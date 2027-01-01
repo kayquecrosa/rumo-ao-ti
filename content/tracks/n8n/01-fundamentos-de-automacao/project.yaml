@@ -1,0 +1,9 @@
+title: "Automatize uma tarefa chata"
+pitch: "Escolha algo que você repete toda semana com clientes de vídeo e faça o n8n cuidar."
+deliverable: "Um print do workflow e o arquivo JSON, sem nenhuma credencial."
+checklist:
+  - "Descreve a tarefa e quanto tempo ela tomava"
+  - "Mostra o trigger e os nodes usados"
+  - "Explica quais dados passam entre os nodes"
+  - "Nenhuma chave, senha ou dado de cliente aparece"
+rubric: "Um bom trabalho resolve uma tarefa real, explica trigger, nodes e dados em JSON, e mostra o tempo ganho. Guarda credentials fora do workflow."

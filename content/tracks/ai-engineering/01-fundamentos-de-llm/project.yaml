@@ -1,0 +1,9 @@
+title: "Um prompt testado de verdade"
+pitch: "Pegue uma tarefa repetida do seu trabalho com vídeo e crie um prompt que acerta sempre."
+deliverable: "Um documento ou repositório com o prompt, os casos e os resultados."
+checklist:
+  - "Descreve a tarefa real e quanto tempo ela toma"
+  - "Mostra a primeira versão do prompt e a final"
+  - "Testa com pelo menos 10 casos e diz quantos passaram"
+  - "Mostra um erro do modelo e como você lidou"
+rubric: "Um bom trabalho compara versões do prompt com um eval simples e números, reconhece hallucination ou outra falha e explica as mudanças. Dizer só que ficou bom vale pouco."

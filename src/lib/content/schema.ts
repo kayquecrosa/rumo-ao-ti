@@ -24,6 +24,18 @@ export const moduleSchema = z.object({
   description: text,
 });
 
+/** The project that closes a module: a real problem, delivered as a link and a short case study. */
+export const projectSchema = z.object({
+  title: text.max(60),
+  pitch: text.max(160),
+  /** A bigger project for the main portfolio. Only a few modules have one. */
+  capstone: z.boolean().default(false),
+  deliverable: text.max(160),
+  checklist: z.array(text.max(110)).min(3).max(5),
+  /** How the grader decides. Never shown before the answer. */
+  rubric: text,
+});
+
 /** A simple drawing described as data, so a new mission needs no new code. */
 const side = z.object({ title: text.max(32), items: z.array(text.max(44)).min(1).max(3) });
 export const visualSchema = z.discriminatedUnion("type", [
@@ -164,6 +176,7 @@ export const missionSchema = z.object({
 
 export type TrackMeta = z.infer<typeof trackSchema>;
 export type ModuleMeta = z.infer<typeof moduleSchema>;
+export type ProjectMeta = z.infer<typeof projectSchema>;
 export type MissionMeta = z.infer<typeof missionSchema>;
 export type Challenge = z.infer<typeof challengeSchema>;
 export type Visual = z.infer<typeof visualSchema>;

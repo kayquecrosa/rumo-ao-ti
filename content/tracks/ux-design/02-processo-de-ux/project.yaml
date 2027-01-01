@@ -1,0 +1,9 @@
+title: "Teste de usabilidade com uma pessoa real"
+pitch: "Peça para alguém usar um app seu, como o Reformo, e descubra onde trava."
+deliverable: "Um relatório público curto, sem o nome nem o rosto da pessoa."
+checklist:
+  - "Diz o objetivo do teste e as tarefas pedidas"
+  - "Conta o que pelo menos 1 pessoa real fez, sem expor quem é"
+  - "Lista os problemas encontrados, do mais grave ao menos grave"
+  - "Mostra o que mudou ou vai mudar no fluxo"
+rubric: "Um bom trabalho mostra um usability testing de verdade: tarefas, observação do comportamento (e não só opinião), achados priorizados e uma decisão tomada a partir deles."

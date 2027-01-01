@@ -1,0 +1,11 @@
+title: "Mini biblioteca de componentes"
+pitch: "Crie 3 componentes acessíveis, com estados e documentação, como num time de verdade."
+capstone: true
+deliverable: "Um site no ar com a documentação e o repositório."
+checklist:
+  - "Tem 3 componentes com variantes"
+  - "Cada um mostra os estados: hover, focus, disabled, loading e error"
+  - "Funciona com teclado e leitor de tela"
+  - "A documentação diz quando usar e quando não usar"
+  - "Explica as props de um componente"
+rubric: "Um bom trabalho mostra component states completos, acessibilidade testada, props bem escolhidas e documentação útil para outra pessoa. Explica decisões e trade-offs, e não só o visual."

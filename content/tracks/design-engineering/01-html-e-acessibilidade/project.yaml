@@ -1,0 +1,9 @@
+title: "Auditoria de acessibilidade"
+pitch: "Use só o teclado e um verificador para achar e corrigir barreiras nesta plataforma ou num site seu."
+deliverable: "O link do commit, pull request ou relatório com antes e depois."
+checklist:
+  - "Testa a página inteira só com o teclado"
+  - "Mede o contrast ratio de textos e botões"
+  - "Lista as falhas com o critério da WCAG"
+  - "Corrige pelo menos 2 problemas e mostra antes e depois"
+rubric: "Um bom trabalho liga cada falha a um critério da WCAG e a uma pessoa afetada, usa semantic HTML antes de ARIA e prova a correção com antes e depois."

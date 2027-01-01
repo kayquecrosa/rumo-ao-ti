@@ -7,9 +7,11 @@ import type { ZodType } from "zod";
 import {
   missionSchema,
   moduleSchema,
+  projectSchema,
   trackSchema,
   type MissionMeta,
   type ModuleMeta,
+  type ProjectMeta,
   type Term,
   type TrackMeta,
 } from "./schema";
@@ -18,6 +20,7 @@ import {
  * Reads /content/tracks and builds the course tree:
  *   content/tracks/<track>/track.yaml
  *   content/tracks/<track>/<NN-module>/module.yaml
+ *   content/tracks/<track>/<NN-module>/project.yaml
  *   content/tracks/<track>/<NN-module>/<NN-mission>.yaml
  * The NN- prefix sets the order and is removed from the slug.
  * Reads are synchronous on purpose: the content is fixed at build time,
@@ -33,7 +36,9 @@ export type Mission = MissionMeta & {
   moduleSlug: string;
 };
 
-export type Module = ModuleMeta & { slug: string; order: number; missions: Mission[] };
+/** "key" is "track/module" and identifies the project in the database. */
+export type Project = ProjectMeta & { key: string; trackSlug: string; moduleSlug: string; moduleTitle: string };
+export type Module = ModuleMeta & { slug: string; order: number; missions: Mission[]; project: Project };
 export type Track = TrackMeta & { slug: string; modules: Module[] };
 export type GlossaryEntry = Term & { mission: Pick<Mission, "slug" | "title"> };
 
@@ -90,7 +95,7 @@ const loadCourse = cache(() => {
       const moduleMeta = validate(moduleSchema, readYaml(moduleFile), moduleFile);
 
       const missions = readdirSync(moduleDir)
-        .filter((name) => name.endsWith(".yaml") && name !== "module.yaml")
+        .filter((name) => /^\d+-.+\.yaml$/.test(name))
         .sort()
         .map((fileName): Mission => {
           const file = path.join(moduleDir, fileName);
@@ -111,7 +116,15 @@ const loadCourse = cache(() => {
           return { ...meta, slug, order: missionOrder, trackSlug, moduleSlug };
         });
 
-      modules.push({ ...moduleMeta, slug: moduleSlug, order, missions });
+      const projectFile = path.join(moduleDir, "project.yaml");
+      const project: Project = {
+        ...validate(projectSchema, readYaml(projectFile), projectFile),
+        key: `${trackSlug}/${moduleSlug}`,
+        trackSlug,
+        moduleSlug,
+        moduleTitle: moduleMeta.title,
+      };
+      modules.push({ ...moduleMeta, slug: moduleSlug, order, missions, project });
     }
     tracks.push({ ...trackMeta, slug: trackSlug, modules });
   }
@@ -140,6 +153,10 @@ export function getNextMission(slug: string): Mission | undefined {
   const missions = getAllMissions();
   const index = missions.findIndex((mission) => mission.slug === slug);
   return index >= 0 ? missions[index + 1] : undefined;
+}
+
+export function getProjects(): Project[] {
+  return getTracks().flatMap((track) => track.modules.map((trackModule) => trackModule.project));
 }
 
 export function getGlossary(): GlossaryEntry[] {

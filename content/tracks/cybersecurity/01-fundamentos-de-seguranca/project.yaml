@@ -1,0 +1,9 @@
+title: "Sua casa digital segura"
+pitch: "Faça uma auditoria das suas contas e da sua empresa de vídeo e conserte o que achar."
+deliverable: "Um relatório sem senhas, e-mails nem dados reais das contas."
+checklist:
+  - "Lista os tipos de conta mais importantes e o risco de cada uma"
+  - "Ativa MFA nas contas críticas"
+  - "Troca senhas repetidas usando um gerenciador de senhas"
+  - "Escreve um plano curto para o caso de perder o celular"
+rubric: "Um bom trabalho prioriza por risco usando a CIA triad, explica a escolha do tipo de MFA e mostra o que mudou, sem expor nenhum dado sensível."

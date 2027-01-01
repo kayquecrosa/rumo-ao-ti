@@ -1,0 +1,9 @@
+title: "Auditoria OWASP desta plataforma"
+pitch: "Use o OWASP Top 10 para procurar falhas no Rumo ao TI e corrigir o que encontrar."
+deliverable: "O relatório ou pull request com as correções, publicado só depois de corrigir."
+checklist:
+  - "Checa pelo menos 5 itens do OWASP Top 10"
+  - "Explica como testou cada item, só no seu próprio sistema"
+  - "Corrige ou justifica cada achado"
+  - "Revisa quem tem acesso a quê, com least privilege"
+rubric: "Um bom trabalho descreve o teste e a evidência de cada item, diferencia risco real de teórico, corrige o que achou e aplica least privilege. Dizer que está tudo seguro, sem mostrar como testou, vale pouco."
