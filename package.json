@@ -14,7 +14,9 @@
     "user:create": "tsx --env-file=.env.local scripts/create-user.ts",
     "db:deploy": "prisma migrate deploy",
     "typecheck": "next typegen && tsc --noEmit",
-    "check:content": "NODE_OPTIONS=--conditions=react-server tsx scripts/check-content.mts"
+    "check:content": "NODE_OPTIONS=--conditions=react-server tsx scripts/check-content.mts",
+    "test": "tsx --test tests/*.test.ts",
+    "reminders": "NODE_OPTIONS=--conditions=react-server tsx scripts/send-reminders.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
@@ -26,6 +28,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "^0.0.1",
+    "web-push": "^4.0.0",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
@@ -35,6 +38,7 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/web-push": "^3.6.4",
     "dotenv": "^18.0.10",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",

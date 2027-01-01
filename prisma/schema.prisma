@@ -25,6 +25,12 @@ model User {
   accounts      Account[]
   attempts      MissionAttempt[]
   completions   MissionCompletion[]
+  studyDays     StudyDay[]
+  flashcards    Flashcard[]
+  reviews       FlashcardReview[]
+  projects      ProjectSubmission[]
+  certificates  CertificationProgress[]
+  pushDevices   PushDevice[]
 
   @@map("user")
 }
@@ -116,4 +122,103 @@ model MissionCompletion {
 
   @@id([userId, missionSlug])
   @@map("mission_completion")
+}
+
+/// Active study time in one day. "day" is YYYY-MM-DD in São Paulo time.
+model StudyDay {
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  day           String
+  activeSeconds Int      @default(0)
+  /// When time was last added. Two open tabs can never add more than the time that really passed.
+  lastPingAt    DateTime
+
+  @@id([userId, day])
+  @@map("study_day")
+}
+
+/// Spaced repetition state of one term. Created the first time the card is reviewed.
+model Flashcard {
+  userId          String
+  user            User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  missionSlug     String
+  /// Leitner box: each right answer moves the card up, and it comes back later.
+  box             Int
+  dueDay          String
+  lastReviewedDay String
+
+  @@id([userId, missionSlug])
+  @@map("flashcard")
+}
+
+/// One finished review session. 80% or more counts for the daily goal.
+model FlashcardReview {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  day       String
+  total     Int
+  correct   Int
+  xp        Int
+  createdAt DateTime @default(now())
+
+  @@index([userId, day])
+  @@map("flashcard_review")
+}
+
+/// A module project: a link and a short case study, graded like an interview answer.
+model ProjectSubmission {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// "track/module", the folder of the project in /content.
+  projectKey     String
+  link           String
+  problem        String
+  process        String
+  decisions      String
+  result         String
+  learnings      String
+  /// Problem and process (0 to 40).
+  processScore   Int
+  /// Decisions, with the right technical terms (0 to 40).
+  decisionsScore Int
+  /// Clear for a recruiter (0 to 20).
+  clarityScore   Int
+  /// For each checklist item of the project, in order: is it covered?
+  checklist      Boolean[]
+  passed         Boolean
+  feedback       String
+  missing        String[]
+  /// Show on the public /projects page once approved.
+  isPublic       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+
+  @@index([userId, projectKey, createdAt])
+  @@map("project_submission")
+}
+
+/// Progress in an outside certification: "enrolled" or "done". No row means not started.
+model CertificationProgress {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug      String
+  status    String
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, slug])
+  @@map("certification_progress")
+}
+
+/// A browser or installed app that accepted push notifications.
+model PushDevice {
+  endpoint  String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@map("push_device")
 }

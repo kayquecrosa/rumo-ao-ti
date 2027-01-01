@@ -3,10 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getMission } from "@/lib/content";
-import { startOfToday } from "@/lib/dates";
 import { db } from "@/lib/db";
 import { gradeAnswer } from "@/lib/grading/grade-answer";
-import { ANSWER_MAX, ANSWER_MIN, DAILY_GRADING_LIMIT, type Grade, type GradeResult } from "@/lib/grading/rules";
+import { gradingLimitError } from "@/lib/grading/limit";
+import { ANSWER_MAX, ANSWER_MIN, type Grade, type GradeResult } from "@/lib/grading/rules";
 import { getUser } from "@/lib/session";
 import { maxXpBeforeBoss, XP } from "@/lib/xp";
 
@@ -29,12 +29,10 @@ export async function submitBossAnswer(input: z.input<typeof inputSchema>): Prom
   }
   const { answer, earnedXp } = parsed.data;
 
-  const attemptsToday = await db.missionAttempt.count({
-    where: { userId: user.id, createdAt: { gte: startOfToday() } },
-  });
-  if (attemptsToday >= DAILY_GRADING_LIMIT) {
-    return { ok: false, error: `Você já usou as ${DAILY_GRADING_LIMIT} correções de hoje. Volte amanhã.` };
-  }
+  const limitError = await gradingLimitError(user.id);
+  if (limitError) return { ok: false, error: limitError };
+
+  const previousAttempts = await db.missionAttempt.count({ where: { userId: user.id, missionSlug: mission.slug } });
 
   let grade: Grade;
   try {
@@ -45,8 +43,9 @@ export async function submitBossAnswer(input: z.input<typeof inputSchema>): Prom
     return { ok: false, error: "A correção falhou, e esta tentativa não contou. Tente de novo." };
   }
 
-  const xp = Math.min(earnedXp, maxXpBeforeBoss(mission.quiz.items.length)) + XP.boss;
-  await db.$transaction([
+  const bossXp = grade.passed ? XP.boss + (previousAttempts === 0 ? XP.bossFirstTry : 0) : 0;
+  const xp = Math.min(earnedXp, maxXpBeforeBoss(mission.quiz.items.length)) + bossXp;
+  const [, completion] = await db.$transaction([
     db.missionAttempt.create({
       data: {
         userId: user.id,
@@ -61,16 +60,15 @@ export async function submitBossAnswer(input: z.input<typeof inputSchema>): Prom
       },
     }),
     // Playing again never gives XP twice: an existing row is left as it is.
-    ...(grade.passed
-      ? [
-          db.missionCompletion.createMany({
-            data: [{ userId: user.id, missionSlug: mission.slug, xp }],
-            skipDuplicates: true,
-          }),
-        ]
-      : []),
+    db.missionCompletion.createMany({
+      data: grade.passed ? [{ userId: user.id, missionSlug: mission.slug, xp }] : [],
+      skipDuplicates: true,
+    }),
   ]);
 
-  if (grade.passed) revalidatePath("/trilhas");
-  return { ok: true, grade };
+  if (grade.passed) {
+    revalidatePath("/trilhas");
+    revalidatePath("/dashboard");
+  }
+  return { ok: true, grade, xp: bossXp, isNew: completion.count > 0 };
 }

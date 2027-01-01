@@ -54,7 +54,7 @@ export function MissionPlayer({
   const [ready, setReady] = useState(true);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const screen: Screen = SCREENS[screenIndex];
-  const maxXp = maxXpBeforeBoss(mission.quiz.items.length) + XP.boss;
+  const maxXp = maxXpBeforeBoss(mission.quiz.items.length) + XP.boss + XP.bossFirstTry;
 
   // Challenge state
   const [attempts, setAttempts] = useState(0);
@@ -73,6 +73,8 @@ export function MissionPlayer({
   const [quizAnswer, setQuizAnswer] = useState<"sim" | "nao" | null>(null);
   const [answer, setAnswer] = useState("");
   const [grade, setGrade] = useState<Grade | null>(null);
+  const [bossXp, setBossXp] = useState(0);
+  const [isReplay, setIsReplay] = useState(false);
   const [isGrading, startGrading] = useTransition();
 
   // Move keyboard and screen reader focus to the new screen's heading.
@@ -120,7 +122,11 @@ export function MissionPlayer({
         }
         setGrade(result.grade);
         window.scrollTo({ top: 0 });
-        if (result.grade.passed) setXp((value) => value + XP.boss);
+        if (result.grade.passed) {
+          setBossXp(result.xp);
+          setXp((value) => value + result.xp);
+          setIsReplay(!result.isNew);
+        }
       } catch {
         // No connection: the answer stays on the screen.
         setFeedback({ tone: "no", title: "Sem conexão.", text: "Sua resposta continua aqui. Tente enviar de novo." });
@@ -497,7 +503,7 @@ export function MissionPlayer({
           <>
             <Kicker>Chefão: resultado</Kicker>
             <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold tracking-tight outline-none">
-              {grade.passed ? `Você passou! +${XP.boss} XP` : "Ainda não foi desta vez."}
+              {grade.passed ? `Você passou${bossXp > XP.boss ? " de primeira" : ""}! +${bossXp} XP` : "Ainda não foi desta vez."}
             </h2>
             <BossResult grade={grade} modelAnswer={mission.boss.modelAnswer} />
           </>
@@ -528,8 +534,9 @@ export function MissionPlayer({
               <span className="rounded-sm bg-accent-subtle px-1 font-bold text-on-accent-subtle" lang="en">
                 {mission.term.term}
               </span>{" "}
-              com um exemplo seu.
+              com um exemplo seu. O termo já entrou na sua revisão diária.
             </p>
+            {isReplay && <p className="text-sm text-muted">Você já tinha concluído esta missão, então o XP não soma de novo.</p>}
           </div>
         )}
       </main>

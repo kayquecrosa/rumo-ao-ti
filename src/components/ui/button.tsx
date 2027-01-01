@@ -15,6 +15,21 @@ const sizes = {
   md: "h-11 px-4 text-md", // 44px: minimum touch target recommended by Apple
 } as const;
 
+/** The look of a button, shared with links that act like one (see LinkButton). */
+export function buttonStyles({
+  variant = "primary",
+  size = "md",
+}: { variant?: keyof typeof variants; size?: keyof typeof sizes } = {}) {
+  return cn(
+    "inline-flex items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap",
+    "transition-colors duration-150 motion-reduce:transition-none",
+    // Focus ring only for keyboard users (focus-visible), never removed.
+    "outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2",
+    variants[variant],
+    sizes[size],
+  );
+}
+
 type ButtonProps = ComponentProps<"button"> & {
   variant?: keyof typeof variants;
   size?: keyof typeof sizes;
@@ -22,8 +37,8 @@ type ButtonProps = ComponentProps<"button"> & {
 };
 
 export function Button({
-  variant = "primary",
-  size = "md",
+  variant,
+  size,
   loading = false,
   disabled,
   className,
@@ -37,16 +52,7 @@ export function Button({
       // Loading also disables the button, so a form is never sent twice.
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap",
-        "transition-colors duration-150 motion-reduce:transition-none",
-        // Focus ring only for keyboard users (focus-visible), never removed.
-        "outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2",
-        "disabled:cursor-not-allowed disabled:opacity-50",
-        variants[variant],
-        sizes[size],
-        className,
-      )}
+      className={cn(buttonStyles({ variant, size }), "disabled:cursor-not-allowed disabled:opacity-50", className)}
       {...props}
     >
       {loading && <Spinner />}

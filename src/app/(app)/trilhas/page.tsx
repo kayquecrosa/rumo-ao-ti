@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardTitle, EmptyState } from "@/components/ui/card";
 import { cn } from "@/lib/cn";
 import { getTracks } from "@/lib/content";
-import { getCompletedMissions } from "@/lib/progress";
+import { getApprovedProjects, getCompletedMissions } from "@/lib/progress";
 import { requireUser } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Trilhas | Rumo ao TI" };
@@ -18,7 +18,7 @@ export default function TracksPage() {
         <p className="mt-1 text-muted">Missões de 5 minutos: você aprende fazendo, no celular ou no computador.</p>
       </header>
       {/* The list shows at once. The progress needs the database, so it streams in after. */}
-      <Suspense fallback={<TrackList completed={new Set()} />}>
+      <Suspense fallback={<TrackList completed={new Set()} approved={new Map()} />}>
         <TrackListWithProgress />
       </Suspense>
     </main>
@@ -27,10 +27,11 @@ export default function TracksPage() {
 
 async function TrackListWithProgress() {
   const user = await requireUser();
-  return <TrackList completed={await getCompletedMissions(user.id)} />;
+  const [completed, approved] = await Promise.all([getCompletedMissions(user.id), getApprovedProjects(user.id)]);
+  return <TrackList completed={completed} approved={approved} />;
 }
 
-function TrackList({ completed }: { completed: Set<string> }) {
+function TrackList({ completed, approved }: { completed: Set<string>; approved: Map<string, Date> }) {
   const tracks = getTracks();
   const current = tracks
     .flatMap((track) => track.modules)
@@ -99,6 +100,28 @@ function TrackList({ completed }: { completed: Set<string> }) {
                       </li>
                     ))}
                   </ol>
+                  <Link
+                    href={`/projetos/${trackModule.project.key}`}
+                    className="mt-1 flex items-center gap-3 rounded-md border border-border px-3 py-2.5 outline-focus-ring hover:bg-accent-subtle focus-visible:outline-2"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold",
+                        approved.has(trackModule.project.key)
+                          ? "bg-success-subtle text-success"
+                          : "border border-border-strong text-muted",
+                      )}
+                    >
+                      {approved.has(trackModule.project.key) ? "✓" : "★"}
+                    </span>
+                    <span className="flex min-w-0 flex-col">
+                      <span className="text-sm text-muted">
+                        Projeto do módulo{approved.has(trackModule.project.key) ? ", aprovado" : ", +100 XP"}
+                      </span>
+                      <span className="font-semibold">{trackModule.project.title}</span>
+                    </span>
+                  </Link>
                 </details>
               );
             })
