@@ -1,0 +1,88 @@
+title: A lista dos 10 erros que derrubam sites
+minutes: 5
+term:
+  term: OWASP Top 10
+  aliases:
+    - lista dos riscos mais comuns
+  definition: Uma lista, feita por uma comunidade de especialistas, com os riscos de segurança mais críticos em
+    aplicações web.
+  why: "Os mesmos erros se repetem em empresas do mundo todo. A lista dá um ponto de partida comum: primeiro
+    cuide do que mais acontece."
+  when: Ao revisar um site, planejar uma funcionalidade ou conversar com o time de segurança.
+  how:
+    - 'Leia cada risco e pergunte: "isso poderia acontecer aqui?".'
+    - "Comece pelo primeiro: Broken Access Control, ver ou fazer o que não devia."
+    - Corrija, registre e repita a cada versão. A lista é um começo, e não uma garantia.
+  example:
+    context: Auditoria deste site
+    story: "Passando a lista no Rumo ao TI: acesso conferido no servidor em cada ação (item 1), chaves fora do
+      código e uma biblioteca com falha conhecida trocada pela versão corrigida (item 3)."
+  visual:
+    type: parts
+    steps:
+      - 1 Acesso quebrado
+      - 2 Configuração errada
+      - 3 Cadeia de software
+  source:
+    name: OWASP, Top 10:2025
+    url: https://owasp.org/Top10/2025/0x00_2025-Introduction/
+challenge:
+  type: choice
+  prompt: Você tem um dia para melhorar a segurança de um site. Por onde começa?
+  options:
+    - label: Pelo ataque mais raro e sofisticado que vi num filme
+      feedback: Filme não é estatística. Comece pelo que acontece de verdade.
+    - label: Pelos erros que mais acontecem em sites do mundo todo
+      correct: true
+      feedback: Isso! Existe uma lista pronta com eles.
+    - label: Trocando o visual da tela de login
+      feedback: Bonito, mas não fecha nenhuma porta.
+concept:
+  text: "Essa lista é o OWASP Top 10. Na versão de 2025, o primeiro lugar é Broken Access Control: acesso a algo
+    que não é seu."
+  highlight: Lembra de trocar o número do pedido no endereço? É exatamente o número 1 da lista.
+realWorld:
+  prompt: Veja se há atualizações pendentes nos seus apps e no sistema do celular.
+  detail: Quantas havia?
+  input:
+    type: choice
+    options:
+      - label: Nenhuma
+        feedback: Ótimo. Componente desatualizado é porta aberta.
+      - label: Algumas
+        feedback: Atualize hoje. Muitas corrigem falhas já conhecidas pelos atacantes.
+      - label: Muitas, há meses
+        feedback: Ligue a atualização automática. É a proteção mais barata que existe.
+case:
+  headline: 147 milhões
+  title: A Equifax esqueceu uma atualização
+  story: Em março de 2017, saiu a correção de uma falha grave no Apache Struts, um componente usado pela
+    Equifax. A empresa não aplicou em todos os sistemas. Meses depois, invasores levaram dados de cerca de 147
+    milhões de pessoas. O acordo passou de 575 milhões de dólares.
+  source:
+    name: Wikipedia, 2017 Equifax data breach
+    url: https://en.wikipedia.org/wiki/2017_Equifax_data_breach
+quiz:
+  question: Isso é um risco do OWASP Top 10?
+  items:
+    - statement: Um painel de administrador aberto com a senha padrão.
+      answer: sim
+      why: É configuração errada (Security Misconfiguration).
+    - statement: Um botão com cor feia.
+      answer: nao
+      why: É problema de design, não de segurança.
+    - statement: Usar uma biblioteca com falha conhecida.
+      answer: sim
+      why: Entra na cadeia de software.
+boss:
+  question: O que é o OWASP Top 10 e como você usaria num projeto?
+  mustMention:
+    - OWASP Top 10
+    - Broken Access Control
+  rubric: Lista comunitária dos riscos mais críticos em apps web; ponto de partida para revisão e priorização;
+    cita pelo menos um risco com exemplo; não é garantia completa.
+  modelAnswer: "O OWASP Top 10 é uma lista feita por especialistas com os riscos mais críticos em aplicações
+    web. Em primeiro lugar está o Broken Access Control, quando alguém acessa o que não é dele, como trocar o
+    número do pedido no endereço. Eu uso como checklist: para cada risco, pergunto se poderia acontecer ali,
+    testo e corrijo por prioridade. Também mantenho as bibliotecas atualizadas. É um ponto de partida, e não
+    uma garantia de que está tudo seguro."

@@ -1,0 +1,88 @@
+title: Por que a IA esquece o que você disse no começo?
+minutes: 5
+term:
+  term: context window
+  aliases:
+    - janela de contexto
+  definition: A quantidade máxima de texto, em tokens, que o modelo consegue considerar de uma vez, somando
+    instruções, conversa, documentos e resposta.
+  why: O modelo não tem memória própria entre as chamadas. Ele só sabe o que está dentro da janela naquele
+    momento.
+  when: Ao criar chats longos, analisar documentos grandes ou montar agentes.
+  how:
+    - Envie só o que a tarefa precisa, com o mais importante no começo ou no fim.
+    - Resuma conversas longas em vez de reenviar tudo.
+    - Para muitos documentos, busque só os trechos certos (RAG).
+  example:
+    context: Chat de suporte
+    story: Depois de 80 mensagens, o assistente esquecia o número do pedido. O time passou a guardar os dados
+      importantes num resumo fixo, enviado em toda chamada. O esquecimento acabou, e o custo caiu.
+  visual:
+    type: parts
+    steps:
+      - Instruções
+      - Conversa
+      - Documentos
+      - Resposta
+  source:
+    name: Anthropic, Context windows
+    url: https://platform.claude.com/docs/en/build-with-claude/context-windows
+challenge:
+  type: choice
+  prompt: Numa conversa enorme, a IA esqueceu algo que você disse no início. Qual é a causa mais provável?
+  options:
+    - label: Ela ficou cansada
+      feedback: Modelo não cansa. O que existe é um limite de espaço.
+    - label: Aquela parte ficou de fora do texto que ela consegue considerar
+      correct: true
+      feedback: Isso! O começo pode ser cortado ou resumido para caber.
+    - label: Ela está te ignorando de propósito
+      feedback: Ela só vê o que está na janela naquele momento.
+concept:
+  text: "Esse limite é a context window: tudo que o modelo consegue considerar de uma vez, medido em tokens."
+  highlight: "Pense numa mesa de trabalho: o que não cabe em cima dela não existe para o modelo."
+realWorld:
+  prompt: Olhe sua mesa de edição ou a área de trabalho do computador agora.
+  detail: Quantas coisas ali ajudam na tarefa de hoje?
+  input:
+    type: choice
+    options:
+      - label: Quase todas
+        feedback: "Mesa limpa. Um bom contexto é igual: só o necessário."
+      - label: Metade
+        feedback: O resto distrai. O modelo também se perde com excesso.
+      - label: Quase nenhuma
+        feedback: Encher a janela "por garantia" piora a resposta e custa mais.
+case:
+  headline: Perdido no meio
+  title: O meio do texto é o ponto cego
+  story: Em 2023, pesquisadores de Stanford e outras instituições esconderam uma informação em posições
+    diferentes de um texto longo. Os modelos acertavam mais quando ela estava no começo ou no fim, e pioravam
+    quando estava no meio. Caber na janela não garante que será bem usado.
+  source:
+    name: "Liu e outros, Lost in the Middle: How Language Models Use Long Contexts (2023)"
+    url: https://arxiv.org/abs/2307.03172
+quiz:
+  question: Isso ocupa a context window?
+  items:
+    - statement: O histórico da conversa reenviado a cada mensagem.
+      answer: sim
+      why: "O modelo não lembra sozinho: tudo volta junto."
+    - statement: As instruções fixas do assistente.
+      answer: sim
+      why: Também são texto e contam.
+    - statement: Um arquivo no seu computador que você não enviou.
+      answer: nao
+      why: O que não entra na janela não existe para ele.
+boss:
+  question: O que é context window e o que você faz quando a informação não cabe nela?
+  mustMention:
+    - context window
+    - token
+    - RAG
+  rubric: "Limite de tokens que o modelo considera por vez, inclui instruções, histórico, docs e resposta;
+    soluções: resumir, selecionar, RAG; mais contexto nem sempre é melhor."
+  modelAnswer: "A context window é o máximo de texto, em tokens, que o modelo considera de uma vez, somando
+    instruções, conversa, documentos e resposta. Se algo não está ali, não existe para ele. Quando não cabe,
+    eu resumo o histórico, tiro o que não ajuda ou uso RAG, que busca só os trechos importantes. Mesmo quando
+    cabe, evito encher: há estudos mostrando que os modelos usam pior o que fica no meio de um texto longo."

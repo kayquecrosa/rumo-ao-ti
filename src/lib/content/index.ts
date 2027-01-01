@@ -135,15 +135,11 @@ export function getMission(slug: string): Mission | undefined {
   return getAllMissions().find((mission) => mission.slug === slug);
 }
 
-/** The mission that comes after this one in the same module, if any. */
+/** The mission that comes after this one, moving on to the next module and track. */
 export function getNextMission(slug: string): Mission | undefined {
-  for (const track of getTracks()) {
-    for (const trackModule of track.modules) {
-      const index = trackModule.missions.findIndex((mission) => mission.slug === slug);
-      if (index >= 0) return trackModule.missions[index + 1];
-    }
-  }
-  return undefined;
+  const missions = getAllMissions();
+  const index = missions.findIndex((mission) => mission.slug === slug);
+  return index >= 0 ? missions[index + 1] : undefined;
 }
 
 export function getGlossary(): GlossaryEntry[] {

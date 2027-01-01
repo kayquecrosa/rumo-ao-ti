@@ -1,0 +1,88 @@
+title: O gesto que você faz 50 vezes por dia sem notar
+minutes: 5
+term:
+  term: microinteraction
+  aliases:
+    - microinteração
+    - motion
+  definition: "Um pequeno momento do produto com uma função só: um toque, uma resposta, como o coração que pulsa
+    ao curtir."
+  why: Sem resposta, a pessoa não sabe se o toque funcionou. A microinteração confirma, orienta e dá
+    personalidade, em menos de um segundo.
+  when: "Em ações frequentes que precisam de confirmação: curtir, salvar, atualizar, errar a senha."
+  how:
+    - Defina o gatilho (trigger) e o que ele faz.
+    - Dê uma resposta (feedback) rápida, em geral entre 100 e 300 milissegundos.
+    - Respeite quem prefere menos movimento, com prefers-reduced-motion.
+  example:
+    context: Senha errada
+    story: No iPhone, a senha errada faz os pontinhos balançarem de um lado para o outro, como uma cabeça dizendo
+      não. Sem ler nada, a pessoa entende. Quem pede menos movimento recebe um aviso mais calmo.
+  visual:
+    type: flow
+    steps:
+      - Gatilho
+      - Regra
+      - Resposta
+      - Repetição
+  source:
+    name: Dan Saffer, livro Microinteractions (2013)
+    url: https://www.nngroup.com/articles/microinteractions/
+challenge:
+  type: choice
+  prompt: A pessoa tocou em "Salvar" e deu certo. Qual resposta é a melhor?
+  options:
+    - label: Uma janela com "Salvo com sucesso!" e botão OK
+      feedback: Interrompe por algo pequeno e pede mais um toque.
+    - label: O ícone vira um check por um instante
+      correct: true
+      feedback: Isso! Confirma na hora, sem atrapalhar.
+    - label: Nenhuma resposta
+      feedback: A pessoa vai tocar de novo, na dúvida.
+concept:
+  text: "Esse pequeno momento é uma microinteraction: gatilho, regra e resposta, com uma função só."
+  highlight: Movimento bom explica alguma coisa. Se só enfeita, atrapalha na décima vez.
+realWorld:
+  prompt: Abra um app e puxe a tela para baixo para atualizar.
+  detail: O que ele mostrou enquanto você puxava?
+  input:
+    type: choice
+    options:
+      - label: Um círculo ou uma animação
+        feedback: "Repare: ela acompanha seu dedo. É a resposta ao gesto."
+      - label: Vibrou de leve
+        feedback: Resposta tátil (haptic) também é microinteração.
+      - label: Nada aconteceu
+        feedback: Este app perdeu a chance de dizer "entendi seu gesto".
+case:
+  headline: Puxar para atualizar
+  title: Um app pequeno criou o gesto que todos usam
+  story: 'Loren Brichter criou o "puxar para atualizar" no Tweetie, um app de Twitter feito quase sozinho por
+    ele. O gesto usava um movimento que a pessoa já fazia: rolar para cima em busca do novo. O Twitter comprou
+    o app em 2010, e o gesto se espalhou por quase todos os outros.'
+  source:
+    name: Loren Brichter, Tweetie (Twitter comprou a Atebits em 2010)
+    url: https://en.wikipedia.org/wiki/Pull-to-refresh
+quiz:
+  question: Isso é uma boa microinteração?
+  items:
+    - statement: O botão afunda um pouco quando é tocado.
+      answer: sim
+      why: Confirma o toque na hora.
+    - statement: Uma animação de 3 segundos a cada curtida.
+      answer: nao
+      why: Na décima vez, irrita.
+    - statement: O campo treme de leve quando a senha está errada.
+      answer: sim
+      why: Avisa o erro sem precisar ler.
+boss:
+  question: O que é uma microinteraction e como você decide se uma animação vale a pena?
+  mustMention:
+    - microinteraction
+    - feedback
+  rubric: Momento pequeno com gatilho, regra e feedback; vale se comunica algo; rápida; respeita reduced motion;
+    exemplo.
+  modelAnswer: "Uma microinteraction é um momento pequeno com uma função: um gatilho, uma regra e um feedback,
+    como o coração que pulsa ao curtir. Para decidir se vale, pergunto o que o movimento comunica. Se confirma
+    uma ação ou mostra de onde algo veio, vale. Se só enfeita, corto, porque cansa na décima vez. Mantenho
+    entre 100 e 300 milissegundos e respeito quem prefere menos movimento."

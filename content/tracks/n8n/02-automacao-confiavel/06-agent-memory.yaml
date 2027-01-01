@@ -1,0 +1,88 @@
+title: O atendente que esquece seu nome a cada frase
+minutes: 5
+term:
+  term: agent memory
+  aliases:
+    - memória do agente
+    - AI Agent node
+  definition: O recurso que guarda a conversa, ou fatos importantes dela, e devolve ao modelo em cada nova mensagem.
+  why: O modelo não lembra de nada entre uma chamada e outra. Sem memória, a pessoa precisa repetir tudo a cada
+    mensagem.
+  when: Em chats com várias mensagens. Em tarefas de um passo só, não precisa.
+  how:
+    - No n8n, ligue um node de memória ao AI Agent.
+    - Use um identificador por pessoa, como o telefone, para não misturar conversas.
+    - "Guarde só o necessário: últimas mensagens ou um resumo, e cuide dos dados pessoais."
+  example:
+    context: Atendimento no WhatsApp
+    story: '"Oi, sou a Ana." Depois: "Quanto custa um vídeo de 1 minuto?" Com memória, o agente responde "Ana,
+      custa...". O telefone é a chave: a conversa da Ana nunca aparece para o João.'
+  visual:
+    type: flow
+    steps:
+      - Mensagem nova
+      - Busca a memória
+      - Modelo responde
+      - Guarda a conversa
+  source:
+    name: n8n Docs, What's memory in AI?
+    url: https://docs.n8n.io/advanced-ai/examples/understand-memory/
+challenge:
+  type: choice
+  prompt: Dois clientes falam com seu agente ao mesmo tempo. Como evitar misturar as conversas?
+  options:
+    - label: Atender um de cada vez
+      feedback: Funciona até ter 50 clientes.
+    - label: Guardar cada conversa com uma chave, como o telefone
+      correct: true
+      feedback: Isso! Cada pessoa tem a sua memória.
+    - label: Não guardar nada
+      feedback: Ninguém se mistura, mas todos precisam repetir tudo.
+concept:
+  text: "Isso é agent memory: a conversa é guardada e enviada de novo ao modelo a cada mensagem."
+  highlight: "O modelo não lembra: quem lembra é o seu sistema, que reenvia a história."
+realWorld:
+  prompt: 'Abra uma conversa nova numa IA que você usa e pergunte: "qual é o meu nome?"'
+  detail: Ela sabia?
+  input:
+    type: choice
+    options:
+      - label: Sabia
+        feedback: Alguma memória foi guardada fora da conversa. Veja nas configurações.
+      - label: Não sabia
+        feedback: Conversa nova, janela vazia. É o normal sem memória.
+      - label: Inventou um nome
+        feedback: "Memória vazia e hallucination: os dois temas juntos."
+case:
+  headline: "2024"
+  title: O ChatGPT ganhou memória e um botão de esquecer
+  story: "Em fevereiro de 2024, a OpenAI anunciou a memória do ChatGPT entre conversas. Junto vieram controles:
+    ver o que foi guardado, apagar um item, desligar tudo ou usar um chat temporário. Lembrar é útil, mas só
+    gera confiança se a pessoa puder mandar esquecer."
+  source:
+    name: OpenAI, Memory and new controls for ChatGPT (2024)
+    url: https://openai.com/index/memory-and-new-controls-for-chatgpt/
+quiz:
+  question: Isso precisa de agent memory?
+  items:
+    - statement: Um chat de vendas que faz perguntas em sequência.
+      answer: sim
+      why: Cada resposta depende das anteriores.
+    - statement: Classificar um email como urgente ou não.
+      answer: nao
+      why: Um passo só, sem conversa.
+    - statement: Um tutor que lembra o que você já errou.
+      answer: sim
+      why: Precisa de fatos de conversas passadas.
+boss:
+  question: Como funciona a memória num agente de IA e que cuidados você toma?
+  mustMention:
+    - agent memory
+    - context window
+    - AI agent
+  rubric: Modelo não tem memória; sistema guarda histórico/resumo e reenvia na context window; chave por
+    usuário; limite de tamanho; privacidade e apagar.
+  modelAnswer: "O modelo não lembra de nada sozinho. A agent memory é o meu sistema guardando a conversa e
+    reenviando ao AI agent a cada mensagem, dentro da context window. Tomo três cuidados. Uso uma chave por
+    pessoa, como o telefone, para não misturar conversas. Limito o tamanho, guardando as últimas mensagens ou
+    um resumo, porque tudo custa tokens. E trato como dado pessoal: guardo só o necessário e deixo apagar."

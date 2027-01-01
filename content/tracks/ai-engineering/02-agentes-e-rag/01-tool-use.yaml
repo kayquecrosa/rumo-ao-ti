@@ -1,0 +1,87 @@
+title: Como a IA sabe a previsão do tempo de hoje?
+minutes: 5
+term:
+  term: tool use
+  aliases:
+    - function calling
+    - uso de ferramentas
+  definition: A capacidade de o modelo pedir que o seu código execute uma ação, como buscar, calcular ou enviar,
+    e usar o resultado na resposta.
+  why: Sozinho, o modelo só escreve texto e conhece o mundo até o fim do treino. Com ferramentas, ele acessa
+    dados atuais e faz coisas de verdade.
+  when: Quando a resposta depende de dados vivos, de conta exata ou de uma ação em outro sistema.
+  how:
+    - "Descreva a ferramenta: nome, para que serve e quais dados ela precisa."
+    - O modelo pede o uso, e o seu código confere, executa e devolve o resultado.
+    - Peça confirmação da pessoa antes de ações que não dá para desfazer.
+  example:
+    context: Assistente de agenda
+    story: '"Tenho horário amanhã?" O modelo pede a ferramenta ver_agenda com a data. O código consulta, devolve
+      três horários livres, e o modelo responde em português natural. Para marcar, ele pede um "sim" antes.'
+  visual:
+    type: flow
+    steps:
+      - Pergunta
+      - Modelo pede a ferramenta
+      - Código executa
+      - Resposta
+  source:
+    name: Anthropic, Tool use with Claude
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+challenge:
+  type: order
+  prompt: '"Vai chover amanhã em Recife?" Coloque em ordem o que acontece.'
+  items:
+    - A pessoa pergunta
+    - O modelo pede para usar a previsão
+    - O código consulta o serviço
+    - O modelo responde com o resultado
+  success: "Isso! Repare: quem executa é o código. O modelo só pede."
+concept:
+  text: "Isso é tool use: o modelo pede uma ação, o seu código executa e devolve o resultado."
+  highlight: O modelo não faz nada sozinho. O controle fica no código, que pode recusar o pedido.
+realWorld:
+  prompt: 'Peça à Siri ou ao Google: "que horas são em Tóquio?" e depois "me acorda às 7".'
+  detail: Qual dos dois é uma ação, e não só uma resposta?
+  input:
+    type: choice
+    options:
+      - label: O alarme
+        feedback: Isso! Ele mudou algo no seu celular. Ações merecem mais cuidado.
+      - label: A hora em Tóquio
+        feedback: "Essa foi uma consulta: buscou um dado, mas não mudou nada."
+      - label: Os dois
+        feedback: Os dois usam ferramentas, mas só o alarme muda alguma coisa.
+case:
+  headline: MCP
+  title: Uma tomada padrão para ligar IA a ferramentas
+  story: Cada empresa ligava a IA às ferramentas do seu jeito, e tudo era refeito a cada conexão. Em novembro de
+    2024, a Anthropic abriu o MCP, um padrão para isso, comparado ao USB-C. Em 2025, OpenAI e Google também
+    passaram a aceitar o padrão.
+  source:
+    name: Anthropic, Introducing the Model Context Protocol (2024)
+    url: https://www.anthropic.com/news/model-context-protocol
+quiz:
+  question: Isso precisa de tool use?
+  items:
+    - statement: Dizer o saldo atual da conta do cliente.
+      answer: sim
+      why: É um dado vivo, fora do modelo.
+    - statement: Reescrever um texto com tom mais formal.
+      answer: nao
+      why: É só linguagem. O modelo resolve sozinho.
+    - statement: Enviar um email para o cliente.
+      answer: sim
+      why: É uma ação em outro sistema.
+boss:
+  question: Explique como funciona o tool use e quem executa a ação.
+  mustMention:
+    - tool use
+    - LLM
+  rubric: Modelo recebe descrição das ferramentas, pede a chamada com parâmetros, o código valida e executa,
+    devolve o resultado, modelo responde; confirmação para ações sensíveis.
+  modelAnswer: "No tool use, eu descrevo para o LLM quais ferramentas existem e que dados cada uma precisa.
+    Quando a pergunta exige, ele não executa nada: ele pede a ferramenta com os parâmetros. Quem executa é o
+    meu código, que confere o pedido, roda e devolve o resultado. Aí o modelo escreve a resposta. Isso mantém
+    o controle do meu lado, e para ações que não dá para desfazer, como pagar ou apagar, eu peço confirmação
+    da pessoa."

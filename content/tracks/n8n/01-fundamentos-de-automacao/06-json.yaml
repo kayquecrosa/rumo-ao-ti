@@ -1,0 +1,93 @@
+title: A etiqueta que todo sistema sabe ler
+minutes: 5
+term:
+  term: JSON
+  aliases:
+    - JavaScript Object Notation
+    - mapeamento de dados
+  definition: 'Um formato de texto para guardar e trocar dados em pares de nome e valor, como "cidade": "Santos".'
+  why: Cada sistema guardava dados do seu jeito. Um formato simples, que pessoas e máquinas leem, virou a língua
+    comum entre eles.
+  when: "Ao trabalhar com APIs, webhooks e n8n: tudo que passa de um node para outro é JSON."
+  how:
+    - "Leia de fora para dentro: chaves { } são um objeto, colchetes [ ] são uma lista."
+    - "Para pegar um valor, siga o caminho: cliente.endereco.cidade."
+    - No n8n, arraste o campo ou use uma expressão, como {{ $json.cliente.nome }}.
+  example:
+    context: Pedido de vídeo
+    story: '{"cliente": {"nome": "Ana"}, "videos": 3, "pago": true}. O node da mensagem usa cliente.nome para
+      escrever "Oi, Ana!" e videos para dizer a quantidade.'
+  visual:
+    type: compare
+    left:
+      title: Nome
+      items:
+        - '"cidade"'
+        - '"videos"'
+    right:
+      title: Valor
+      items:
+        - '"Santos"'
+        - "3"
+  source:
+    name: JSON.org, Introducing JSON
+    url: https://www.json.org/json-pt.html
+challenge:
+  type: choice
+  prompt: '{"cliente": {"nome": "Ana", "cidade": "Santos"}, "videos": 3}. Qual é o caminho até "Santos"?'
+  options:
+    - label: cidade
+      feedback: Quase. A cidade está dentro de outro bloco.
+    - label: videos.cidade
+      feedback: '"videos" guarda só o número 3.'
+    - label: cliente.cidade
+      correct: true
+      feedback: Isso! Primeiro entra em cliente, depois pega a cidade.
+concept:
+  text: "Esse formato é o JSON: pares de nome e valor. É a língua que APIs, webhooks e o n8n falam."
+  highlight: Pegar o valor certo e colocar no lugar certo se chama mapear dados. É a tarefa mais comum no n8n.
+realWorld:
+  prompt: Pense no contato de um cliente salvo no seu celular.
+  detail: Se ele fosse JSON, quantos pares nome e valor teria?
+  input:
+    type: choice
+    options:
+      - label: 2 ou 3
+        feedback: '"nome", "telefone"... já é um JSON válido.'
+      - label: 4 ou mais
+        feedback: "Email, empresa, foto: cada um é um par."
+      - label: Muitos, com vários telefones
+        feedback: 'Aí entra uma lista: "telefones": [ ... ].'
+case:
+  headline: US$ 125 milhões
+  title: A NASA perdeu uma sonda por causa de um número
+  story: 'Em 1999, a sonda Mars Climate Orbiter se perdeu ao chegar a Marte. Um programa enviava a força em
+    unidades inglesas, e o outro esperava unidades métricas. O dado chegou, mas ninguém conferiu o que ele
+    significava. Num JSON é igual: "peso": 10 são quilos ou libras?'
+  source:
+    name: IEEE Spectrum, Why the Mars Probe Went Off Course (1999)
+    url: https://spectrum.ieee.org/why-the-mars-probe-went-off-course
+quiz:
+  question: Isso é verdade sobre JSON?
+  items:
+    - statement: '"ativo": true e "ativo": "true" são diferentes.'
+      answer: sim
+      why: O primeiro é sim/não. O segundo é um texto.
+    - statement: JSON só funciona com JavaScript.
+      answer: nao
+      why: O nome veio de lá, mas quase toda linguagem lê.
+    - statement: Uma lista usa colchetes.
+      answer: sim
+      why: 'Como "tags": ["clinica", "video"].'
+boss:
+  question: O que é JSON e como você usaria um dado dele dentro de um workflow?
+  mustMention:
+    - JSON
+    - API
+    - workflow
+  rubric: Formato texto de pares nome/valor com objetos e listas; usado por APIs; acessar por caminho; mapear
+    campos entre nodes; cuidado com tipo e unidade.
+  modelAnswer: JSON é um formato de texto com pares de nome e valor, que quase toda API usa. Chaves formam um
+    objeto, e colchetes, uma lista. Num workflow, cada node recebe e entrega JSON. Se chega um pedido com
+    cliente.nome, eu uso esse caminho para escrever "Oi, Ana!" na mensagem. Isso se chama mapear dados. Tomo
+    cuidado com o tipo, porque 3 e "3" são diferentes, e com o significado, como a unidade de um valor.

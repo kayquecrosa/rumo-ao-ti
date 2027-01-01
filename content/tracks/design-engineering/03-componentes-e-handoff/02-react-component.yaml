@@ -1,0 +1,87 @@
+title: A tela do Instagram é feita de peças repetidas
+minutes: 5
+term:
+  term: React component
+  aliases:
+    - componente React
+  definition: Um pedaço de interface reutilizável, escrito como uma função que recebe dados e devolve o que
+    aparece na tela.
+  why: Copiar e colar o mesmo HTML em 30 lugares garante que um deles vai ficar errado. Com um componente, você
+    corrige uma vez e vale para todos.
+  when: Quando algo se repete ou quando uma parte da tela fica grande demais para entender de uma vez.
+  how:
+    - Olhe a tela e circule o que se repete ou tem uma função só.
+    - Crie uma função com nome em maiúscula que devolve o visual.
+    - Monte a tela juntando componentes pequenos em maiores.
+  example:
+    context: Feed de fotos
+    story: O post é um componente. Dentro dele há Foto, BotaoCurtir e Comentarios. O feed repete Post com dados
+      diferentes. Para mudar o ícone de curtir em todos, mexe-se em um arquivo.
+  visual:
+    type: flow
+    steps:
+      - Botão
+      - Cartão
+      - Lista
+      - Página
+  source:
+    name: React, Your First Component
+    url: https://react.dev/learn/your-first-component
+challenge:
+  type: choice
+  prompt: Um cartão de produto aparece 50 vezes no app. Como você constrói?
+  options:
+    - label: Escrevo o cartão 50 vezes
+      feedback: Uma mudança vira 50 mudanças. Uma vai escapar.
+    - label: Faço uma imagem do cartão pronto
+      feedback: Não dá para clicar, traduzir nem ler com leitor de tela.
+    - label: Escrevo uma vez e reutilizo com dados diferentes
+      correct: true
+      feedback: Isso! Uma peça, muitos usos.
+concept:
+  text: "Essa peça é um React component: uma função que recebe dados e devolve um pedaço da tela."
+  highlight: Componentes pequenos montam os maiores, como peças de Lego.
+realWorld:
+  prompt: Abra o Instagram e olhe um post.
+  detail: Quantas peças que se repetem em outros posts você encontra?
+  input:
+    type: choice
+    options:
+      - label: 1 a 3
+        feedback: "Olhe de novo: foto de perfil, nome, botão de curtir, comentário..."
+      - label: 4 a 6
+        feedback: Isso! Cada uma delas pode ser um componente.
+      - label: Mais de 6
+        feedback: Olhar de design engineer. Você já pensa em componentes.
+case:
+  headline: Maio de 2013
+  title: O React foi recebido com desconfiança
+  story: "Quando o Facebook abriu o código do React, em maio de 2013, muita gente estranhou: ele misturava HTML
+    e JavaScript no mesmo arquivo, o contrário do que se ensinava. A ideia de separar por componente, e não
+    por tipo de arquivo, venceu, e hoje é uma das bases da web."
+  source:
+    name: React Blog, Why did we build React? (2013)
+    url: https://legacy.reactjs.org/blog/2013/06/05/why-react.html
+quiz:
+  question: Vale a pena criar um componente aqui?
+  items:
+    - statement: O campo de texto usado em 12 formulários.
+      answer: sim
+      why: Repete e precisa ser igual em todos.
+    - statement: Uma frase que aparece uma vez só na tela.
+      answer: nao
+      why: Criar peça para tudo só complica.
+    - statement: Um trecho de tela com 300 linhas difícil de entender.
+      answer: sim
+      why: Dividir por função deixa mais claro.
+boss:
+  question: O que é um React component e como você decide quando criar um?
+  mustMention:
+    - React component
+    - props
+  rubric: Função que recebe props e devolve UI; reutilizável; criar quando há repetição ou responsabilidade
+    clara; evitar excesso.
+  modelAnswer: "Um React component é uma função que recebe dados, as props, e devolve um pedaço da interface. Eu
+    crio um quando algo se repete ou quando uma parte da tela tem uma função clara e ficou grande demais. Num
+    feed, o post é um componente, com foto, botão de curtir e comentários dentro. Se mudo o ícone, mudo num
+    lugar só. Evito criar para tudo: um texto usado uma vez não precisa."

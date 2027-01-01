@@ -31,7 +31,11 @@ async function TrackListWithProgress() {
 }
 
 function TrackList({ completed }: { completed: Set<string> }) {
-  return getTracks().map((track) => {
+  const tracks = getTracks();
+  const current = tracks
+    .flatMap((track) => track.modules)
+    .find((trackModule) => trackModule.missions.some((mission) => !completed.has(mission.slug)));
+  return tracks.map((track) => {
     const missions = track.modules.flatMap((trackModule) => trackModule.missions);
     const done = missions.filter((mission) => completed.has(mission.slug)).length;
     return (
@@ -44,45 +48,60 @@ function TrackList({ completed }: { completed: Set<string> }) {
         </div>
         <CardDescription>{track.description}</CardDescription>
 
-        <div className="mt-4 flex flex-col gap-4">
+        <div className="mt-4 flex flex-col gap-1">
           {track.modules.length === 0 ? (
             <EmptyState title="Em breve" description="As missões desta trilha ainda vão ser criadas." />
           ) : (
-            track.modules.map((trackModule) => (
-              <div key={trackModule.slug}>
-                <p className="text-sm font-semibold">
-                  Módulo {trackModule.order}: {trackModule.title}
-                </p>
-                <ol className="mt-2 flex flex-col gap-1">
-                  {trackModule.missions.map((mission) => (
-                    <li key={mission.slug}>
-                      <Link
-                        href={`/missoes/${mission.slug}`}
-                        className="flex items-center gap-3 rounded-md px-3 py-2.5 outline-focus-ring hover:bg-accent-subtle focus-visible:outline-2"
-                      >
-                        <span
-                          className={cn(
-                            "flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold",
-                            completed.has(mission.slug)
-                              ? "bg-success-subtle text-success"
-                              : "bg-accent-subtle text-on-accent-subtle",
-                          )}
+            track.modules.map((trackModule) => {
+              const moduleDone = trackModule.missions.filter((mission) => completed.has(mission.slug)).length;
+              return (
+                // Only the module you are studying starts open, so the page stays short.
+                <details key={trackModule.slug} open={trackModule === current} className="group">
+                  <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-md px-3 text-sm outline-focus-ring hover:bg-accent-subtle focus-visible:outline-2">
+                    <span className="font-semibold">
+                      Módulo {trackModule.order}: {trackModule.title}
+                    </span>
+                    <span className="flex shrink-0 items-center gap-2 text-muted tabular-nums">
+                      <span>
+                        {moduleDone}/{trackModule.missions.length}
+                        <span className="sr-only"> concluídas</span>
+                      </span>
+                      <span aria-hidden="true" className="transition-transform group-open:rotate-90 motion-reduce:transition-none">
+                        ›
+                      </span>
+                    </span>
+                  </summary>
+                  <ol className="mt-2 flex flex-col gap-1">
+                    {trackModule.missions.map((mission) => (
+                      <li key={mission.slug}>
+                        <Link
+                          href={`/missoes/${mission.slug}`}
+                          className="flex items-center gap-3 rounded-md px-3 py-2.5 outline-focus-ring hover:bg-accent-subtle focus-visible:outline-2"
                         >
-                          {completed.has(mission.slug) ? <span aria-hidden="true">✓</span> : mission.order}
-                        </span>
-                        <span className="flex min-w-0 flex-col">
-                          <span className="font-semibold" lang="en">
-                            {mission.term.term}
+                          <span
+                            className={cn(
+                              "flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold",
+                              completed.has(mission.slug)
+                                ? "bg-success-subtle text-success"
+                                : "bg-accent-subtle text-on-accent-subtle",
+                            )}
+                          >
+                            {completed.has(mission.slug) ? <span aria-hidden="true">✓</span> : mission.order}
                           </span>
-                          {completed.has(mission.slug) && <span className="sr-only">Concluída</span>}
-                          <span className="truncate text-sm text-muted">{mission.title}</span>
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))
+                          <span className="flex min-w-0 flex-col">
+                            <span className="font-semibold" lang="en">
+                              {mission.term.term}
+                            </span>
+                            {completed.has(mission.slug) && <span className="sr-only">Concluída</span>}
+                            <span className="truncate text-sm text-muted">{mission.title}</span>
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              );
+            })
           )}
         </div>
       </Card>

@@ -1,0 +1,84 @@
+title: A mesma peça, mil caras diferentes
+minutes: 5
+term:
+  term: props
+  aliases:
+    - propriedades
+  definition: Os dados que um componente recebe de fora, de quem o usa, como o texto e a cor de um botão.
+  why: Sem props, você teria um componente para cada texto. Com elas, a peça é a mesma e só os dados mudam.
+  when: Sempre que o componente precisa variar conforme o lugar em que é usado.
+  how:
+    - "Pergunte o que muda de um uso para outro: isso vira prop."
+    - 'Dê nomes claros e valores padrão: variant="primary".'
+    - Nunca altere uma prop dentro do componente. Ela pertence a quem enviou.
+  example:
+    context: Botão do Rumo ao TI
+    story: O Button recebe variant (primary, secondary), size e loading. "Enviar resposta" e "Tentar de novo" são
+      o mesmo componente. Só mudam as props.
+  visual:
+    type: flow
+    steps:
+      - Pai envia props
+      - Componente recebe
+      - Tela mostra
+  source:
+    name: React, Passing Props to a Component
+    url: https://react.dev/learn/passing-props-to-a-component
+challenge:
+  type: choice
+  prompt: '"Salvar" é laranja e "Cancelar" é cinza. Quantos componentes de botão você cria?'
+  options:
+    - label: Dois, um para cada cor
+      feedback: E quando surgir o vermelho? E o pequeno? Vira uma coleção.
+    - label: Um só, que recebe o texto e o estilo de fora
+      correct: true
+      feedback: Isso! O que varia entra como dado.
+    - label: Nenhum, faço direto na tela
+      feedback: Cada tela terá um botão um pouco diferente.
+concept:
+  text: Esses dados que vêm de fora são as props. O componente recebe, usa e não altera.
+  highlight: "Pense num modelo de legenda de vídeo: o estilo é fixo, o texto muda. O texto é a prop."
+realWorld:
+  prompt: Abra um modelo (template) no CapCut ou no Canva.
+  detail: O que ele deixa você trocar?
+  input:
+    type: choice
+    options:
+      - label: Texto e fotos
+        feedback: "São as props do modelo: o que varia de fora."
+      - label: Texto, fotos e cores
+        feedback: Mais props, mais flexível. E um pouco mais complexo.
+      - label: Quase tudo
+        feedback: "Cuidado: com opções demais, deixa de ser um modelo."
+case:
+  headline: Figma, 2020
+  title: O Figma levou a ideia para o design
+  story: "Em 2020, o Figma lançou os variants: em vez de 40 botões soltos, um componente com propriedades como
+    tamanho, estado e tipo. É a mesma lógica das props do React. Quando os nomes são iguais nos dois lados,
+    designer e desenvolvedor falam a mesma língua."
+  source:
+    name: Figma, Create and use variants
+    url: https://help.figma.com/hc/en-us/articles/360056440594-Create-and-use-variants
+quiz:
+  question: Isso deveria ser uma prop?
+  items:
+    - statement: O texto do botão.
+      answer: sim
+      why: Muda em cada uso, então vem de fora.
+    - statement: Se o menu está aberto neste momento.
+      answer: nao
+      why: "Muda dentro do componente: isso é state."
+    - statement: O endereço da foto de um cartão.
+      answer: sim
+      why: Cada cartão recebe a sua.
+boss:
+  question: O que são props no React e por que um componente não deve alterar as próprias props?
+  mustMention:
+    - props
+    - state
+    - component
+  rubric: Dados vindos do pai, somente leitura; o fluxo é de cima para baixo; o que muda por dentro é state; exemplo.
+  modelAnswer: "Props são os dados que um component recebe de quem o usa, como o texto e o estilo de um botão.
+    Elas são só para leitura, porque pertencem ao pai: se cada componente mudasse as suas, ninguém saberia de
+    onde veio um valor. O que muda por dentro, como um menu aberto ou fechado, é state. Com props claras,
+    tenho um botão só para o app todo, com variant, size e loading."

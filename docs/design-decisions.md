@@ -127,3 +127,10 @@ Each entry records what was decided, the alternatives considered and why.
 - **Alternatives:** Keep "I answered out loud" (no proof, against the main rule of the project); a multiple choice check (trains recognition, not recall); a larger model (better nuance, higher cost, not needed for short answers with a rubric).
 - **Why:** Failing to recall and use terms under pressure is what cost the interview. The feedback shows what was missing and a model answer, and the text stays in the field for the next try. If the API fails or the reply has an invalid shape, nothing is saved and the attempt does not count. A limit of 10 gradings a day protects against bugs and loops.
 - **Privacy:** Only the question, rubric and answer are sent to the API, never the name or email.
+
+## 022. Drawings described as data, and five complete tracks
+
+- **Decision:** All five tracks are written: 85 missions in 12 modules. New missions describe their drawing in YAML (`visual`) with one of three shapes: `flow` (steps with arrows), `parts` (items with no order) and `compare` (two sides). One component draws all of them. The hand-made SVG diagrams of the first module stay.
+- **Alternatives:** One SVG per term (66 more components to write and maintain); images (heavy, no dark mode, no text for screen readers).
+- **Why:** The shape carries meaning: arrows are only used when order matters. The drawings are real HTML lists and text, so they follow the theme and are read by screen readers. In the tracks page, only the module in progress starts open, because 85 rows at once made the page too long on a phone.
+- **Content rule:** every company case has a source, and a case that could not be confirmed was rewritten or replaced.

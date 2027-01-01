@@ -1,0 +1,94 @@
+title: '"Sua conta será bloqueada em 24 horas"'
+minutes: 5
+term:
+  term: phishing
+  aliases:
+    - golpe por mensagem
+  definition: Um golpe em que alguém finge ser uma pessoa ou empresa confiável para você entregar dados,
+    dinheiro ou acesso.
+  why: Enganar uma pessoa é mais fácil do que quebrar um sistema. Por isso boa parte dos ataques começa com uma
+    mensagem.
+  when: Desconfie sempre que houver pressa, medo, prêmio ou pedido de dinheiro e senha.
+  how:
+    - Olhe o endereço real de quem enviou e do link, antes de clicar.
+    - "Não use o link: abra o app ou digite o site você mesmo."
+    - Se for pedido de dinheiro, confirme por outro canal, como uma ligação.
+  example:
+    context: Boleto do fornecedor
+    story: Chegou um email "do fornecedor" com nova conta para pagamento. O endereço tinha uma letra trocada. A
+      financeira ligou para o número antigo e descobriu o golpe antes de pagar 18 mil reais.
+  visual:
+    type: flow
+    steps:
+      - Pressa ou medo
+      - Link falso
+      - Você digita
+      - Dados roubados
+  source:
+    name: CISA, Recognize and Report Phishing
+    url: https://www.cisa.gov/secure-our-world/recognize-and-report-phishing
+challenge:
+  type: tap
+  prompt: Toque no sinal mais claro de que esta mensagem é um golpe.
+  screen:
+    - kind: title
+      label: Banco Seguro
+    - kind: text
+      label: Olá, cliente. Detectamos um acesso novo.
+    - kind: text
+      label: Você tem 30 minutos ou perderá a conta.
+    - kind: link
+      label: banco-seguro.verifica-conta.net
+      correct: true
+    - kind: button
+      label: Resolver agora
+  success: "Isso! A pressa também é um sinal, mas o endereço entrega: não é o site do banco."
+  hint: "A pressa assusta, mas procure o que prova que não é o banco: para onde você seria levado?"
+concept:
+  text: "Isso é phishing: fingir ser alguém de confiança para você entregar senha, código ou dinheiro."
+  highlight: O golpe mora na pressa. Parar 30 segundos já derruba a maioria.
+realWorld:
+  prompt: Abra a pasta de spam do seu email e ache uma mensagem falsa. Não clique em nada.
+  detail: Qual truque ela usa?
+  input:
+    type: choice
+    options:
+      - label: Medo ou pressa
+        feedback: 'O mais comum: "será bloqueada", "último aviso".'
+      - label: Prêmio ou dinheiro fácil
+        feedback: Se parece bom demais, é golpe.
+      - label: Finge ser uma empresa que uso
+        feedback: O mais perigoso. Confira sempre o endereço.
+case:
+  headline: Mais de US$ 100 milhões
+  title: Ele enganou Google e Facebook com boletos
+  story: Entre 2013 e 2015, o lituano Evaldas Rimasauskas abriu uma empresa com o nome de um fornecedor real e
+    mandou cobranças falsas por email ao Google e ao Facebook. As duas pagaram mais de 100 milhões de dólares.
+    Em 2019, ele foi condenado a 5 anos de prisão.
+  source:
+    name: Departamento de Justiça dos EUA (2019)
+    url: https://www.justice.gov/usao-sdny/pr/lithuanian-man-sentenced-5-years-prison-theft-over-120-million-fraudulent-business
+quiz:
+  question: Isso é sinal de phishing?
+  items:
+    - statement: O chefe pede um Pix urgente por um número novo.
+      answer: sim
+      why: Pressa, dinheiro e canal diferente.
+    - statement: O app do banco mostra um aviso depois que você mesmo abriu.
+      answer: nao
+      why: Você foi até o app, sem seguir link.
+    - statement: O link diz "nubank", mas o endereço termina em outro site.
+      answer: sim
+      why: O que vale é o fim do endereço.
+boss:
+  question: Como você explicaria phishing para um colega e o que ele deve fazer se clicar?
+  mustMention:
+    - phishing
+    - MFA
+  rubric: "Golpe de se passar por confiável; sinais (pressa, endereço, pedido incomum); verificar por outro
+    canal; se clicou: avisar rápido, trocar senha, encerrar sessões, MFA, sem culpar."
+  modelAnswer: "Phishing é quando alguém finge ser um banco, um chefe ou um fornecedor para você entregar senha
+    ou dinheiro. Os sinais são pressa, endereço estranho e pedido fora do comum. A regra é não usar o link:
+    abrir o app ou ligar para o número que você já tem. Se clicou, avise a equipe na hora, troque a senha,
+    encerre as sessões e ligue o MFA. Não se deve culpar a pessoa, porque quem tem medo esconde, e o tempo
+    conta."

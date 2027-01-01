@@ -1,0 +1,84 @@
+title: Descreva esta foto para quem não pode ver
+minutes: 5
+term:
+  term: alt text
+  aliases:
+    - texto alternativo
+  definition: Uma descrição curta da imagem no código, lida pelo leitor de tela e mostrada quando a imagem não carrega.
+  why: Sem ela, o leitor de tela lê o nome do arquivo ou pula a imagem, e a informação se perde.
+  when: Em toda imagem que traz informação. Se for só enfeite, use alt vazio para o leitor pular.
+  how:
+    - 'Pergunte: "se eu tirasse a imagem, que informação faltaria?".'
+    - Escreva essa informação em uma frase, sem começar com "imagem de".
+    - Se for decorativa, use alt="" e pronto.
+  example:
+    context: Loja de tênis
+    story: 'Antes: alt="IMG_2034.jpg". Depois: alt="Tênis de corrida preto com sola branca, visto de lado". Quem
+      usa leitor de tela passou a saber o que estava comprando, e a busca de imagens também.'
+  visual:
+    type: compare
+    left:
+      title: Alt ruim
+      items:
+        - IMG_2034.jpg
+        - Imagem de um tênis
+    right:
+      title: Alt bom
+      items:
+        - Tênis de corrida preto, sola branca
+  source:
+    name: "W3C WAI, Images Tutorial: alt Decision Tree"
+    url: https://www.w3.org/WAI/tutorials/images/decision-tree/
+challenge:
+  type: choice
+  prompt: Foto numa loja online. Qual descrição ajuda mais quem não enxerga?
+  options:
+    - label: foto-produto-final-2.jpg
+      feedback: É o nome do arquivo. Não diz nada.
+    - label: Imagem de um tênis muito bonito
+      feedback: Beleza é opinião. Faltam cor, tipo e detalhe.
+    - label: Tênis de corrida preto com sola branca
+      correct: true
+      feedback: Isso! Traz o que a pessoa precisa para decidir.
+concept:
+  text: Essa descrição é o alt text. Ela diz o que a imagem informa, não o que ela é.
+  highlight: Imagem só de enfeite? Use alt vazio, para o leitor de tela pular.
+realWorld:
+  prompt: Abra seu último post com foto no Instagram e procure "Texto alternativo" nas configurações avançadas.
+  detail: Escreva uma frase dizendo o que a foto informa.
+  input:
+    type: done
+    button: Escrevi o texto alternativo
+    feedback: Você acabou de deixar seu post acessível. Leva 20 segundos.
+case:
+  headline: US$ 6 milhões
+  title: O site da Target que não descrevia nada
+  story: "Em 2006, a federação de cegos dos EUA (NFB) processou a Target: sem texto alternativo nas imagens, não
+    dava para comprar no site com leitor de tela. Em 2008, a empresa fez um acordo de 6 milhões de dólares e
+    se comprometeu a tornar o site acessível."
+  source:
+    name: W3C e NFB, National Federation of the Blind v. Target (2008)
+    url: https://en.wikipedia.org/wiki/National_Federation_of_the_Blind_v._Target_Corp.
+quiz:
+  question: Esse alt text está bom?
+  items:
+    - statement: "Gráfico: vendas subiram de 10 mil para 18 mil em 2025."
+      answer: sim
+      why: Passa a informação do gráfico.
+    - statement: Imagem.
+      answer: nao
+      why: Não informa nada.
+    - statement: alt vazio numa linha decorativa.
+      answer: sim
+      why: O leitor pula o enfeite, e está certo.
+boss:
+  question: Como você decide o que escrever no alt text de uma imagem?
+  mustMention:
+    - alt text
+    - screen reader
+  rubric: Pensa na informação que a imagem traz no contexto, frase curta e objetiva; alt vazio para decorativas;
+    evita "imagem de" e nome de arquivo.
+  modelAnswer: 'Eu pergunto que informação faltaria se a imagem sumisse. O alt text traz essa informação numa
+    frase curta, para o screen reader ler. Numa loja, escrevo "tênis de corrida preto com sola branca", e não
+    o nome do arquivo. O contexto muda o texto: num gráfico, descrevo a conclusão. Se a imagem é só enfeite,
+    uso alt vazio, para o leitor pular e não cansar a pessoa.'

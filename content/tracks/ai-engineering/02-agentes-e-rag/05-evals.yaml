@@ -1,0 +1,87 @@
+title: '"Parece bom" não é teste'
+minutes: 5
+term:
+  term: evals
+  aliases:
+    - avaliação de IA
+    - testes de IA
+  definition: Um conjunto de testes que mede se o sistema de IA está acertando, com exemplos reais e um critério de nota.
+  why: A IA responde diferente a cada vez, e uma mudança no prompt pode consertar um caso e quebrar outros dez.
+    Sem medir, ninguém percebe.
+  when: Antes de lançar, a cada mudança de prompt ou modelo, e depois, com casos reais que deram errado.
+  how:
+    - Junte 20 a 50 exemplos reais, com os difíceis, e a resposta esperada.
+    - "Defina a nota: regra no código, outra IA com critérios ou uma pessoa."
+    - Rode a cada mudança e compare com a versão anterior.
+  example:
+    context: Corretor do Rumo ao TI
+    story: "Um bom eval aqui teria 20 respostas já avaliadas por uma pessoa: boas, médias, vazias e decoradas. A
+      cada mudança no prompt, roda-se tudo e vê-se se as notas continuam próximas das humanas."
+  visual:
+    type: flow
+    steps:
+      - Exemplos reais
+      - Rodar
+      - Dar nota
+      - Comparar versões
+  source:
+    name: Anthropic, Define success criteria and build evaluations
+    url: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
+challenge:
+  type: choice
+  prompt: Você melhorou o prompt do chatbot. Como sabe se ficou melhor mesmo?
+  options:
+    - label: Testei duas perguntas e gostei
+      feedback: Duas perguntas não mostram o que quebrou nas outras.
+    - label: Rodei as mesmas 50 perguntas nas duas versões e comparei as notas
+      correct: true
+      feedback: Isso! Mesmos casos, mesma régua, antes e depois.
+    - label: Perguntei para a própria IA
+      feedback: Ela é simpática demais consigo mesma.
+concept:
+  text: "Esses testes são os evals: exemplos reais, um critério de nota e comparação entre versões."
+  highlight: Comece com 20 casos. Um eval pequeno hoje vale mais que um perfeito nunca.
+realWorld:
+  prompt: Lembre de 3 vezes em que uma IA te deu uma resposta ruim.
+  detail: O que elas tinham em comum?
+  input:
+    type: choice
+    options:
+      - label: Informação errada
+        feedback: 'Vira um critério: "os fatos estão corretos?".'
+      - label: Tom ou formato errado
+        feedback: 'Vira outro: "segue o formato pedido?".'
+      - label: Não entendeu o pedido
+        feedback: "Guarde esses casos: são os melhores para um eval."
+case:
+  headline: Gabarito vazado
+  title: O teste em que a IA acerta sem saber
+  story: Um modelo pode ir muito bem num teste público porque as questões estavam no texto em que ele foi
+    treinado. É como estudar com o gabarito, e o nome disso é contaminação. Por isso empresas montam evals
+    próprios, com casos reais que nunca foram publicados.
+  source:
+    name: Sainz e outros, NLP Evaluation in Trouble (2023)
+    url: https://arxiv.org/abs/2310.18018
+quiz:
+  question: Isso é um bom caso para um eval?
+  items:
+    - statement: Uma pergunta real que o sistema errou ontem.
+      answer: sim
+      why: Garante que o erro não volte.
+    - statement: Só perguntas fáceis que ele já acerta.
+      answer: nao
+      why: O eval dá 100% e não avisa nada.
+    - statement: Uma pergunta que deve ser recusada.
+      answer: sim
+      why: Saber dizer não também se testa.
+boss:
+  question: Como você sabe se uma mudança no prompt melhorou um produto com IA?
+  mustMention:
+    - evals
+    - prompt
+  rubric: Conjunto de casos reais com critério, roda antes e depois, compara; inclui casos difíceis e falhas
+    reais; formas de nota (código, LLM, humano).
+  modelAnswer: "Eu uso evals. Junto de 20 a 50 casos reais, com os difíceis e os que já deram errado, e defino
+    como dar nota: uma regra no código, outra IA com critérios ou uma pessoa. Rodo a versão antiga e a nova do
+    prompt nos mesmos casos e comparo. Assim vejo se melhorei um ponto e quebrei outro. Depois do lançamento,
+    cada erro real vira um novo caso. Testar duas perguntas e gostar não prova nada."

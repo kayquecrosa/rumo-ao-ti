@@ -1,0 +1,93 @@
+title: Quando a IA deve parar e perguntar?
+minutes: 5
+term:
+  term: human in the loop
+  aliases:
+    - humano no circuito
+    - revisão humana
+  definition: Desenhar o sistema para que uma pessoa revise, corrija ou aprove em momentos importantes.
+  why: A IA erra com confiança. Em decisões caras ou difíceis de desfazer, um olhar humano evita que um erro
+    pequeno vire um desastre.
+  when: Em dinheiro, saúde, contrato, publicação e qualquer ação que não dá para desfazer. Em tarefas simples e
+    reversíveis, só atrapalha.
+  how:
+    - "Separe as ações por risco: reversível ou não, barata ou cara."
+    - Mostre o que a IA quer fazer, com o motivo e um jeito fácil de editar.
+    - Deixe o desfazer sempre à mão e aprenda com as correções.
+  example:
+    context: Email para cliente
+    story: A IA escreve o rascunho e destaca o valor e a data que encontrou. Você lê, ajusta e envia. Ela
+      economiza 10 minutos, e a responsabilidade continua com você.
+  visual:
+    type: compare
+    left:
+      title: Pode fazer sozinha
+      items:
+        - Dá para desfazer
+        - Erro custa pouco
+    right:
+      title: Precisa de aprovação
+      items:
+        - Não dá para desfazer
+        - Erro custa caro
+  source:
+    name: Google PAIR, People + AI Guidebook
+    url: https://pair.withgoogle.com/guidebook/
+challenge:
+  type: choice
+  prompt: A IA do seu app pode fazer estas ações. Qual precisa de aprovação antes?
+  options:
+    - label: Sugerir um título para o vídeo
+      feedback: Se for ruim, a pessoa ignora. Risco zero.
+    - label: Organizar fotos por data
+      feedback: Dá para desfazer com um toque.
+    - label: Enviar um contrato para o cliente
+      correct: true
+      feedback: Isso! Não dá para "desenviar", e o erro custa caro.
+concept:
+  text: "Isso é human in the loop: uma pessoa revisa ou aprova nos momentos que importam."
+  highlight: "Pedir aprovação para tudo também falha: a pessoa cansa e aprova sem ler."
+realWorld:
+  prompt: Lembre da última vez que um app fez algo sozinho que você não queria.
+  detail: O que teria resolvido?
+  input:
+    type: choice
+    options:
+      - label: Perguntar antes
+        feedback: Vale para ações caras ou sem volta.
+      - label: Um botão de desfazer
+        feedback: "Muitas vezes é melhor do que perguntar: rápido e seguro."
+      - label: Explicar o motivo
+        feedback: Entender o porquê aumenta a confiança na IA.
+case:
+  headline: US$ 304 milhões
+  title: A Zillow deixou o algoritmo comprar casas
+  story: A Zillow usava um algoritmo para prever preços e comprar casas para revender. Em 2021, o mercado mudou,
+    e ela pagou caro demais em muitas. Num só trimestre, registrou perda de 304 milhões de dólares, fechou a
+    operação e anunciou o corte de cerca de 25% da equipe.
+  source:
+    name: NPR, Zillow will stop buying and renovating homes (2021)
+    url: https://www.npr.org/2021/11/03/1051941654/zillow-will-stop-buying-and-renovating-homes-and-cut-25-of-its-workforce
+quiz:
+  question: Aqui precisa de human in the loop?
+  items:
+    - statement: A IA sugere o diagnóstico de um exame.
+      answer: sim
+      why: O risco é alto. O médico decide.
+    - statement: A IA corrige a pontuação de um rascunho.
+      answer: nao
+      why: Fácil de ver e desfazer.
+    - statement: A IA vai apagar 2 mil arquivos antigos.
+      answer: sim
+      why: "Sem volta: confirmar antes."
+boss:
+  question: Como você decide quando uma IA pode agir sozinha e quando precisa de aprovação?
+  mustMention:
+    - human in the loop
+    - AI agent
+  rubric: "Critério de risco: reversibilidade e custo do erro; aprovação com contexto e edição; desfazer; evitar
+    aprovação para tudo (fadiga)."
+  modelAnswer: "Eu olho duas coisas: dá para desfazer, e quanto custa o erro? Se é reversível e barato, como
+    sugerir um título, o AI agent faz sozinho, com um botão de desfazer. Se é caro ou sem volta, como enviar
+    um contrato, uso human in the loop: a IA mostra o que quer fazer e por quê, e a pessoa edita ou aprova.
+    Também evito pedir aprovação para tudo, porque a pessoa cansa e passa a aprovar sem ler."

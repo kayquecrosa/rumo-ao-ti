@@ -1,0 +1,84 @@
+title: Automação é uma linha de montagem
+minutes: 5
+term:
+  term: node (n8n)
+  aliases:
+    - nó
+    - ação
+  definition: Cada bloco de um workflow no n8n. Recebe dados, faz uma coisa só e passa o resultado para o próximo.
+  why: Dividir em blocos deixa o caminho visível. Quando algo falha, dá para ver exatamente em qual passo.
+  when: Em cada passo do workflow. Se um bloco faz coisas demais, divida em dois.
+  how:
+    - Comece pelo node de trigger e ligue um node por passo.
+    - Rode um de cada vez e olhe a entrada e a saída.
+    - Dê nomes claros, como "Salvar cliente na planilha".
+  example:
+    context: Workflow de orçamento
+    story: "Formulário, Planilha, Drive, WhatsApp: quatro nodes. Um dia a mensagem não chegou. Abrindo a execução,
+      o node do WhatsApp estava vermelho, com o número sem DDD. Conserto em 2 minutos."
+  visual:
+    type: flow
+    steps:
+      - Trigger
+      - Planilha
+      - Drive
+      - Mensagem
+  source:
+    name: n8n Docs, Nodes
+    url: https://docs.n8n.io/workflows/components/nodes/
+challenge:
+  type: order
+  prompt: Monte a linha de montagem de um pedido de orçamento.
+  items:
+    - Formulário enviado
+    - Salvar o cliente na planilha
+    - Criar a pasta no Drive
+    - Enviar mensagem com o link da pasta
+  success: Isso! A mensagem vem por último porque precisa do link criado no passo anterior.
+concept:
+  text: "Cada bloco dessa linha é um node: recebe dados, faz uma coisa e entrega ao próximo."
+  highlight: Um node, uma tarefa. Fica fácil de ler, testar e consertar.
+realWorld:
+  prompt: Descreva sua última edição de vídeo como uma linha de blocos.
+  detail: Quantos blocos deu, da gravação até a entrega?
+  input:
+    type: choice
+    options:
+      - label: Até 5
+        feedback: Visão clara do processo. Bom começo para um workflow.
+      - label: De 6 a 10
+        feedback: Normal. Veja quais são repetição pura.
+      - label: Perdi a conta
+        feedback: Desenhe no papel. Metade dos ganhos vem só de enxergar o processo.
+case:
+  headline: "1913"
+  title: A linha que mudou a fabricação de carros
+  story: "Em 1913, a Ford dividiu a montagem do carro em passos pequenos, um por posto. Em poucos meses, o tempo
+    para montar um Modelo T caiu de mais de 12 horas para cerca de 1 hora e meia. A ideia dos nodes é a mesma:
+    cada posto faz uma coisa e passa adiante."
+  source:
+    name: The Henry Ford, Ford Methods and the Ford Shops
+    url: https://www.thehenryford.org/explore/blog/ford-methods-and-the-ford-shops
+quiz:
+  question: Isso descreve bem um node?
+  items:
+    - statement: Recebe o pedido e cria uma linha na planilha.
+      answer: sim
+      why: Uma entrada, uma tarefa, uma saída.
+    - statement: O workflow inteiro, do começo ao fim.
+      answer: nao
+      why: O workflow é o conjunto dos nodes.
+    - statement: Separa pedidos acima e abaixo de mil reais.
+      answer: sim
+      why: O node IF decide o caminho.
+boss:
+  question: Como você organiza os nodes de um workflow para ele ser fácil de manter?
+  mustMention:
+    - node
+    - workflow
+    - trigger
+  rubric: Um node por tarefa, nomes claros, testar passo a passo, olhar entrada e saída, tratar erros, documentar.
+  modelAnswer: Eu sigo a regra de um node por tarefa. Começo pelo trigger e ligo passos pequenos com nomes
+    claros, como "Salvar cliente na planilha", em vez do nome padrão. Testo um por vez, olhando os dados que
+    entram e saem. Assim, quando algo falha, vejo na execução qual node ficou vermelho e com que dado. Se o
+    workflow cresce demais, separo uma parte em outro workflow e deixo notas explicando o porquê.

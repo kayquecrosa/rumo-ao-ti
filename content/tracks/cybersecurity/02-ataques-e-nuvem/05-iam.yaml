@@ -1,0 +1,88 @@
+title: Quem tem a chave de tudo na sua nuvem?
+minutes: 5
+term:
+  term: IAM (Identity and Access Management)
+  aliases:
+    - gestão de identidade e acesso
+  definition: O sistema que controla quem (ou o quê) pode fazer cada ação em cada recurso, principalmente na nuvem.
+  why: Na nuvem, com um login dá para apagar uma empresa inteira. O IAM divide esse poder em identidades e
+    permissões pequenas.
+  when: No primeiro dia de qualquer conta na nuvem e a cada pessoa ou programa novo.
+  how:
+    - Proteja a conta principal (root) com MFA e não use no dia a dia.
+    - Crie grupos e papéis (roles) com políticas (policies) mínimas.
+    - Prefira roles temporárias a chaves fixas e registre tudo que acontece.
+  example:
+    context: Site na AWS
+    story: O programa que mostra fotos recebe uma role que só lê a pasta de fotos. Se alguém invadir o programa,
+      não consegue apagar nada nem ver a pasta de contratos.
+  visual:
+    type: flow
+    steps:
+      - Quem (user ou role)
+      - Pode fazer (policy)
+      - Em quê (recurso)
+  source:
+    name: AWS, Security best practices in IAM
+    url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+challenge:
+  type: choice
+  prompt: Você acabou de criar uma conta na AWS. Qual é o primeiro passo?
+  options:
+    - label: Subir o site logo
+      feedback: Com a conta principal sem proteção, um roubo leva tudo.
+    - label: Ligar MFA na conta principal e criar outra para o dia a dia
+      correct: true
+      feedback: Isso! A conta root fica trancada para emergências.
+    - label: Mandar a senha para o sócio
+      feedback: Cada pessoa precisa da própria identidade.
+concept:
+  text: "Isso é IAM: quem (user ou role) pode fazer o quê (policy) em qual recurso."
+  highlight: "Uma role é um crachá temporário: a pessoa ou o programa veste, usa e devolve."
+realWorld:
+  prompt: Abra as configurações de um grupo ou canal que você administra.
+  detail: Quais níveis de acesso existem?
+  input:
+    type: choice
+    options:
+      - label: Administrador e membro
+        feedback: São duas roles. O IAM faz isso com muito mais detalhe.
+      - label: "Vários: editor, moderador, leitor"
+        feedback: "Papéis com permissões diferentes: é o coração do IAM."
+      - label: Todo mundo é administrador
+        feedback: Reduza hoje. É o erro clássico.
+case:
+  headline: 12 horas
+  title: A empresa que sumiu da nuvem
+  story: Em junho de 2014, um invasor entrou no painel da AWS da Code Spaces, que guardava código de clientes.
+    Quando a equipe tentou expulsá-lo, ele apagou servidores e backups, que estavam na mesma conta. Em cerca
+    de 12 horas, a empresa acabou. Contas separadas e MFA mudariam o final.
+  source:
+    name: CSO, Hacker puts full redundancy code-hosting firm out of business (2014)
+    url: https://www.csoonline.com/article/2366122/hacker-puts-full-redundancy-codehosting-firm-out-of-business.html
+quiz:
+  question: Isso é uma boa prática de IAM?
+  items:
+    - statement: Guardar os backups em outra conta.
+      answer: sim
+      why: Quem invade uma não apaga a outra.
+    - statement: Usar a conta root para tudo.
+      answer: nao
+      why: É a chave mestra. Use só em emergência.
+    - statement: Dar permissões ao grupo, e não a cada pessoa.
+      answer: sim
+      why: Fica mais fácil revisar.
+boss:
+  question: Explique o que é IAM e as primeiras medidas que você tomaria numa conta nova da AWS.
+  mustMention:
+    - IAM
+    - MFA
+    - role
+    - least privilege
+  rubric: Controla quem pode fazer o quê em qual recurso; proteger root com MFA, usuários individuais, roles
+    temporárias, políticas mínimas, logs, backup separado.
+  modelAnswer: IAM é o sistema que controla quem pode fazer o quê em cada recurso da nuvem. Numa conta nova da
+    AWS, a primeira medida é ligar MFA na conta root e guardá-la para emergências. Depois crio uma identidade
+    para cada pessoa e dou permissões por grupo, seguindo o least privilege. Para programas, uso role com
+    acesso temporário em vez de chaves fixas no código. Também ligo o registro de ações e deixo o backup em
+    outra conta.

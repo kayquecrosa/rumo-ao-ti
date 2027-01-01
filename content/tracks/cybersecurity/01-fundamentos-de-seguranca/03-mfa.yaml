@@ -1,0 +1,88 @@
+title: Roubaram sua senha. E agora?
+minutes: 5
+term:
+  term: MFA (multi-factor authentication)
+  aliases:
+    - autenticação em dois fatores
+    - 2FA
+  definition: "Pedir duas ou mais provas de tipos diferentes para entrar: algo que você sabe, algo que você tem
+    ou algo que você é."
+  why: Senhas vazam e se repetem em vários sites. Com um segundo fator, a senha roubada sozinha não abre a porta.
+  when: "Em tudo que importa: email, banco, redes sociais, painel do servidor e contas de trabalho."
+  how:
+    - Comece pelo email, porque ele recupera todas as outras contas.
+    - Prefira passkey ou aplicativo de códigos ao SMS, que pode ser desviado.
+    - Guarde os códigos de recuperação fora do celular.
+  example:
+    context: Conta de Instagram
+    story: A senha de um cliente vazou de outro site. O invasor acertou a senha, mas parou no código do
+      aplicativo. O cliente recebeu o aviso, trocou a senha e não perdeu a conta de 40 mil seguidores.
+  visual:
+    type: flow
+    steps:
+      - Algo que você sabe
+      - Algo que você tem
+      - Entrou
+  source:
+    name: CISA, More than a Password (MFA)
+    url: https://www.cisa.gov/MFA
+challenge:
+  type: choice
+  prompt: Qual destas combinações são dois fatores de verdade?
+  options:
+    - label: Senha e nome da primeira escola
+      feedback: Os dois são coisas que você sabe. Vale como um tipo só.
+    - label: Senha e um código no aplicativo do celular
+      correct: true
+      feedback: Isso! Algo que você sabe e algo que você tem.
+    - label: Duas senhas diferentes
+      feedback: Quem rouba uma pode roubar a outra do mesmo jeito.
+concept:
+  text: "Isso é MFA: provas de tipos diferentes. Algo que você sabe, algo que você tem, algo que você é."
+  highlight: SMS é melhor que nada. Aplicativo é melhor que SMS. Passkey é o melhor contra golpe.
+realWorld:
+  prompt: Abra seu email principal e veja se a verificação em duas etapas está ligada.
+  detail: Como estava?
+  input:
+    type: choice
+    options:
+      - label: Já estava ligada
+        feedback: Muito bem. Confira também o Instagram e o WhatsApp.
+      - label: Liguei agora
+        feedback: A melhor coisa que você fez pela sua segurança este ano.
+      - label: Desligada, vou ligar depois
+        feedback: "Faça hoje: o email é a chave de todas as outras contas."
+case:
+  headline: 85 mil funcionários
+  title: O Google zerou os golpes de senha
+  story: Em 2017, o Google passou a exigir de todos os seus 85 mil funcionários uma chave física de segurança
+    para entrar. Segundo a empresa, desde então nenhuma conta de trabalho foi tomada por phishing. A chave
+    confere o endereço do site, então não funciona numa página falsa.
+  source:
+    name: "Krebs on Security, Google: Security Keys Neutralized Employee Phishing (2018)"
+    url: https://krebsonsecurity.com/2018/07/google-security-keys-neutralized-employee-phishing/
+quiz:
+  question: Isso aumenta mesmo a segurança do login?
+  items:
+    - statement: Usar passkey com a biometria do celular.
+      answer: sim
+      why: Não há senha para roubar, e ela confere o site.
+    - statement: Mandar o código do SMS para "o suporte" que ligou.
+      answer: nao
+      why: É golpe. Nenhuma empresa pede o código.
+    - statement: Ter códigos de recuperação guardados em papel.
+      answer: sim
+      why: Evita ficar trancado para fora se perder o celular.
+boss:
+  question: O que é MFA e por que nem todo segundo fator protege igual?
+  mustMention:
+    - MFA
+    - phishing
+    - passkey
+  rubric: Fatores de tipos diferentes; senha roubada não basta; SMS pode ser desviado e códigos podem ser
+    entregues em golpes; passkey/chave física resiste a phishing.
+  modelAnswer: "MFA é exigir provas de tipos diferentes para entrar: algo que sei, como a senha, algo que tenho,
+    como o celular, ou algo que sou, como a digital. Assim, uma senha vazada não basta. Mas os fatores não são
+    iguais. O SMS pode ser desviado, e um código pode ser entregue num golpe de phishing. A passkey e a chave
+    física são mais fortes, porque conferem o endereço do site e não funcionam numa página falsa. Eu começaria
+    pelo email."

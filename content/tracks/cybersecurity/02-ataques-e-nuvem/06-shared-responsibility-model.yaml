@@ -1,0 +1,93 @@
+title: Se vazar na nuvem, a culpa é de quem?
+minutes: 5
+term:
+  term: shared responsibility model
+  aliases:
+    - responsabilidade compartilhada
+  definition: "A divisão de tarefas entre o provedor de nuvem e o cliente: ele protege a nuvem, e você protege o
+    que coloca nela."
+  why: Muita gente acha que na nuvem está tudo seguro sozinho. A maior parte dos problemas vem do lado do
+    cliente, como uma configuração errada.
+  when: Ao contratar qualquer serviço na nuvem. Quanto mais pronto o serviço, menos fica do seu lado.
+  how:
+    - "Liste o que é do provedor: prédio, máquinas, rede."
+    - "Liste o que é seu: dados, acessos, configuração e, às vezes, atualização do sistema."
+    - Confira o que está público. Por padrão, nada deveria estar.
+  example:
+    context: Backup de clientes
+    story: "A empresa guardou contratos num serviço de arquivos e deixou a pasta pública para facilitar. O
+      provedor não falhou: discos e prédio estavam seguros. A configuração era responsabilidade da empresa."
+  visual:
+    type: compare
+    left:
+      title: Provedor cuida
+      items:
+        - Prédio e máquinas
+        - Rede e discos
+    right:
+      title: Você cuida
+      items:
+        - Dados e acessos
+        - Configuração
+  source:
+    name: AWS, Shared Responsibility Model
+    url: https://aws.amazon.com/compliance/shared-responsibility-model/
+challenge:
+  type: choice
+  prompt: Você alugou um apartamento num prédio com portaria. Quem tranca a sua porta?
+  options:
+    - label: O porteiro, eu pago condomínio
+      feedback: Ele cuida da entrada do prédio, não da sua sala.
+    - label: "Eu: o prédio cuida da entrada, e eu cuido do que é meu"
+      correct: true
+      feedback: Isso! Na nuvem é igual.
+    - label: Ninguém, prédio com portaria é seguro
+      feedback: É assim que as coisas somem.
+concept:
+  text: "Isso é o shared responsibility model: o provedor protege a nuvem, e você protege o que está nela."
+  highlight: Dados e acessos são sempre seus, em qualquer serviço de nuvem.
+realWorld:
+  prompt: Pense nas suas fotos no iCloud ou no Google Fotos.
+  detail: Qual parte da segurança é sua?
+  input:
+    type: choice
+    options:
+      - label: A senha e o MFA
+        feedback: Isso! O provedor não consegue escolher uma senha boa por você.
+      - label: O que eu compartilho
+        feedback: Também. Um link público é uma escolha sua.
+      - label: Nenhuma, é tudo deles
+        feedback: Eles cuidam dos servidores. A porta da sua conta é sua.
+case:
+  headline: US$ 80 milhões de multa
+  title: A configuração que custou caro ao Capital One
+  story: "Em 2019, uma invasora explorou um firewall mal configurado do banco Capital One, que rodava na AWS, e
+    acessou dados de cerca de 100 milhões de pessoas nos EUA. A nuvem não foi quebrada: o erro estava na parte
+    do cliente. O regulador multou o banco em 80 milhões de dólares."
+  source:
+    name: OCC, regulador bancário dos EUA (2020)
+    url: https://www.occ.treas.gov/news-issuances/news-releases/2020/nr-occ-2020-101.html
+quiz:
+  question: Isso é responsabilidade do cliente, e não do provedor?
+  items:
+    - statement: Decidir quem pode ler os arquivos.
+      answer: sim
+      why: Acesso é sempre do cliente.
+    - statement: Trocar um disco queimado no data center.
+      answer: nao
+      why: O equipamento é do provedor.
+    - statement: Não deixar uma pasta de contratos pública.
+      answer: sim
+      why: Configuração é do cliente.
+boss:
+  question: Explique o shared responsibility model com um exemplo.
+  mustMention:
+    - shared responsibility model
+    - cloud
+  rubric: "Provedor: segurança DA nuvem (infraestrutura); cliente: segurança NA nuvem (dados, acesso,
+    configuração); varia conforme o serviço; exemplo de configuração errada."
+  modelAnswer: "O shared responsibility model divide a segurança na cloud. O provedor protege a infraestrutura:
+    prédio, máquinas e rede. O cliente protege o que coloca lá: dados, acessos e configuração. É como um
+    prédio com portaria: ele cuida da entrada, mas quem tranca o meu apartamento sou eu. Se deixo uma pasta de
+    contratos pública, a falha é minha, e não da AWS. A divisão muda com o serviço: quanto mais pronto ele é,
+    menos sobra para mim."

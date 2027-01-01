@@ -1,0 +1,84 @@
+title: Como o app lembra que você curtiu?
+minutes: 5
+term:
+  term: state
+  aliases:
+    - estado
+  definition: "A memória de um componente: um dado que muda com o tempo e, quando muda, atualiza a tela sozinho."
+  why: A tela precisa reagir ao que a pessoa faz. Com state, você muda o dado, e o React redesenha o que for
+    preciso.
+  when: "Quando algo muda por interação: texto digitado, menu aberto, item curtido."
+  how:
+    - Declare com useState e um valor inicial.
+    - Mude sempre pela função set, nunca direto na variável.
+    - Guarde o mínimo e calcule o resto. Se dois componentes precisam do dado, deixe no pai deles.
+  example:
+    context: Contador do Rumo ao TI
+    story: 'Na missão real, o contador guarda só um número. Tocar no + chama setCount, e o número muda na tela.
+      Ninguém escreve "atualize a tela": isso é consequência.'
+  visual:
+    type: flow
+    steps:
+      - Toque
+      - setState
+      - State muda
+      - Tela atualiza
+  source:
+    name: "React, State: A Component's Memory"
+    url: https://react.dev/learn/state-a-components-memory
+challenge:
+  type: order
+  prompt: O que acontece quando você curte um post? Coloque em ordem.
+  items:
+    - Você toca no coração
+    - O app muda o dado "curtido" para sim
+    - A tela é redesenhada com o novo dado
+    - O coração aparece vermelho
+  success: Isso! Primeiro muda o dado, depois a tela. Nunca o contrário.
+concept:
+  text: "Esse dado que muda e atualiza a tela é o state: a memória do componente."
+  highlight: Prop vem de fora e não muda ali dentro. State nasce dentro e muda com o uso.
+realWorld:
+  prompt: Curta um post, feche o app por completo e abra de novo.
+  detail: A curtida continuou lá?
+  input:
+    type: choice
+    options:
+      - label: Sim
+        feedback: O state some ao fechar. Quem lembrou foi o banco de dados no servidor.
+      - label: Não
+        feedback: "A internet pode ter falhado: a tela mudou antes de salvar."
+      - label: Demorou para aparecer
+        feedback: O app buscou no servidor antes de mostrar.
+case:
+  headline: A mensagem fantasma
+  title: O bug que ajudou a mudar o Facebook
+  story: "O Facebook tinha um bug teimoso: o aviso mostrava 1 mensagem nova, a pessoa abria e não havia nada.
+    Corrigiam e ele voltava, porque o mesmo dado era guardado em vários lugares. A solução foi fazer os dados
+    correrem num sentido só, ideia apresentada em 2014 com o nome Flux."
+  source:
+    name: "Facebook, Hacker Way: Rethinking Web App Development (F8 2014)"
+    url: https://www.youtube.com/watch?v=nYkdrAPrdcw
+quiz:
+  question: Isso deveria ser state?
+  items:
+    - statement: O texto que a pessoa está digitando na busca.
+      answer: sim
+      why: Muda com a interação e afeta a tela.
+    - statement: O total do carrinho, se você já guarda os itens.
+      answer: nao
+      why: Dá para calcular. Guardar duas vezes gera erro.
+    - statement: Se a janela de filtros está aberta.
+      answer: sim
+      why: Muda com o toque da pessoa.
+boss:
+  question: Qual é a diferença entre state e props no React?
+  mustMention:
+    - state
+    - props
+  rubric: "State é interno e muda com o tempo, provocando nova renderização; props vêm do pai e são somente
+    leitura. Exemplo; bônus: guardar o mínimo."
+  modelAnswer: 'Props vêm de fora, do componente pai, e são só para leitura. State é a memória de dentro: muda
+    com a interação e, quando muda, o React atualiza a tela. Num post, a foto e o autor são props, e "curtido"
+    é state. Eu guardo o mínimo de state e calculo o resto, porque o mesmo dado em dois lugares acaba ficando
+    diferente. Se dois componentes precisam dele, deixo o state no pai.'

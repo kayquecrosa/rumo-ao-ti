@@ -1,0 +1,94 @@
+title: Pare de perguntar "já chegou?"
+minutes: 5
+term:
+  term: webhook
+  aliases:
+    - notificação automática
+  definition: Um aviso automático que um sistema envia para um endereço seu no momento em que algo acontece.
+  why: Ficar perguntando a cada minuto se há novidade gasta recursos e chega atrasado. Com o webhook, quem sabe
+    da novidade é que avisa.
+  when: "Quando outro sistema precisa avisar o seu na hora: pagamento aprovado, formulário enviado, mensagem
+    recebida."
+  how:
+    - Crie um endereço no n8n com o node Webhook.
+    - Cadastre esse endereço no sistema que vai avisar.
+    - Confirme que o aviso é verdadeiro (assinatura ou segredo) e responda rápido.
+  example:
+    context: Pagamento aprovado
+    story: O sistema de pagamento chama o webhook com o número do pedido. O n8n confere a assinatura, libera o
+      download do vídeo e manda o recibo. Tudo em 2 segundos, até de madrugada.
+  visual:
+    type: compare
+    left:
+      title: Perguntar sempre
+      items:
+        - Já chegou? Já chegou?
+        - Gasta e atrasa
+    right:
+      title: Webhook
+      items:
+        - Chegou!
+        - Aviso na hora
+  source:
+    name: n8n Docs, Webhook node
+    url: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/
+challenge:
+  type: choice
+  prompt: Você espera uma encomenda. Qual é o jeito mais inteligente?
+  options:
+    - label: Abrir o portão de 5 em 5 minutos para olhar
+      feedback: Cansa, e a maioria das vezes não há nada.
+    - label: Pedir para o entregador tocar a campainha
+      correct: true
+      feedback: Isso! Quem tem a novidade avisa.
+    - label: Esperar no portão o dia todo
+      feedback: Você não faz mais nada enquanto isso.
+concept:
+  text: "Essa campainha entre sistemas é o webhook: um aviso enviado para o seu endereço quando algo acontece."
+  highlight: Na API, você pergunta. No webhook, você é avisado.
+realWorld:
+  prompt: Olhe as notificações do seu celular agora.
+  detail: Qual delas avisou algo que aconteceu em outro sistema?
+  input:
+    type: choice
+    options:
+      - label: Banco avisando uma compra
+        feedback: "Mesma ideia: aconteceu lá, avisou aqui na hora."
+      - label: Delivery avisando a entrega
+        feedback: Isso. Imagine ter que abrir o app para descobrir.
+      - label: Só propaganda
+        feedback: "Repare: aviso útil fala de algo que aconteceu. Propaganda não."
+case:
+  headline: "2007"
+  title: Um post de blog batizou a campainha da web
+  story: Em 2007, o desenvolvedor Jeff Lindsay escreveu um texto propondo que os sites deixassem o usuário
+    cadastrar um endereço para receber avisos, e chamou isso de web hooks. Hoje GitHub, Stripe, WhatsApp e
+    milhares de serviços funcionam assim.
+  source:
+    name: Wikipedia, Webhook (cita o texto original de Jeff Lindsay, 2007)
+    url: https://en.wikipedia.org/wiki/Webhook
+quiz:
+  question: Webhook é o melhor aqui?
+  items:
+    - statement: Liberar o acesso assim que o pagamento é aprovado.
+      answer: sim
+      why: Precisa ser na hora.
+    - statement: Buscar o preço do dólar quando você abre a planilha.
+      answer: nao
+      why: "Você pergunta quando quer: é uma chamada de API."
+    - statement: Avisar o time quando chega um formulário.
+      answer: sim
+      why: O evento acontece em outro sistema.
+boss:
+  question: Qual é a diferença entre chamar uma API e receber um webhook?
+  mustMention:
+    - API
+    - webhook
+    - polling
+  rubric: "API: você inicia o pedido; webhook: o outro sistema avisa no evento; webhook evita polling;
+    segurança: verificar assinatura, responder rápido, repetições."
+  modelAnswer: "Quando chamo uma API, eu pergunto e recebo a resposta. No webhook é o contrário: o outro sistema
+    me avisa quando algo acontece. Isso evita polling, que é ficar perguntando a cada minuto. Para liberar um
+    vídeo após o pagamento, uso webhook, porque o aviso chega na hora. Tomo dois cuidados: confiro a
+    assinatura, porque qualquer um pode chamar aquele endereço, e preparo o fluxo para receber o mesmo aviso
+    duas vezes."

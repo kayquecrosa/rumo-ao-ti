@@ -1,0 +1,86 @@
+title: Três palavras que destravam uma reunião sem ideias
+minutes: 5
+term:
+  term: How Might We
+  aliases:
+    - como poderíamos
+    - HMW
+  definition: Uma pergunta no formato "Como poderíamos...?" que transforma um problema em convite para criar
+    várias ideias.
+  why: "Um problema sozinho desanima, e uma solução pronta fecha a conversa. A pergunta fica no meio: tem foco,
+    mas deixa espaço para ideias diferentes."
+  when: Logo depois de definir o problema, para abrir a sessão de ideias (ideation).
+  how:
+    - Pegue o problem statement e escreva 3 a 5 perguntas começando com "Como poderíamos".
+    - Corte as amplas demais ("melhorar o app") e as que já trazem a resposta ("usar um botão").
+    - Escolha uma ou duas e gere muitas ideias antes de julgar.
+  example:
+    context: Clínica médica
+    story: 'Problema: pacientes faltam porque esquecem a consulta. Pergunta: "Como poderíamos fazer o paciente
+      lembrar sem ligar para ele?". Surgiram lembrete no WhatsApp, evento na agenda e um cartão com ímã. O
+      teste com WhatsApp foi o primeiro por ser barato.'
+  visual:
+    type: flow
+    steps:
+      - Problema
+      - Como poderíamos?
+      - Muitas ideias
+      - Escolher e testar
+  source:
+    name: Nielsen Norman Group, Using "How Might We" Questions to Ideate on the Right Problems
+    url: https://www.nngroup.com/articles/how-might-we-questions/
+challenge:
+  type: choice
+  prompt: "Problema: pacientes esquecem a consulta. Qual pergunta gera mais boas ideias?"
+  options:
+    - label: Como poderíamos melhorar a saúde no Brasil?
+      feedback: Ampla demais. Ninguém sabe por onde começar.
+    - label: Como poderíamos colocar um botão de lembrete azul?
+      feedback: A resposta já está na pergunta. Não sobra espaço para ideias.
+    - label: Como poderíamos ajudar o paciente a lembrar sem precisar ligar para ele?
+      correct: true
+      feedback: Isso! Tem foco no problema e deixa a solução aberta.
+concept:
+  text: 'Essa técnica se chama How Might We (HMW): uma pergunta "Como poderíamos...?" que transforma o problema
+    em convite para ideias.'
+  highlight: Ampla demais não ajuda. Fechada demais já é a resposta. O bom HMW fica no meio.
+realWorld:
+  prompt: "Pense numa coisa chata do seu dia: fila, trânsito, louça, backup de vídeo."
+  detail: Faça a pergunta em voz alta começando com "Como poderíamos".
+  input:
+    type: done
+    button: Pronto, fiz minha pergunta
+    feedback: Agora solte 3 ideias sem julgar. Quantidade vem antes de qualidade.
+case:
+  headline: Sabonete Coast
+  title: A pergunta que mudou a briga dos sabonetes
+  story: Nos anos 1970, a P&G tentava copiar um sabonete verde rival e só perdia. Min Basadur trocou a pergunta
+    "como fazer um sabonete verde melhor?" por "como poderíamos criar um sabonete mais refrescante?". Com o
+    problema redefinido, a equipe saiu do impasse e nasceu o Coast, que vendeu muito bem.
+  source:
+    name: Basadur Applied Creativity, The Origin of How Might We
+    url: https://www.basadur.com/?p=7453
+quiz:
+  question: Essa é uma boa pergunta How Might We?
+  items:
+    - statement: Como poderíamos tornar a espera do delivery menos ansiosa?
+      answer: sim
+      why: Tem foco e aceita várias soluções.
+    - statement: Como poderíamos fazer um app com mapa em 3D?
+      answer: nao
+      why: Já traz a solução pronta.
+    - statement: Como poderíamos ser melhores?
+      answer: nao
+      why: Ampla demais, sem foco.
+boss:
+  question: Como você usa How Might We num projeto? Dê um exemplo de pergunta boa e de uma ruim.
+  mustMention:
+    - How Might We
+    - problem statement
+    - ideation
+  rubric: Explica que HMW transforma o problema em pergunta aberta para gerar ideias, vem depois do problem
+    statement, e mostra exemplo bom (foco sem solução) e ruim (amplo demais ou com solução).
+  modelAnswer: Depois do problem statement, eu transformo o problema em perguntas How Might We para abrir a
+    ideation. Uma boa seria "Como poderíamos ajudar o paciente a lembrar da consulta sem ligar para ele?",
+    porque tem foco e aceita várias soluções. Uma ruim seria "Como poderíamos colocar um botão azul?", porque
+    já traz a resposta, ou "melhorar a saúde", que é ampla demais.

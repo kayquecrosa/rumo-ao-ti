@@ -1,0 +1,87 @@
+title: Por que um portfólio só de telas bonitas não basta?
+minutes: 5
+term:
+  term: case study
+  aliases:
+    - estudo de caso
+  definition: "A história de um projeto: o problema, o que você fez, as decisões que tomou e o resultado."
+  why: Quem contrata quer saber como você pensa. A tela final não mostra a pesquisa, os erros e as escolhas que
+    levaram até ela.
+  when: No portfólio, em cada projeto importante, e como roteiro da apresentação na entrevista.
+  how:
+    - Abra com o problema, o seu papel e o resultado, em poucas linhas.
+    - Mostre duas ou três decisões importantes e o porquê de cada uma.
+    - Termine com o resultado e com o que você faria diferente.
+  example:
+    context: Rumo ao TI
+    story: '"Perdi uma vaga por não dominar os termos. Criei uma plataforma, testei com um usuário (eu) e descobri
+      que textos longos me faziam desistir. Troquei aulas por missões de 5 minutos." Isso mostra problema,
+      pesquisa, decisão e mudança.'
+  visual:
+    type: flow
+    steps:
+      - Problema
+      - Decisões
+      - Resultado
+      - Aprendizado
+  source:
+    name: Nielsen Norman Group, 5 Steps to Creating a UX-Design Portfolio
+    url: https://www.nngroup.com/articles/ux-design-portfolios/
+challenge:
+  type: choice
+  prompt: Dois candidatos mostram o mesmo app. Quem convence mais?
+  options:
+    - label: Quem mostra 20 telas lindas, sem explicar nada
+      feedback: Bonito, mas não dá para saber o que a pessoa pensou nem o que fez.
+    - label: Quem lista todas as ferramentas que usou
+      feedback: Ferramenta se aprende. Falta mostrar como a pessoa resolve problemas.
+    - label: Quem conta o problema, uma decisão difícil e o que mudou no fim
+      correct: true
+      feedback: Isso! Quem contrata compra o seu raciocínio, não só a tela.
+concept:
+  text: "Essa história é o case study: problema, decisões, resultado e aprendizado de um projeto."
+  highlight: Três projetos bem contados valem mais do que dez galerias de telas.
+realWorld:
+  prompt: Escolha um projeto seu, pode ser um vídeo ou este site.
+  detail: Qual parte da história é mais difícil de contar?
+  input:
+    type: choice
+    options:
+      - label: O problema
+        feedback: Comece por "antes, a pessoa não conseguia...".
+      - label: As decisões
+        feedback: Lembre de algo que você quase fez e descartou. Ali está a decisão.
+      - label: O resultado
+        feedback: Sem número? Use o que mudou ou o que a pessoa disse.
+case:
+  headline: Feito em público
+  title: O governo que mostra como decide
+  story: 'No GOV.UK, o time do governo britânico escreve em público como tomou cada decisão de design, com
+    pesquisa e erros incluídos. Um dos princípios deles é "torne as coisas abertas: isso as torna melhores". O
+    raciocínio aberto virou referência mundial.'
+  source:
+    name: GOV.UK, Government Design Principles
+    url: https://www.gov.uk/guidance/government-design-principles
+quiz:
+  question: Isso deve estar num case study?
+  items:
+    - statement: Uma ideia que não funcionou e o que você aprendeu.
+      answer: sim
+      why: Mostra maturidade e processo real.
+    - statement: Todas as 60 telas do projeto.
+      answer: nao
+      why: Excesso cansa. Escolha as que contam a história.
+    - statement: O seu papel exato no time.
+      answer: sim
+      why: Quem contrata precisa saber o que foi você.
+boss:
+  question: Como você organiza um case study para o seu portfólio?
+  mustMention:
+    - case study
+    - user research
+  rubric: Estrutura com problema, papel, processo/decisões com porquê, resultado e aprendizado; seleciona o
+    essencial em vez de mostrar todas as telas.
+  modelAnswer: Eu abro o case study com o problema, o meu papel e o resultado, porque quem lê tem pouco tempo.
+    Depois mostro duas ou três decisões e o porquê, ligadas à user research. Por exemplo, na minha plataforma
+    de estudos, descobri que textos longos me faziam desistir e troquei as aulas por missões de 5 minutos.
+    Fecho com o resultado e com o que faria diferente.

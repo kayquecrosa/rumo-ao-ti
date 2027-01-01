@@ -1,0 +1,88 @@
+title: O botão do elevador pode ser apertado 10 vezes
+minutes: 5
+term:
+  term: idempotency
+  aliases:
+    - idempotência
+  definition: A propriedade de uma ação que, repetida com os mesmos dados, dá o mesmo resultado de uma vez só.
+  why: Webhooks chegam repetidos e tentativas automáticas repetem passos. Sem essa proteção, o cliente é cobrado
+    duas vezes.
+  when: Em tudo que cria, cobra ou envia, principalmente quando há retry ou webhook.
+  how:
+    - Dê um número único para cada operação, como o número do pedido.
+    - Antes de agir, confira se esse número já foi feito.
+    - Prefira "definir como pago" a "somar mais um".
+  example:
+    context: Recibo repetido
+    story: O sistema de pagamento enviou o mesmo aviso duas vezes, e o cliente recebeu dois vídeos e dois recibos.
+      Agora o workflow procura o número do pedido na planilha. Se já existe, para ali.
+  visual:
+    type: flow
+    steps:
+      - Aviso chega
+      - Já foi feito?
+      - "Sim: para"
+      - "Não: faz e anota"
+  source:
+    name: Stripe Docs, Idempotent requests
+    url: https://docs.stripe.com/api/idempotent_requests
+challenge:
+  type: choice
+  prompt: O mesmo aviso de pagamento chegou duas vezes. O que o workflow deve fazer?
+  options:
+    - label: Enviar o produto duas vezes
+      feedback: O cliente gosta, o caixa não.
+    - label: Ver que o pedido já foi atendido e parar
+      correct: true
+      feedback: Isso! Repetir não muda o resultado.
+    - label: Desligar os avisos
+      feedback: Aí você perde os pagamentos de verdade também.
+concept:
+  text: "Isso é idempotency: repetir a ação com os mesmos dados não muda o resultado."
+  highlight: "Botão do elevador: apertar 10 vezes chama o elevador uma vez só."
+realWorld:
+  prompt: Mande a mesma foto duas vezes para você mesmo no WhatsApp.
+  detail: Chegou uma ou duas?
+  input:
+    type: choice
+    options:
+      - label: Duas
+        feedback: "Enviar mensagem não é idempotente: cada envio cria outra."
+      - label: Uma
+        feedback: "Confira de novo: normalmente chegam as duas."
+      - label: Já sabia
+        feedback: "Então pense: que ação do seu dia seria grave se repetisse?"
+case:
+  headline: Idempotency-Key
+  title: A Stripe deixa você tentar de novo sem medo
+  story: "E se a internet cai logo depois de você mandar cobrar um cartão? Cobrou ou não? Na Stripe, o sistema
+    envia uma chave única com o pedido. Se repetir com a mesma chave, ela não cobra outra vez: devolve o
+    resultado da primeira. Virou modelo para APIs de pagamento."
+  source:
+    name: Stripe, Designing robust and predictable APIs with idempotency (2017)
+    url: https://stripe.com/blog/idempotency
+quiz:
+  question: Essa ação é idempotente?
+  items:
+    - statement: Marcar o pedido 123 como "pago".
+      answer: sim
+      why: "Repetir deixa igual: pago."
+    - statement: Somar 10 pontos ao cliente.
+      answer: nao
+      why: Repetir soma de novo.
+    - statement: Enviar um email de boas-vindas.
+      answer: nao
+      why: Cada repetição manda outro email.
+boss:
+  question: O que é idempotency e por que ela importa em automações com webhook?
+  mustMention:
+    - idempotency
+    - webhook
+    - retry
+  rubric: Repetir não muda o resultado; webhooks e retries podem duplicar; usar chave única e verificar antes;
+    exemplo de cobrança/recibo.
+  modelAnswer: "Idempotency quer dizer que repetir a mesma ação não muda o resultado, como apertar o botão do
+    elevador várias vezes. Isso importa porque o mesmo webhook pode chegar duas vezes, e um retry pode repetir
+    um passo que já deu certo. Sem proteção, o cliente é cobrado em dobro. Eu uso um identificador único, como
+    o número do pedido: antes de agir, confiro se já foi feito. Se foi, o workflow para. Se não, faz e
+    registra."

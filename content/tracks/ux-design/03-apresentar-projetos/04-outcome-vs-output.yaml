@@ -1,0 +1,92 @@
+title: Entregou 10 telas. E daí?
+minutes: 5
+term:
+  term: outcome vs output
+  aliases:
+    - resultado vs entrega
+  definition: Output é o que você produz (telas, vídeos, funções). Outcome é o que muda na vida das pessoas ou
+    no negócio por causa disso.
+  why: Dá para entregar muito e não mudar nada. Pensar em outcome evita gastar tempo com coisas que ninguém usa.
+  when: Ao definir metas de um projeto, ao escolher prioridades e ao contar o seu trabalho.
+  how:
+    - 'Para cada entrega, pergunte: "o que vai mudar por causa disso?".'
+    - 'Escreva a meta como mudança: "mais clientes conseguem remarcar sozinhos".'
+    - Depois de entregar, confira se a mudança aconteceu.
+  example:
+    context: Vídeos para clínica
+    story: "Output: 8 vídeos no mês. Outcome: os pacientes chegam sabendo como se preparar para o exame, e as
+      remarcações caem. O segundo é o que faz a clínica renovar com você."
+  visual:
+    type: compare
+    left:
+      title: Output
+      items:
+        - 10 telas
+        - 8 vídeos
+        - 1 app
+    right:
+      title: Outcome
+      items:
+        - Mais cadastros
+        - Menos faltas
+        - Cliente renova
+  source:
+    name: Joshua Seiden, livro Outcomes Over Output (2019)
+challenge:
+  type: choice
+  prompt: Qual frase deixaria um recrutador mais interessado?
+  options:
+    - label: Meu redesign ajudou 25% mais pessoas a terminar o cadastro
+      correct: true
+      feedback: Isso! É uma mudança real causada pelo seu trabalho.
+    - label: Desenhei 40 telas em dois meses
+      feedback: Mostra esforço, mas não diz se serviu para algo.
+    - label: Usei Figma, Photoshop e After Effects
+      feedback: São ferramentas. Não mostram resultado.
+concept:
+  text: Telas e vídeos são output, o que você entrega. A mudança que eles causam é o outcome.
+  highlight: 'Teste rápido: complete a frase "fiz isso para que...". O que vem depois é o outcome.'
+realWorld:
+  prompt: 'Pegue seu último trabalho entregue e complete: "fiz isso para que...".'
+  detail: O que veio depois do "para que"?
+  input:
+    type: choice
+    options:
+      - label: Uma mudança em pessoas ou vendas
+        feedback: Isso é outcome. Leve essa frase para o currículo.
+      - label: Outra entrega
+        feedback: Continue perguntando "e isso para quê?" até chegar numa mudança.
+      - label: Não sei completar
+        feedback: Sinal de que faltou combinar o objetivo com o cliente no início.
+case:
+  headline: PR/FAQ
+  title: Na Amazon, o projeto começa pelo fim
+  story: Antes de construir um produto, times da Amazon escrevem o comunicado de imprensa do lançamento, como se
+    ele já existisse. Se o texto não mostra um benefício claro para o cliente, o projeto volta para a mesa. O
+    método se chama working backwards.
+  source:
+    name: Colin Bryar e Bill Carr, livro Working Backwards (2021)
+    url: https://workingbackwards.com/
+quiz:
+  question: Isso é um outcome?
+  items:
+    - statement: Lançar o aplicativo em março.
+      answer: nao
+      why: "É uma entrega com data: output."
+    - statement: Reduzir pela metade o tempo para marcar consulta.
+      answer: sim
+      why: É uma mudança para a pessoa.
+    - statement: Publicar 12 posts por mês.
+      answer: nao
+      why: "É volume de produção: output."
+boss:
+  question: Qual é a diferença entre output e outcome? Dê um exemplo do seu trabalho.
+  mustMention:
+    - output
+    - outcome
+  rubric: Output é a entrega; outcome é a mudança no comportamento ou no negócio. Traz exemplo pessoal com os
+    dois lados.
+  modelAnswer: Output é o que eu entrego, e outcome é o que muda por causa da entrega. No meu trabalho com
+    vídeo, o output pode ser 8 vídeos por mês para uma clínica. O outcome é o paciente chegar preparado para o
+    exame e as remarcações caírem. Eu prefiro combinar o outcome no início, porque ele mostra se o trabalho
+    valeu a pena e ajuda a cortar entregas que não mudam nada.

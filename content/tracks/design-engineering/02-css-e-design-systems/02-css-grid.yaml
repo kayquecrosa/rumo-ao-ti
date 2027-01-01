@@ -1,0 +1,93 @@
+title: A vitrine que se arruma sozinha
+minutes: 5
+term:
+  term: CSS grid
+  aliases:
+    - grid
+    - grade
+  definition: Um modo de layout do CSS que controla linhas e colunas ao mesmo tempo, como uma planilha invisível.
+  why: Montar grades com linhas separadas desalinha tudo quando um texto cresce. No grid, linhas e colunas
+    pertencem ao mesmo desenho.
+  when: Em galerias, painéis, cartões de produtos e na estrutura geral da página.
+  how:
+    - "Ponha display: grid no pai e defina as colunas em grid-template-columns."
+    - "Use a unidade fr para dividir o espaço em partes: 1fr 2fr."
+    - Para adaptar sozinho, use repeat(auto-fit, minmax(200px, 1fr)).
+  example:
+    context: Portfólio de vídeos
+    story: Com uma linha de CSS, a galeria mostra 1 coluna no celular, 2 no tablet e 4 no monitor. O navegador
+      calcula quantas cabem, sem nenhuma regra por tamanho de tela.
+  visual:
+    type: compare
+    left:
+      title: Flexbox
+      items:
+        - Uma direção
+        - Linha de botões
+    right:
+      title: Grid
+      items:
+        - Linhas e colunas
+        - Galeria de fotos
+  source:
+    name: MDN Web Docs, CSS grid layout
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout
+challenge:
+  type: choice
+  prompt: Você vai montar a tela inicial de um app tipo Netflix, com capas alinhadas em linhas e colunas. O que
+    combina mais?
+  options:
+    - label: Uma linha só, que quebra quando acaba
+      feedback: Quebra, mas as colunas podem sair desalinhadas.
+    - label: Cada capa posicionada com pixels
+      feedback: Muda o tamanho da tela e tudo desmonta.
+    - label: Uma grade que controla linhas e colunas juntas
+      correct: true
+      feedback: Isso! Duas direções ao mesmo tempo pedem grid.
+concept:
+  text: "Essa grade é o CSS grid: você define linhas e colunas, e os itens se encaixam."
+  highlight: 'A unidade fr é "uma fatia do espaço livre". 1fr 2fr quer dizer: um terço e dois terços.'
+realWorld:
+  prompt: Abra a galeria de fotos do celular e gire a tela.
+  detail: Quantas colunas mudaram?
+  input:
+    type: choice
+    options:
+      - label: Aumentaram
+        feedback: É a grade recalculando quantas fotos cabem.
+      - label: Ficaram iguais
+        feedback: Então cada foto cresceu. Também é uma escolha de grade.
+      - label: A tela não gira
+        feedback: "Dê zoom com dois dedos: a grade muda de colunas ali também."
+case:
+  headline: Março de 2017
+  title: Os navegadores rivais lançaram quase juntos
+  story: "O CSS grid ficou anos em teste, escondido atrás de opções. Em março de 2017, Firefox, Chrome e Safari
+    ligaram o recurso para todos com poucas semanas de diferença. É raro: em geral, um recurso novo leva anos
+    para funcionar em todos."
+  source:
+    name: Rachel Andrew e MDN, CSS Grid Layout
+    url: https://caniuse.com/css-grid
+quiz:
+  question: CSS grid é uma boa escolha aqui?
+  items:
+    - statement: Um painel com cartões de tamanhos diferentes.
+      answer: sim
+      why: Grid deixa um cartão ocupar 2 colunas.
+    - statement: Dois botões lado a lado no fim da tela.
+      answer: nao
+      why: "Uma linha só: flexbox é mais simples."
+    - statement: Uma galeria que muda de 1 para 4 colunas.
+      answer: sim
+      why: auto-fit com minmax faz isso sozinho.
+boss:
+  question: Como você faria uma galeria que se adapta a qualquer tela com CSS grid?
+  mustMention:
+    - CSS grid
+    - responsive
+  rubric: Menciona display grid, colunas com repeat/auto-fit/minmax e fr, gap, e explica que o navegador calcula
+    quantas colunas cabem.
+  modelAnswer: "Eu usaria CSS grid no container, com grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))
+    e um gap. Isso diz ao navegador: coloque quantas colunas de pelo menos 200 pixels couberem e divida a
+    sobra por igual. A galeria fica responsive sem regras para cada tela: 1 coluna no celular e 4 no monitor.
+    Escolho grid, e não flexbox, porque preciso alinhar linhas e colunas."

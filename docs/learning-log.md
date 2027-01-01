@@ -132,3 +132,9 @@ Termos técnicos que apareceram durante a construção. Este arquivo alimenta o 
 - **Database migration:** arquivo que descreve uma mudança nas tabelas do banco, aplicado na mesma ordem em todo ambiente.
 - **Transaction:** várias gravações que acontecem todas juntas ou nenhuma acontece.
 - **Mock server:** servidor falso que imita uma API, para testar sem gastar e sem chave.
+
+## Cinco trilhas completas (2026-12-31)
+
+- **Progressive disclosure:** mostrar só o que importa agora e deixar o resto a um toque. Por isso só o módulo atual começa aberto nas Trilhas.
+- **Smoke test:** teste rápido que passa por tudo para ver se nada quebrou. Aqui, um robô jogou as 85 missões numa tela de celular.
+- **Fact-checking:** conferir números e histórias na fonte antes de publicar.

@@ -1,0 +1,90 @@
+title: O teclado do celular já é um primo do ChatGPT
+minutes: 5
+term:
+  term: LLM (Large Language Model)
+  aliases:
+    - modelo de linguagem
+    - IA generativa
+  definition: Um modelo de IA treinado com muito texto para prever qual é o próximo pedaço de texto mais
+    provável, e que assim escreve, resume, traduz e programa.
+  why: Antes, cada tarefa de linguagem pedia um sistema próprio. Um LLM faz muitas tarefas com o mesmo modelo,
+    só mudando a instrução.
+  when: "Quando a tarefa envolve linguagem: resumir, classificar, responder, extrair dados. Para conta exata ou
+    regra fixa, código comum é melhor."
+  how:
+    - Descreva a tarefa em palavras e teste com exemplos reais.
+    - "Escolha o menor modelo que acerta: custa menos e responde mais rápido."
+    - Confira a resposta antes de confiar, principalmente em fatos e números.
+  example:
+    context: Rumo ao TI
+    story: A correção do chefão usa um LLM pequeno. Ele lê a pergunta, os critérios e a sua resposta, e devolve
+      três notas. A soma e a decisão de aprovar ficam com o código, porque conta exata não é trabalho de LLM.
+  visual:
+    type: flow
+    steps:
+      - Texto de entrada
+      - Prevê o próximo pedaço
+      - Repete
+      - Resposta
+  source:
+    name: Vaswani e outros, Google, Attention Is All You Need (2017)
+    url: https://arxiv.org/abs/1706.03762
+challenge:
+  type: choice
+  prompt: Como um LLM escreve uma resposta?
+  options:
+    - label: Procura a frase pronta num banco de dados
+      feedback: Ele não guarda frases prontas para buscar. Ele gera na hora.
+    - label: Prevê o próximo pedaço de texto, um de cada vez
+      correct: true
+      feedback: Isso! Como o teclado do celular, só que com muito mais contexto.
+    - label: Pergunta para uma pessoa
+      feedback: Não há ninguém do outro lado. É previsão.
+concept:
+  text: "Isso é um LLM (Large Language Model): treinado com muito texto, ele prevê o próximo pedaço, um de cada
+    vez."
+  highlight: Ele produz o texto mais provável, e nem sempre o verdadeiro.
+realWorld:
+  prompt: Abra uma conversa e escreva "Hoje eu vou", depois toque 8 vezes na sugestão do meio do teclado.
+  detail: Que frase saiu? Não precisa enviar.
+  input:
+    type: choice
+    options:
+      - label: Fez sentido
+        feedback: Viu? Prever a próxima palavra já parece escrever.
+      - label: Virou uma maluquice
+        feedback: Pouco contexto dá nisso. O LLM olha para muito mais texto antes de prever.
+      - label: Entrou em repetição
+        feedback: Modelos também caem em repetição quando falta contexto.
+case:
+  headline: 100 milhões
+  title: O app que mais rápido chegou a 100 milhões
+  story: O ChatGPT foi lançado em 30 de novembro de 2022. Segundo uma análise do banco UBS, chegou a cerca de
+    100 milhões de usuários por mês em janeiro de 2023, dois meses depois. O TikTok tinha levado cerca de nove
+    meses.
+  source:
+    name: Reuters, ChatGPT sets record for fastest-growing user base (2023)
+    url: https://www.reuters.com/technology/chatgpt-sets-record-fastest-growing-user-base-analyst-note-2023-02-01/
+quiz:
+  question: Um LLM é uma boa escolha para isso?
+  items:
+    - statement: Resumir 200 comentários de clientes em temas.
+      answer: sim
+      why: É tarefa de linguagem.
+    - statement: Somar o caixa do mês.
+      answer: nao
+      why: Conta exata é trabalho de código ou planilha.
+    - statement: Transformar um áudio transcrito em lista de tarefas.
+      answer: sim
+      why: Extrair informação de texto é o forte dele.
+boss:
+  question: Explique o que é um LLM para alguém que não é da área.
+  mustMention:
+    - LLM
+    - token
+  rubric: Modelo treinado com muito texto que prevê o próximo token; faz várias tarefas de linguagem; pode errar
+    porque busca o provável, não o verdadeiro.
+  modelAnswer: Um LLM é um modelo de IA treinado com uma quantidade enorme de texto. Ele responde prevendo o
+    próximo pedaço, o token, um de cada vez, parecido com a sugestão do teclado, mas com muito mais contexto.
+    Com o mesmo modelo dá para resumir, traduzir ou classificar, só mudando a instrução. O cuidado é que ele
+    gera o texto mais provável, e não necessariamente o verdadeiro, então fatos precisam de conferência.

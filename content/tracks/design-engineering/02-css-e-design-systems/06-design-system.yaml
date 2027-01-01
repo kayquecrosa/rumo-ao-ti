@@ -1,0 +1,87 @@
+title: Por que o app do banco parece feito por uma pessoa só?
+minutes: 5
+term:
+  term: design system
+  aliases:
+    - sistema de design
+  definition: O conjunto de tokens, componentes, regras e documentação que um time usa para criar telas consistentes.
+  why: Sem ele, cada pessoa recria botões de um jeito, a experiência fica desigual e o time refaz o que já
+    existia.
+  when: Quando há várias telas ou pessoas trabalhando no mesmo produto. Comece pequeno, com o que se repete.
+  how:
+    - "Junte o que se repete: cores, textos, botões, campos."
+    - Transforme em tokens e componentes com todos os estados.
+    - Documente quando usar cada um e mantenha como um produto, com dono e versões.
+  example:
+    context: Rumo ao TI
+    story: A página /design-system mostra cores, textos e componentes com seus estados. Quando a tela do chefão
+      precisou de barras de nota, o componente ProgressBar já existia. Foi usar, sem desenhar de novo.
+  visual:
+    type: parts
+    steps:
+      - Tokens
+      - Componentes
+      - Regras de uso
+      - Documentação
+  source:
+    name: Nielsen Norman Group, Design Systems 101
+    url: https://www.nngroup.com/articles/design-systems-101/
+challenge:
+  type: choice
+  prompt: Num app, há 14 tipos de botão, cada um de um jeito. Qual é a melhor solução?
+  options:
+    - label: Escolher o mais bonito e avisar no grupo
+      feedback: Em um mês aparece o décimo quinto.
+    - label: Criar um botão oficial, com variações, regras e código pronto
+      correct: true
+      feedback: Isso! O caminho certo precisa ser também o mais fácil.
+    - label: Deixar assim, cada tela é única
+      feedback: A pessoa que usa precisa reaprender a cada tela.
+concept:
+  text: O conjunto de tokens, componentes, regras e documentação é o design system.
+  highlight: Biblioteca de componentes é só uma parte. O sistema inclui as regras e quem cuida delas.
+realWorld:
+  prompt: Abra três telas diferentes do app do seu banco.
+  detail: Os botões principais são iguais em cor, forma e posição?
+  input:
+    type: choice
+    options:
+      - label: Iguais em todas
+        feedback: Sinal de um design system funcionando.
+      - label: Quase iguais
+        feedback: Provavelmente times diferentes ou uma parte antiga do app.
+      - label: Bem diferentes
+        feedback: Repare como dá insegurança. Consistência gera confiança.
+case:
+  headline: Material Design
+  title: O Google juntou dezenas de produtos num visual
+  story: Em 2014, o Google apresentou o Material Design, um sistema com regras de cor, movimento e componentes
+    para web e Android. Aberto a qualquer pessoa, ele virou base de milhares de apps que nem são do Google e
+    popularizou a ideia de documentar o design em público.
+  source:
+    name: Google, Material Design (Google I/O 2014)
+    url: https://m3.material.io/
+quiz:
+  question: Isso faz parte de um design system?
+  items:
+    - statement: A regra de quando usar um botão vermelho.
+      answer: sim
+      why: Regras de uso fazem parte do sistema.
+    - statement: A foto da campanha de Natal.
+      answer: nao
+      why: É conteúdo de um momento só.
+    - statement: O código pronto do campo de texto, com o estado de erro.
+      answer: sim
+      why: Componentes com estados são o coração do sistema.
+boss:
+  question: O que é um design system e qual a diferença para uma biblioteca de componentes?
+  mustMention:
+    - design system
+    - component
+    - design token
+  rubric: "Design system inclui tokens, componentes, padrões, regras, documentação e governança; a biblioteca é
+    só a parte de componentes. Benefícios: consistência e velocidade."
+  modelAnswer: "Um design system é o conjunto que um time usa para criar telas consistentes: design tokens,
+    components, regras de uso, documentação e alguém que cuida disso. A biblioteca é só a parte dos
+    componentes prontos. A diferença está nas regras: o sistema diz quando usar cada peça e por quê. O ganho é
+    consistência para quem usa e velocidade para o time. Eu começaria pequeno, com o que mais se repete."

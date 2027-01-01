@@ -1,0 +1,91 @@
+title: Qual a diferença entre um chatbot e um agente?
+minutes: 5
+term:
+  term: AI agent
+  aliases:
+    - agente de IA
+  definition: "Um sistema em que o modelo decide os próximos passos: usa ferramentas, vê o resultado e continua
+    até cumprir o objetivo."
+  why: Algumas tarefas não têm caminho fixo. O agente escolhe o que fazer conforme o que encontra, como uma
+    pessoa faria.
+  when: Em tarefas com vários passos e caminho variável. Se o caminho é sempre igual, um fluxo fixo é mais
+    barato e previsível.
+  how:
+    - Dê um objetivo claro, ferramentas bem descritas e um critério de fim.
+    - "Coloque limites: número de passos, custo e ações permitidas."
+    - Registre cada passo para poder entender os erros.
+  example:
+    context: Pesquisa de fornecedores
+    story: '"Ache 3 estúdios em Santos com preço até 300 por hora." O agente busca, abre sites, descarta os caros,
+      busca de novo e monta uma tabela. Num fluxo fixo, um site diferente do esperado pararia tudo.'
+  visual:
+    type: flow
+    steps:
+      - Objetivo
+      - Decide
+      - Usa ferramenta
+      - Vê o resultado
+      - Repete até terminar
+  source:
+    name: Anthropic, Building effective agents (2024)
+    url: https://www.anthropic.com/engineering/building-effective-agents
+challenge:
+  type: choice
+  prompt: Toda nota fiscal que chega por email deve ir para uma pasta. Sempre igual. O que você usa?
+  options:
+    - label: Um agente de IA que decide o que fazer
+      feedback: Caro e imprevisível para um caminho que nunca muda.
+    - label: Um fluxo fixo, com regras
+      correct: true
+      feedback: Isso! Caminho conhecido pede automação simples.
+    - label: Uma pessoa, todo dia
+      feedback: Funciona, mas é justamente o trabalho chato que dá para automatizar.
+concept:
+  text: "Um AI agent recebe um objetivo e decide os próprios passos: usa ferramentas, olha o resultado e continua."
+  highlight: Agente não é sempre melhor. Se o caminho é fixo, prefira o fluxo simples.
+realWorld:
+  prompt: "Pense numa tarefa sua: responder orçamento, editar, publicar, cobrar."
+  detail: O caminho é sempre igual ou depende do que aparece?
+  input:
+    type: choice
+    options:
+      - label: Sempre igual
+        feedback: Automação com regras resolve. Bom candidato para o n8n.
+      - label: Depende muito
+        feedback: Pode ser caso de agente, com você aprovando no final.
+      - label: Uma mistura
+        feedback: "O mais comum: fluxo fixo com um passo de IA no meio."
+case:
+  headline: 2,3 milhões de conversas
+  title: A Klarna trocou gente por IA e voltou atrás
+  story: Em 2024, a fintech Klarna disse que seu assistente de IA fez 2,3 milhões de conversas no primeiro mês,
+    o trabalho de 700 atendentes. Em 2025, o presidente admitiu que a qualidade tinha caído e voltou a
+    contratar pessoas, para que o cliente sempre pudesse falar com alguém.
+  source:
+    name: Entrepreneur, Klarna CEO reverses course by hiring more humans (2025)
+    url: https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396
+quiz:
+  question: Isso é um AI agent?
+  items:
+    - statement: Um sistema que pesquisa, compara e tenta outro caminho quando falha.
+      answer: sim
+      why: Ele decide os passos conforme o resultado.
+    - statement: 'Um menu: "digite 1 para vendas".'
+      answer: nao
+      why: Caminho fixo, sem decisão de modelo.
+    - statement: Um botão que traduz um texto.
+      answer: nao
+      why: Uma chamada só, sem vários passos.
+boss:
+  question: Qual é a diferença entre um AI agent e um workflow fixo, e como você escolhe?
+  mustMention:
+    - AI agent
+    - tool use
+    - workflow
+  rubric: Agente decide os passos num ciclo com ferramentas; workflow segue caminho definido; escolher workflow
+    quando previsível, agente quando variável; limites e supervisão.
+  modelAnswer: "Num workflow, eu defino o caminho, e ele é sempre igual. Num AI agent, o modelo recebe um
+    objetivo e decide os passos: faz tool use, vê o resultado e continua até terminar. Eu escolho o workflow
+    quando o caminho é conhecido, porque é mais barato, rápido e previsível. Uso agente quando o caminho muda
+    conforme o que aparece, como numa pesquisa. E coloco limites de passos, custo e ações, com aprovação
+    humana no que é sério."

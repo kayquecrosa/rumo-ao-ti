@@ -1,0 +1,90 @@
+title: Como o Spotify sabe que duas músicas combinam?
+minutes: 5
+term:
+  term: embedding
+  aliases:
+    - vetor
+    - busca semântica
+  definition: Uma lista de números que representa o significado de um texto, imagem ou som. Coisas parecidas
+    ficam com números próximos.
+  why: 'Buscar por palavra exata falha: "cancelar" não encontra "quero encerrar minha conta". Com números de
+    significado, os dois ficam perto.'
+  when: Em busca por significado, recomendação, agrupar textos parecidos e na parte de busca do RAG.
+  how:
+    - Passe cada texto por um modelo de embedding e guarde os números.
+    - Transforme a pergunta em números com o mesmo modelo.
+    - Compare a distância e traga os mais próximos.
+  example:
+    context: Central de ajuda
+    story: O cliente escreveu "meu dinheiro não caiu". A busca comum não achou nada, porque o artigo se chamava
+      "Prazo de compensação do Pix". Com embeddings, esse artigo apareceu em primeiro.
+  visual:
+    type: flow
+    steps:
+      - Texto
+      - Lista de números
+      - Compara distância
+      - Mais parecidos
+  source:
+    name: Mikolov e outros, Google, Efficient Estimation of Word Representations (word2vec, 2013)
+    url: https://arxiv.org/abs/1301.3781
+challenge:
+  type: choice
+  prompt: O cliente busca "quero encerrar minha conta". O artigo se chama "Como cancelar". Como encontrar?
+  options:
+    - label: Procurando a palavra exata
+      feedback: Nenhuma palavra importante é igual. A busca volta vazia.
+    - label: Comparando o significado das duas frases
+      correct: true
+      feedback: Isso! As palavras mudam, e o sentido fica perto.
+    - label: Pedindo para ele escrever melhor
+      feedback: O problema é da busca, não da pessoa.
+concept:
+  text: "Para comparar significado, cada texto vira uma lista de números: o embedding. Sentidos parecidos,
+    números próximos."
+  highlight: 'É como um mapa: "cachorro" fica perto de "filhote" e longe de "boleto".'
+realWorld:
+  prompt: No app de fotos do celular, busque "praia", "cachorro" ou "comida".
+  detail: Você tinha escrito essas palavras em alguma foto?
+  input:
+    type: choice
+    options:
+      - label: Não, e achou mesmo assim
+        feedback: O app comparou o significado da imagem com o da palavra.
+      - label: Não achou nada
+        feedback: Talvez não tenha fotos assim. Tente "documento" ou "céu".
+      - label: Achou algumas erradas
+        feedback: Perto não é igual. Embedding mede parecença, não certeza.
+case:
+  headline: Rei e rainha
+  title: A conta com palavras que surpreendeu todo mundo
+  story: 'Em 2013, um time do Google transformou palavras em números com o word2vec. Ao fazer a conta "rei menos
+    homem mais mulher", o resultado mais próximo era "rainha". O modelo nunca recebeu essa regra: ela apareceu
+    de tanto ler texto.'
+  source:
+    name: Mikolov e outros, Linguistic Regularities in Continuous Space Word Representations (2013)
+    url: https://aclanthology.org/N13-1090/
+quiz:
+  question: Embeddings ajudam nisso?
+  items:
+    - statement: Achar perguntas repetidas escritas de jeitos diferentes.
+      answer: sim
+      why: O significado fica próximo.
+    - statement: Achar o pedido de número 48213.
+      answer: nao
+      why: Código exato pede busca exata.
+    - statement: Sugerir vídeos parecidos com o que a pessoa viu.
+      answer: sim
+      why: Recomendação é comparar proximidade.
+boss:
+  question: O que é um embedding e quando a busca por significado é melhor que a busca por palavra?
+  mustMention:
+    - embedding
+    - semantic search
+  rubric: Lista de números que representa significado; textos parecidos ficam próximos; melhor quando as
+    palavras variam; busca exata para códigos; pode combinar as duas.
+  modelAnswer: 'Um embedding é uma lista de números que representa o significado de um texto. Textos com sentido
+    parecido ficam com números próximos, então dá para fazer semantic search. Ela é melhor quando a pessoa usa
+    palavras diferentes das do conteúdo: "meu dinheiro não caiu" encontra "prazo de compensação do Pix". Para
+    um código exato, como o número de um pedido, a busca por palavra é melhor. Na prática, muitos produtos
+    combinam as duas.'

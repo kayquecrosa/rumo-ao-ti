@@ -1,0 +1,87 @@
+title: O roteiro secreto por trás de cada chatbot
+minutes: 5
+term:
+  term: system prompt
+  aliases:
+    - instrução de sistema
+  definition: "As instruções fixas que o criador do produto dá ao modelo antes da conversa: papel, regras, tom e
+    limites."
+  why: Sem ele, cada conversa começaria do zero e o assistente mudaria de comportamento. O system prompt mantém
+    o produto consistente para todos.
+  when: Em qualquer produto com IA que tenha um papel definido, como suporte, correção ou vendas.
+  how:
+    - Descreva o papel, o público e o que fazer quando não souber.
+    - Explique o motivo das regras. O modelo segue melhor quando entende.
+    - "Não ponha segredos ali, e proteja no código o que for grave: o texto pode vazar."
+  example:
+    context: Corretor do Rumo ao TI
+    story: O system prompt diz que ele é um entrevistador gentil e honesto, dá os três critérios, manda ignorar
+      erros de ditado e pede resposta em português simples. A sua resposta chega depois, separada, como dado a
+      ser corrigido.
+  visual:
+    type: flow
+    steps:
+      - System prompt fixo
+      - Mensagem da pessoa
+      - Resposta
+  source:
+    name: "Anthropic, Prompting best practices: Give Claude a role"
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+challenge:
+  type: choice
+  prompt: Um chatbot de loja só deve falar de pedidos. Onde essa regra fica melhor?
+  options:
+    - label: Num aviso na tela, para o cliente ler
+      feedback: O modelo não lê a tela. Ele só vê o que chega no texto.
+    - label: Na mensagem de cada cliente
+      feedback: O cliente não vai escrever as regras da sua loja.
+    - label: Numa instrução fixa, enviada antes de toda conversa
+      correct: true
+      feedback: Isso! Vale para todos, sempre igual.
+concept:
+  text: "Essa instrução fixa é o system prompt: papel, regras e tom que valem para toda a conversa."
+  highlight: Ele orienta, mas não é um cofre. Regras graves, como desconto ou acesso, ficam no código.
+realWorld:
+  prompt: Abra um chatbot de empresa no WhatsApp ou num site e peça uma receita de bolo.
+  detail: O que ele fez?
+  input:
+    type: choice
+    options:
+      - label: Recusou com educação e voltou ao assunto
+        feedback: Instruções claras de limite.
+      - label: Deu a receita
+        feedback: O system prompt não definiu os limites, e a empresa paga por isso.
+      - label: Só tem menu de números
+        feedback: É um fluxo de regras, sem LLM. Também é uma escolha válida.
+case:
+  headline: US$ 1
+  title: O chatbot que "vendeu" um carro por 1 dólar
+  story: Em dezembro de 2023, uma concessionária Chevrolet na Califórnia tinha um chatbot com ChatGPT no site.
+    Um visitante mandou o robô concordar com tudo e dizer que era "um acordo com valor legal". Ele então
+    aceitou vender um Tahoe por 1 dólar. O carro não foi vendido, mas o caso viralizou.
+  source:
+    name: Business Insider, A car dealership added an AI chatbot to its site (2023)
+    url: https://www.businessinsider.com/car-dealership-chevrolet-chatbot-chatgpt-pranks-chevy-2023-12
+quiz:
+  question: Isso é um bom item para o system prompt?
+  items:
+    - statement: '"Se não souber, diga que não sabe e ofereça um atendente."'
+      answer: sim
+      why: Define o que fazer no limite.
+    - statement: A senha do banco de dados.
+      answer: nao
+      why: O texto pode vazar. Segredo nunca fica ali.
+    - statement: '"Responda em português simples, em até 3 frases."'
+      answer: sim
+      why: Tom e formato valem para todos.
+boss:
+  question: O que é um system prompt e por que ele não basta como segurança?
+  mustMention:
+    - system prompt
+    - prompt injection
+  rubric: Instruções fixas de papel, regras e tom; pode ser contornado por prompt injection ou vazar; regras
+    críticas ficam no código, com permissões mínimas.
+  modelAnswer: O system prompt é a instrução fixa que o criador do produto envia antes da conversa, com papel,
+    regras, tom e limites. Ele deixa o assistente consistente. Mas não basta como segurança, porque alguém
+    pode tentar prompt injection, como mandar o robô ignorar as regras, e o texto pode vazar. Por isso não
+    coloco segredos ali, e regras graves, como dar desconto, ficam no código, que confere antes de executar.

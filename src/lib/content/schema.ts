@@ -24,6 +24,17 @@ export const moduleSchema = z.object({
   description: text,
 });
 
+/** A simple drawing described as data, so a new mission needs no new code. */
+const side = z.object({ title: text.max(32), items: z.array(text.max(44)).min(1).max(3) });
+export const visualSchema = z.discriminatedUnion("type", [
+  /** Steps in a sequence. */
+  z.object({ type: z.literal("flow"), steps: z.array(text.max(36)).min(2).max(5) }),
+  /** Parts of a whole, in no special order. */
+  z.object({ type: z.literal("parts"), steps: z.array(text.max(36)).min(2).max(5) }),
+  /** Two ideas side by side. */
+  z.object({ type: z.literal("compare"), left: side, right: side }),
+]);
+
 export const termSchema = z.object({
   /** The term as used in interviews, in English. */
   term: text,
@@ -45,6 +56,8 @@ export const termSchema = z.object({
   }),
   /** Optional drawing for visual concepts. */
   diagram: z.enum(DIAGRAM_IDS).optional(),
+  /** Or a simple drawing made from data. */
+  visual: visualSchema.optional(),
   /** Where the concept comes from, to quote in an interview. */
   source: z.object({
     name: text,
@@ -153,4 +166,5 @@ export type TrackMeta = z.infer<typeof trackSchema>;
 export type ModuleMeta = z.infer<typeof moduleSchema>;
 export type MissionMeta = z.infer<typeof missionSchema>;
 export type Challenge = z.infer<typeof challengeSchema>;
+export type Visual = z.infer<typeof visualSchema>;
 export type Term = z.infer<typeof termSchema>;

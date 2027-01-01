@@ -1,0 +1,90 @@
+title: "Rápido, barato e bom: dá para ter os três?"
+minutes: 5
+term:
+  term: trade-off
+  aliases:
+    - escolha com perda
+    - compensação
+  definition: Uma escolha em que, para ganhar uma coisa, você abre mão de outra, sabendo disso.
+  why: Nenhuma solução é perfeita. Dizer o que você abriu mão, e por quê, mostra que foi decisão e não acaso.
+  when: "Sempre que houver mais de um caminho bom: prazo contra qualidade, simplicidade contra recursos,
+    segurança contra rapidez."
+  how:
+    - Liste as opções e o que cada uma ganha e perde.
+    - Escolha o critério mais importante para este usuário e este momento.
+    - Registre a decisão, o motivo e o que faria você mudar de ideia.
+  example:
+    context: Este site
+    story: 'O Rumo ao TI "dorme" quando ninguém usa. Ganho: custo baixo. Perda: a primeira abertura demora alguns
+      segundos. Para um app pessoal, usado uma hora por dia, a troca vale a pena. Para uma loja, não valeria.'
+  visual:
+    type: compare
+    left:
+      title: Site que dorme
+      items:
+        - Custa menos
+        - Abre mais devagar
+    right:
+      title: Site sempre ligado
+      items:
+        - Abre rápido
+        - Custa mais
+  source:
+    name: Architecture Decision Records (ADR), prática de registrar decisões
+    url: https://adr.github.io/
+challenge:
+  type: choice
+  prompt: O app pode ter senha a cada abertura (mais seguro) ou só uma vez (mais rápido). O que você responde?
+  options:
+    - label: Sempre a opção mais segura
+      feedback: Num jogo de palavras isso só afastaria as pessoas.
+    - label: "Depende: num banco escolho segurança, num app de receitas escolho rapidez"
+      correct: true
+      feedback: Isso! Você ligou a escolha ao contexto e sabe o que perde.
+    - label: Sempre a mais rápida
+      feedback: Num banco isso seria perigoso.
+concept:
+  text: "Essa escolha consciente é um trade-off: ganhar uma coisa abrindo mão de outra, sabendo o motivo."
+  highlight: Numa entrevista, "escolhi X, perdi Y, porque Z" vale mais do que "X é melhor".
+realWorld:
+  prompt: "Pense na última vez que um cliente pediu tudo: rápido, barato e perfeito."
+  detail: Do que você abriu mão?
+  input:
+    type: choice
+    options:
+      - label: Do prazo
+        feedback: Trocou tempo por qualidade. Diga isso ao cliente no começo.
+      - label: Do preço
+        feedback: Trocou dinheiro por relacionamento. Vale se for de propósito.
+      - label: De parte do trabalho
+        feedback: Escopo menor costuma ser a troca mais saudável.
+case:
+  headline: Sem teclado
+  title: O iPhone abriu mão do que todos queriam
+  story: Em 2007, os celulares inteligentes tinham teclado físico, e digitar neles era mais fácil. A Apple abriu
+    mão disso para ter uma tela maior, em que cada app mostra os próprios botões. Muitos especialistas
+    criticaram a troca, que depois virou o padrão do mercado.
+  source:
+    name: Apresentação do iPhone por Steve Jobs, Macworld (janeiro de 2007)
+quiz:
+  question: Essa frase mostra um trade-off?
+  items:
+    - statement: "Tiramos o cadastro: vendemos mais, mas sabemos menos sobre o cliente."
+      answer: sim
+      why: Tem ganho e perda claros.
+    - statement: Usamos a melhor tecnologia do mercado.
+      answer: nao
+      why: Não diz o que se perdeu nem por quê.
+    - statement: Lançamos sem modo escuro para cumprir a data.
+      answer: sim
+      why: Trocou recurso por prazo.
+boss:
+  question: Conte uma decisão de projeto em que você precisou fazer um trade-off.
+  mustMention:
+    - trade-off
+  rubric: Apresenta uma decisão real com pelo menos duas opções, diz o que ganhou, o que perdeu e o critério que
+    levou à escolha.
+  modelAnswer: "Na minha plataforma de estudos, o servidor desliga quando ninguém está usando. O trade-off é
+    claro: pago bem menos, mas a primeira abertura demora alguns segundos. Escolhi assim porque é um app
+    pessoal, usado menos de uma hora por dia, e o custo pesava mais do que a espera. Numa loja online eu faria
+    o contrário, porque cada segundo de espera pode perder uma venda."

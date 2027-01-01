@@ -1,0 +1,87 @@
+title: Dez minutos no telefone e um cassino inteiro parado
+minutes: 5
+term:
+  term: social engineering
+  aliases:
+    - engenharia social
+  definition: Manipular pessoas para que elas entreguem acesso ou quebrem uma regra, usando confiança, medo,
+    pressa ou autoridade.
+  why: Não adianta o melhor cadeado se alguém abre a porta por gentileza. O atacante explora a vontade de ajudar.
+  when: Pense nisso ao desenhar processos de suporte, recuperação de conta e pagamento.
+  how:
+    - Crie uma verificação que não dependa da simpatia nem da pressa de quem pede.
+    - Confirme pedidos sensíveis por um segundo canal, já conhecido.
+    - Treine sem humilhar e facilite avisar quando algo parece estranho.
+  example:
+    context: Suporte da loja
+    story: '"Sou o dono, perdi o celular, preciso da senha agora!" A atendente segue a regra: liga para o número
+      cadastrado. O dono verdadeiro atende e não sabe de nada. A regra protegeu mais do que a intuição.'
+  visual:
+    type: flow
+    steps:
+      - Pesquisa a vítima
+      - Ganha confiança
+      - Cria pressa
+      - Consegue o acesso
+  source:
+    name: CISA, Avoiding Social Engineering and Phishing Attacks
+    url: https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks
+challenge:
+  type: choice
+  prompt: Alguém liga dizendo ser do suporte e pede o código que chegou no seu celular. O que você faz?
+  options:
+    - label: "Passo o código: a pessoa sabia meu nome e CPF"
+      feedback: Esses dados vazam o tempo todo. Não provam nada.
+    - label: Desligo e ligo para o número oficial da empresa
+      correct: true
+      feedback: Isso! Você escolhe o canal, não quem ligou.
+    - label: Peço para ela provar que trabalha lá
+      feedback: Ela terá uma resposta pronta. É o trabalho dela.
+concept:
+  text: "Isso é social engineering: invadir pela pessoa, e não pela máquina. Phishing é o tipo feito por mensagem."
+  highlight: "Quem ataca usa quatro botões: pressa, medo, autoridade e vontade de ajudar."
+realWorld:
+  prompt: Veja seu perfil público no Instagram como se você fosse um golpista.
+  detail: O que daria para usar contra você?
+  input:
+    type: choice
+    options:
+      - label: Nomes de família e pet
+        feedback: Muita gente usa isso em senha e pergunta de segurança.
+      - label: Clientes e lugares onde trabalho
+        feedback: Dá para fingir ser um cliente seu com facilidade.
+      - label: Quase nada
+        feedback: Ótimo. Quanto menos detalhes, mais difícil parecer íntimo.
+case:
+  headline: US$ 100 milhões
+  title: A MGM parou por causa de uma ligação
+  story: Em setembro de 2023, os hotéis e cassinos da MGM em Las Vegas ficaram dias com máquinas e chaves de
+    quarto falhando. Segundo os próprios invasores e a imprensa, tudo começou com alguém fingindo ser um
+    funcionário no telefone do suporte. A empresa calculou um impacto de 100 milhões de dólares.
+  source:
+    name: Reuters, MGM expects $100 million hit from hack (2023)
+    url: https://www.reuters.com/business/mgm-expects-cybersecurity-issue-negatively-impact-third-quarter-earnings-2023-10-05/
+quiz:
+  question: Isso é social engineering?
+  items:
+    - statement: Alguém de uniforme pede para você segurar a porta do escritório.
+      answer: sim
+      why: Usa a sua educação para entrar.
+    - statement: Um programa testa milhões de senhas por minuto.
+      answer: nao
+      why: É ataque técnico, força bruta.
+    - statement: '"Sou do RH, preciso da sua senha para liberar o bônus."'
+      answer: sim
+      why: Autoridade e recompensa.
+boss:
+  question: Como você protegeria o suporte de uma empresa contra social engineering?
+  mustMention:
+    - social engineering
+    - MFA
+  rubric: Processo de verificação independente, retorno para canal conhecido, menor privilégio do suporte,
+    treinamento sem culpa, registro; MFA resistente.
+  modelAnswer: O social engineering explora pessoas, então eu protejo o processo, e não só a tecnologia. O
+    suporte nunca troca senha ou MFA com base em dados que vazam, como CPF. Ele retorna a ligação para o
+    número cadastrado ou exige aprovação do gestor. Pressa não pula etapa. O atendente também tem acesso
+    limitado, para um erro não abrir tudo. E treino a equipe com exemplos reais, sem humilhar, para que ela
+    avise rápido quando desconfiar.

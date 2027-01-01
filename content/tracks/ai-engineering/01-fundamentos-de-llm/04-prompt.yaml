@@ -1,0 +1,86 @@
+title: Cinco palavras que quadruplicaram os acertos
+minutes: 5
+term:
+  term: prompt
+  aliases:
+    - prompt engineering
+    - instrução
+  definition: O texto que você envia ao modelo com a tarefa, o contexto e o formato da resposta que espera.
+  why: O modelo não adivinha o que você quer. Um pedido vago recebe a resposta mais comum, e não a mais útil.
+  when: "Em todo uso de IA. Num produto, o prompt é parte do código: tem versão e teste."
+  how:
+    - Diga a tarefa, para quem é e o contexto que só você sabe.
+    - Mostre o formato que quer e, se puder, um ou dois exemplos.
+    - Teste com casos reais, veja onde erra e ajuste uma coisa por vez.
+  example:
+    context: Legenda de vídeo
+    story: 'Vago: "faça uma legenda". Melhor: "Legenda para Instagram de uma clínica infantil, até 2 frases, tom
+      calmo, sem emoji, terminando com convite para agendar". A segunda sai quase pronta.'
+  visual:
+    type: parts
+    steps:
+      - Tarefa
+      - Contexto
+      - Formato
+      - Exemplo
+  source:
+    name: Anthropic, Prompt engineering overview
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+challenge:
+  type: choice
+  prompt: Qual pedido vai te dar a melhor legenda?
+  options:
+    - label: Faz uma legenda top
+      feedback: Top para quem, onde e sobre o quê? A IA vai chutar.
+    - label: Legenda de Instagram para clínica infantil, 2 frases, tom calmo, com convite para agendar
+      correct: true
+      feedback: Isso! Tarefa, público, formato e tom.
+    - label: Você é o melhor redator do mundo!
+      feedback: Elogio não informa nada sobre a tarefa.
+concept:
+  text: Esse texto é o prompt. Um bom prompt tem tarefa, contexto, formato e, se possível, um exemplo.
+  highlight: Escreva como se fosse para alguém ótimo que começou hoje e não conhece seu cliente.
+realWorld:
+  prompt: "Abra uma IA que você usa e peça a mesma coisa duas vezes: vago e detalhado."
+  detail: Qual foi a diferença?
+  input:
+    type: choice
+    options:
+      - label: Enorme
+        feedback: Esse é o efeito do contexto. Guarde o prompt bom para reutilizar.
+      - label: Pequena
+        feedback: A tarefa já era simples, ou o detalhe não mudou o essencial.
+      - label: Vou testar depois
+        feedback: Teste com algo real do trabalho, tipo uma mensagem para cliente.
+case:
+  headline: 17,7% para 78,7%
+  title: A frase que fez a IA acertar contas
+  story: "Em 2022, pesquisadores acrescentaram uma frase ao fim das perguntas: \"Let's think step by step\"
+    (vamos pensar passo a passo). Num teste de problemas de matemática, os acertos foram de 17,7% para 78,7%.
+    Modelos atuais já raciocinam sozinhos, mas a lição ficou: a instrução muda o resultado."
+  source:
+    name: Kojima e outros, Large Language Models are Zero-Shot Reasoners (2022)
+    url: https://arxiv.org/abs/2205.11916
+quiz:
+  question: Isso melhora um prompt?
+  items:
+    - statement: Colar um exemplo do resultado que você quer.
+      answer: sim
+      why: Exemplo ensina o formato melhor que adjetivo.
+    - statement: Escrever tudo em maiúsculas para dar ênfase.
+      answer: nao
+      why: Não acrescenta informação.
+    - statement: Dizer para quem é o texto.
+      answer: sim
+      why: O público muda tom, palavras e tamanho.
+boss:
+  question: Como você escreve um bom prompt para uma função de um produto?
+  mustMention:
+    - prompt
+    - LLM
+  rubric: Tarefa clara, contexto, formato, exemplos; testar com casos reais e versionar; iterar com medição.
+  modelAnswer: 'Eu trato o prompt como parte do código. Escrevo a tarefa, o contexto que o LLM não tem como
+    saber, o formato da resposta e um ou dois exemplos. Depois testo com casos reais, inclusive os difíceis, e
+    mudo uma coisa por vez para saber o que ajudou. Guardo as versões, porque uma troca pequena pode melhorar
+    um caso e estragar outro. E evito enfeite: contexto útil vale mais do que "você é o melhor especialista do
+    mundo".'

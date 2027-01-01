@@ -1,0 +1,95 @@
+title: Por que você não lê nada no celular ao sol?
+minutes: 5
+term:
+  term: contrast ratio
+  aliases:
+    - contraste
+  definition: Um número que compara o brilho do texto com o do fundo. Vai de 1:1 (iguais) a 21:1 (preto no branco).
+  why: Texto cinza claro parece elegante no monitor do designer e some no sol ou para quem enxerga pouco. O
+    número tira a discussão do gosto.
+  when: Ao escolher cores de texto, ícones e bordas de campos, no claro e no escuro.
+  how:
+    - Para texto comum, garanta pelo menos 4.5:1.
+    - Para texto grande, ícones e bordas de campos, pelo menos 3:1.
+    - Meça com uma ferramenta, em cada tema, e não confie no olho.
+  example:
+    context: Este site
+    story: "O laranja do Rumo ao TI muda entre os temas: mais escuro no claro, mais aberto no escuro. O mesmo
+      laranja nos dois não passaria no AA. Um script confere todos os pares de cor antes de publicar."
+  visual:
+    type: compare
+    left:
+      title: Cinza claro no branco
+      items:
+        - 2:1
+        - Some no sol
+    right:
+      title: Cinza escuro no branco
+      items:
+        - 7:1
+        - Lê em qualquer lugar
+  source:
+    name: W3C, Understanding WCAG 1.4.3 Contrast (Minimum)
+    url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+challenge:
+  type: tap
+  prompt: Toque na parte desta tela que quase ninguém vai conseguir ler.
+  screen:
+    - kind: title
+      label: Finalizar pedido
+    - kind: text
+      label: "Total: R$ 58,90"
+    - kind: button-muted
+      label: "Cinza claro no cinza: aceito os termos"
+      correct: true
+    - kind: button
+      label: Pagar agora
+  success: Isso! Texto claro sobre fundo claro some para muita gente, ainda mais no sol.
+  hint: Procure onde a cor do texto está quase igual à cor do fundo.
+concept:
+  text: "Essa diferença se mede: é o contrast ratio. Para texto comum, o mínimo das WCAG AA é 4.5:1."
+  highlight: Texto grande pode ter 3:1. Preto no branco chega a 21:1.
+realWorld:
+  prompt: Coloque o brilho da tela no mínimo e abra três apps que você usa.
+  detail: Em qual deles algum texto some primeiro?
+  input:
+    type: choice
+    options:
+      - label: Algum texto cinza de ajuda sumiu
+        feedback: "É o caso clássico: informação útil escondida em cinza claro."
+      - label: Um botão desativado
+        feedback: Permitido pelas regras, mas ainda confunde muita gente.
+      - label: Nenhum sumiu
+        feedback: Ótimo contraste. Repare nas cores que eles usam.
+case:
+  headline: 79,1%
+  title: O erro mais comum da internet
+  story: "Na análise de 2025 da WebAIM, 79,1% das páginas iniciais de 1 milhão de sites tinham texto com
+    contraste abaixo do mínimo. É a falha mais comum de todas, ano após ano, e uma das mais fáceis de
+    corrigir: basta trocar um tom."
+  source:
+    name: WebAIM, The WebAIM Million 2025
+    url: https://webaim.org/projects/million/2025
+quiz:
+  question: Isso passa no nível AA?
+  items:
+    - statement: Texto comum com contraste de 7:1.
+      answer: sim
+      why: O mínimo é 4.5:1.
+    - statement: Texto comum com contraste de 3:1.
+      answer: nao
+      why: 3:1 só vale para texto grande.
+    - statement: Ícone importante com contraste de 3:1.
+      answer: sim
+      why: Para ícones e bordas, o mínimo é 3:1.
+boss:
+  question: Como você garante que as cores de uma interface são legíveis para todos?
+  mustMention:
+    - contrast ratio
+    - WCAG
+  rubric: Mede contrast ratio, cita 4.5:1 para texto comum e 3:1 para texto grande/ícones no AA, confere claro e
+    escuro, usa ferramenta e não depende só da cor.
+  modelAnswer: "Eu meço o contrast ratio em vez de confiar no olho. Pelas WCAG no nível AA, texto comum precisa
+    de pelo menos 4.5:1, e texto grande e ícones, de 3:1. Confiro cada par de cor no tema claro e no escuro,
+    de preferência com um teste automático. Também não uso só a cor para passar informação: um erro ganha
+    ícone e texto, porque há pessoas que não distinguem vermelho de verde."

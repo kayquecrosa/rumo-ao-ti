@@ -1,0 +1,86 @@
+title: Centralizar uma caixa já foi um drama
+minutes: 5
+term:
+  term: flexbox
+  aliases:
+    - CSS flexbox
+  definition: Um modo de layout do CSS que organiza itens em uma direção, linha ou coluna, e distribui o espaço
+    entre eles.
+  why: "Antes, alinhar itens exigia truques frágeis com float e margem. O flexbox foi feito para isso: alinhar,
+    espaçar e esticar."
+  when: "Quando os itens seguem uma direção: barra de menu, linha de botões, ícone ao lado do texto."
+  how:
+    - "Ponha display: flex no elemento pai."
+    - Use justify-content para o eixo principal e align-items para o outro.
+    - Use gap para o espaço entre os itens, em vez de margens soltas.
+  example:
+    context: Topo de um app
+    story: "Logo à esquerda, menu à direita, tudo alinhado no meio. Com display: flex, justify-content:
+      space-between e align-items: center, são três linhas. Antes, eram dezenas, e quebrava no celular."
+  visual:
+    type: flow
+    steps:
+      - Pai com flex
+      - Itens em linha
+      - Espaço com gap
+  source:
+    name: MDN Web Docs, Basic concepts of flexbox
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox
+challenge:
+  type: choice
+  prompt: Você quer ícone e texto lado a lado, alinhados no meio. Pense em linha ou em tabela?
+  options:
+    - label: Em tabela, com linhas e colunas
+      feedback: Duas direções é demais para dois itens numa linha.
+    - label: "Em linha: são itens numa direção só"
+      correct: true
+      feedback: Isso! Uma direção só é o trabalho do flexbox.
+    - label: Posiciono cada um com pixels na mão
+      feedback: Funciona até o texto mudar de tamanho. Aí quebra.
+concept:
+  text: O flexbox organiza itens em uma direção só, linha ou coluna, e reparte o espaço entre eles.
+  highlight: "Uma direção: flexbox. Linhas e colunas ao mesmo tempo: grid."
+realWorld:
+  prompt: Abra o WhatsApp e olhe uma linha da lista de conversas.
+  detail: Foto, nome, hora. Quantos itens estão lado a lado?
+  input:
+    type: choice
+    options:
+      - label: 2 ou 3
+        feedback: "Isso! Uma linha flex: foto fixa, texto que estica, hora no fim."
+      - label: 4 ou mais
+        feedback: "Repare que alguns estão empilhados: é uma coluna flex dentro da linha."
+      - label: Não reparei
+        feedback: Olhe de novo. Depois de ver flexbox, você vê em todo lugar.
+case:
+  headline: Bootstrap 4
+  title: O kit mais usado da web trocou de base
+  story: O Bootstrap, um dos kits de interface mais usados do mundo, montava suas colunas com float, um recurso
+    criado para texto em volta de imagens. Em janeiro de 2018, a versão 4 trocou tudo para flexbox. Alinhar na
+    vertical, antes um truque, virou uma classe.
+  source:
+    name: Blog oficial do Bootstrap, Bootstrap 4 (2018)
+    url: https://blog.getbootstrap.com/2018/01/18/bootstrap-4/
+quiz:
+  question: Flexbox é uma boa escolha aqui?
+  items:
+    - statement: Uma barra com logo de um lado e menu do outro.
+      answer: sim
+      why: São itens numa linha só.
+    - statement: Uma galeria com linhas e colunas alinhadas.
+      answer: nao
+      why: Duas direções pedem grid.
+    - statement: Um botão com ícone e texto.
+      answer: sim
+      why: Dois itens lado a lado, alinhados.
+boss:
+  question: Quando você usa flexbox e quando usa grid?
+  mustMention:
+    - flexbox
+    - grid
+  rubric: Flexbox para uma dimensão (linha ou coluna), grid para duas (linhas e colunas). Dá exemplos e menciona
+    combinar os dois.
+  modelAnswer: "Eu uso flexbox quando os itens seguem uma direção só, como uma barra de menu, uma linha de
+    botões ou um ícone ao lado do texto. Ele alinha e reparte o espaço com justify-content, align-items e gap.
+    Uso grid quando preciso controlar linhas e colunas juntas, como numa galeria ou num painel. Na prática
+    combino: grid para a estrutura da página e flexbox dentro de cada cartão."

@@ -1,0 +1,88 @@
+title: A nova marca que durou uma semana
+minutes: 5
+term:
+  term: stakeholder
+  aliases:
+    - parte interessada
+  definition: "Qualquer pessoa ou grupo que afeta o projeto ou é afetado por ele: clientes, chefes,
+    desenvolvedores, suporte, jurídico."
+  why: Um projeto bom pode morrer porque alguém importante só foi ouvido no fim. Conhecer essas pessoas cedo
+    evita surpresa e retrabalho.
+  when: No começo, para descobrir quem são e o que esperam, e em cada decisão grande.
+  how:
+    - Liste quem decide, quem usa, quem constrói e quem dá suporte.
+    - Pergunte a cada um o que seria sucesso e o que preocupa.
+    - Combine como e quando cada um será informado, usando a língua dele.
+  example:
+    context: App de clínica
+    story: O designer falou com o dono e com os pacientes, mas esqueceu a recepção. No lançamento, a agenda nova
+      não mostrava encaixes, e a recepção voltou para o papel. Uma conversa de 20 minutos no início teria
+      mostrado isso.
+  visual:
+    type: parts
+    steps:
+      - Quem decide
+      - Quem usa
+      - Quem constrói
+      - Quem dá suporte
+  source:
+    name: Nielsen Norman Group, Stakeholder Interviews 101
+    url: https://www.nngroup.com/articles/stakeholder-interviews/
+challenge:
+  type: choice
+  prompt: Você vai redesenhar o app de uma clínica. Com quem conversa antes de começar?
+  options:
+    - label: Só com o dono, porque ele paga
+      feedback: Ele decide, mas não atende pacientes nem usa o app o dia todo.
+    - label: Só com os pacientes, porque são os usuários
+      feedback: Essenciais, mas a recepção também usa e pode travar tudo.
+    - label: Com o dono, pacientes, recepção e quem vai programar
+      correct: true
+      feedback: Isso! Cada um conhece um pedaço do problema.
+concept:
+  text: "Todas essas pessoas são stakeholders: quem afeta o projeto ou é afetado por ele."
+  highlight: Usuário é um tipo de stakeholder. Nem todo stakeholder é usuário.
+realWorld:
+  prompt: Lembre de um projeto que travou na aprovação.
+  detail: Quem apareceu no fim com uma opinião decisiva?
+  input:
+    type: choice
+    options:
+      - label: O sócio ou o chefe
+        feedback: Clássico. Da próxima vez, pergunte no início "quem mais aprova?".
+      - label: Alguém da família ou da equipe
+        feedback: Também é stakeholder. Vale descobrir cedo.
+      - label: Ninguém, foi tranquilo
+        feedback: Ótimo. Provavelmente você falou com as pessoas certas no começo.
+case:
+  headline: 1 semana
+  title: A Gap trocou de logo e voltou atrás
+  story: Em outubro de 2010, a Gap trocou o logo de mais de 20 anos sem preparar os clientes. A reação na
+    internet foi tão negativa que a empresa voltou ao logo antigo em cerca de uma semana e admitiu que não
+    tinha envolvido o público do jeito certo.
+  source:
+    name: BBC News, Gap scraps logo redesign after protests (2010)
+    url: https://www.bbc.com/news/business-11520930
+quiz:
+  question: Essa pessoa é stakeholder de um app de delivery?
+  items:
+    - statement: O entregador que recebe os pedidos.
+      answer: sim
+      why: O app muda o trabalho dele.
+    - statement: O jurídico, que cuida dos termos de uso.
+      answer: sim
+      why: Pode aprovar ou barrar decisões.
+    - statement: Um designer famoso que comentou o app na internet.
+      answer: nao
+      why: Tem opinião, mas não afeta nem é afetado pelo projeto.
+boss:
+  question: Como você lida com stakeholders que têm opiniões diferentes?
+  mustMention:
+    - stakeholder
+    - user research
+  rubric: Identifica cedo, escuta objetivos e preocupações, volta ao objetivo comum e usa pesquisa ou dados para
+    decidir, com comunicação clara.
+  modelAnswer: "Eu identifico os stakeholders no início e pergunto a cada um o que seria sucesso. Quando as
+    opiniões batem de frente, volto ao objetivo que todos aceitaram e trago user research ou um teste rápido,
+    para a decisão não virar gosto pessoal. Se for preciso escolher, explico o que ganhamos e perdemos. E
+    evito surpresa: mostro versões cedo a quem aprova, em vez de só no final."

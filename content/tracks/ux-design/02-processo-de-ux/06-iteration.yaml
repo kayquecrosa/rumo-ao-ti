@@ -1,0 +1,86 @@
+title: O aspirador que deu errado mais de 5 mil vezes
+minutes: 5
+term:
+  term: iteration
+  aliases:
+    - iteração
+    - design iterativo
+  definition: Repetir o ciclo de criar, testar e melhorar várias vezes, em passos pequenos, em vez de tentar
+    acertar tudo de uma vez.
+  why: Ninguém acerta de primeira. Ciclos curtos mostram os erros cedo, quando ainda é barato corrigir.
+  when: Do primeiro rascunho até depois do lançamento. Cada teste ou dado novo inicia mais um ciclo.
+  how:
+    - Crie a versão mais simples que responda à sua dúvida atual.
+    - Teste com pessoas e anote o que travou.
+    - Corrija o mais importante e repita, registrando o que mudou e por quê.
+  example:
+    context: Editor de vídeo
+    story: Em vez de entregar o vídeo final, você manda um corte bruto, depois a versão com ritmo, depois cor e
+      som. O cliente corrige a história no primeiro corte, quando mudar custa minutos e não dias.
+  visual:
+    type: flow
+    steps:
+      - Criar
+      - Testar
+      - Aprender
+      - Repetir
+  source:
+    name: Jakob Nielsen, Iterative User Interface Design (1993)
+    url: https://www.nngroup.com/articles/iterative-design/
+challenge:
+  type: order
+  prompt: Coloque o ciclo de melhoria na ordem certa.
+  items:
+    - Criar uma versão simples
+    - Testar com pessoas
+    - Descobrir o que travou
+    - Corrigir e testar de novo
+  success: Isso! E quando chega no fim, o ciclo recomeça.
+concept:
+  text: "Esse ciclo se chama iteration: criar, testar, aprender e repetir em passos pequenos."
+  highlight: Iterar não é errar por falta de cuidado. É errar cedo e barato, de propósito.
+realWorld:
+  prompt: Lembre do seu último trabalho com cliente.
+  detail: Em que momento ele viu a primeira versão?
+  input:
+    type: choice
+    options:
+      - label: No começo, ainda rascunho
+        feedback: Você já itera. Conte isso numa entrevista.
+      - label: No meio do caminho
+        feedback: Bom. Mostrar um pouco antes economiza ainda mais retrabalho.
+      - label: Só no final
+        feedback: Arriscado. Um corte bruto no começo evita refazer tudo.
+case:
+  headline: 5.127 protótipos
+  title: Dyson errou 5.126 vezes antes de acertar
+  story: James Dyson levou cerca de cinco anos e 5.127 protótipos até chegar ao aspirador sem saco que
+    funcionava. Ele mudava uma coisa por vez, testava e anotava. Cada versão que falhou mostrou o que mudar na
+    seguinte.
+  source:
+    name: James Dyson, site oficial da empresa
+    url: https://www.dyson.com/james-dyson
+quiz:
+  question: Isso é iteração?
+  items:
+    - statement: Testar um rascunho, corrigir e testar de novo.
+      answer: sim
+      why: É o ciclo completo.
+    - statement: Trabalhar 6 meses e mostrar só no final.
+      answer: nao
+      why: Sem teste no meio, não há ciclo.
+    - statement: Ajustar o app depois do lançamento com base nos dados.
+      answer: sim
+      why: A iteração continua com o produto no ar.
+boss:
+  question: O que é iteration e por que ela reduz o risco de um projeto?
+  mustMention:
+    - iteration
+    - prototype
+    - usability testing
+  rubric: Ciclo de criar, testar, aprender e melhorar em passos pequenos; reduz risco porque revela erros cedo,
+    quando são baratos. Dá exemplo.
+  modelAnswer: "Iteration é repetir um ciclo curto: crio um prototype simples, faço usability testing, aprendo e
+    melhoro. Isso reduz o risco porque os erros aparecem cedo, quando corrigir custa pouco. Trabalho assim com
+    vídeo: mostro um corte bruto antes da versão final, e o cliente corrige a história no começo. Em produto é
+    igual, e o ciclo continua depois do lançamento, com os dados de uso."

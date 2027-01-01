@@ -1,0 +1,87 @@
+title: O cliente quer trocar o laranja. Em 200 telas.
+minutes: 5
+term:
+  term: design token
+  aliases:
+    - token de design
+  definition: Uma decisão de design, como uma cor ou um espaço, guardada com um nome que design e código usam igual.
+  why: Sem tokens, a mesma cor é copiada em centenas de lugares, e cada um muda por conta própria. Com um nome
+    só, a mudança acontece num lugar e vale para tudo.
+  when: Quando o produto tem mais de uma tela, um tema claro e escuro ou mais de uma pessoa desenhando.
+  how:
+    - Dê nome pelo uso (accent, danger), e não pela aparência (laranja).
+    - Guarde o valor num só lugar, que o Figma e o código leem.
+    - Para o tema escuro, mude só os valores e mantenha os nomes.
+  example:
+    context: Rumo ao TI
+    story: 'O token accent vale um laranja escuro no tema claro e um mais aberto no escuro. Nenhum componente sabe
+      a cor exata: todos pedem "accent". Trocar a paleta inteira é mudar um arquivo.'
+  visual:
+    type: flow
+    steps:
+      - Decisão
+      - Token com nome
+      - Figma e código
+      - Muda em tudo
+  source:
+    name: W3C Design Tokens Community Group
+    url: https://www.designtokens.org/
+challenge:
+  type: choice
+  prompt: O cliente quer trocar o laranja da marca em 200 telas. O que te salva?
+  options:
+    - label: Procurar e substituir em todos os arquivos
+      feedback: Vai pegar o laranja errado também. E o do Figma continua velho.
+    - label: Ter dado um nome à cor e mudar o valor num lugar só
+      correct: true
+      feedback: Isso! Todos usam o nome, então todos mudam juntos.
+    - label: Dizer que não dá
+      feedback: Dá sim, se a decisão tiver nome.
+concept:
+  text: "Essa cor com nome é um design token: uma decisão guardada uma vez e usada por design e código."
+  highlight: O nome diz o uso, não a aparência. "danger" continua certo mesmo se o vermelho mudar.
+realWorld:
+  prompt: Mude seu celular do tema claro para o escuro com o Instagram aberto.
+  detail: O que mudou e o que ficou igual?
+  input:
+    type: choice
+    options:
+      - label: As cores mudaram, o layout ficou
+        feedback: "São tokens: os mesmos nomes com valores novos."
+      - label: Alguma coisa ficou ilegível
+        feedback: Ali alguém usou uma cor fixa em vez de um token.
+      - label: Nada mudou
+        feedback: O app não segue o sistema. Tokens tornariam isso bem mais simples.
+case:
+  headline: Salesforce
+  title: O nome nasceu num time de design systems
+  story: O termo design token surgiu no time do Lightning Design System, da Salesforce, com Jina Anne e Jon
+    Levine. Eles precisavam levar as mesmas cores e espaços para web, iOS e Android. A solução foi guardar
+    cada decisão como dado com nome, e não como código de uma plataforma.
+  source:
+    name: Salesforce, Lightning Design System
+    url: https://www.lightningdesignsystem.com/
+quiz:
+  question: Isso é um bom nome de design token?
+  items:
+    - statement: color-danger
+      answer: sim
+      why: Diz para que serve.
+    - statement: laranja-bonito
+      answer: nao
+      why: Descreve a aparência. Se a cor mudar, o nome mente.
+    - statement: space-4
+      answer: sim
+      why: Um passo da escala de espaços, reutilizável.
+boss:
+  question: Explique o que é um design token e por que um time usaria.
+  mustMention:
+    - design token
+    - single source of truth
+    - theme
+  rubric: Tokens guardam decisões de design (cor, espaço, tipografia) como variáveis nomeadas compartilhadas
+    entre design e código, dando consistência e facilitando temas.
+  modelAnswer: "Um design token é uma decisão de design, como uma cor ou um espaço, guardada com nome. Ele
+    funciona como single source of truth: o Figma e o código leem o mesmo valor. Um time usa por três motivos:
+    consistência, mudança rápida e theme. Se a marca troca de cor, mudo um valor e tudo acompanha. No tema
+    escuro, os nomes ficam iguais e só os valores mudam. Por isso o nome diz o uso, como danger, e não a cor."

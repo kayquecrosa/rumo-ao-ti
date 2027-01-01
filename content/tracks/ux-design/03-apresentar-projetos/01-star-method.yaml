@@ -1,0 +1,86 @@
+title: '"Me conte sobre um desafio." E agora?'
+minutes: 5
+term:
+  term: STAR method
+  aliases:
+    - método STAR
+  definition: "Um jeito de contar uma experiência em quatro partes: Situation, Task, Action e Result."
+  why: Sob pressão, a gente se perde nos detalhes e esquece o resultado. A estrutura mantém a resposta curta e
+    completa.
+  when: Em perguntas de entrevista do tipo "conte sobre uma vez em que...".
+  how:
+    - "Situation e Task: explique o cenário e a sua responsabilidade em duas frases."
+    - 'Action: conte o que você fez, dizendo "eu" e não "nós".'
+    - "Result: feche com um número ou uma mudança visível, e o que aprendeu."
+  example:
+    context: Editor de vídeo numa entrevista
+    story: '"Um cliente ia perder o lançamento (Situation). Eu precisava entregar 10 vídeos em 5 dias (Task).
+      Criei um modelo de edição e aprovei tudo por lotes (Action). Entreguei um dia antes, e ele renovou o
+      contrato (Result)."'
+  visual:
+    type: flow
+    steps:
+      - Situation
+      - Task
+      - Action
+      - Result
+  source:
+    name: "Amazon Jobs, How we hire: interview loop"
+    url: https://www.amazon.jobs/content/en/how-we-hire/interview-loop
+challenge:
+  type: order
+  prompt: Coloque a história na ordem que um entrevistador entende melhor.
+  items:
+    - O cliente ia perder o lançamento
+    - Eu precisava entregar 10 vídeos em 5 dias
+    - Criei um modelo e aprovei por lotes
+    - Entreguei antes, e ele renovou
+  success: "Perfeito: situação, tarefa, ação e resultado."
+concept:
+  text: "Essa ordem tem nome: STAR method. Situation, Task, Action, Result. A maior parte do tempo fica na ação."
+  highlight: O erro mais comum é parar na ação. Sem o Result, a história não prova nada.
+realWorld:
+  prompt: Pense no trabalho de que você mais se orgulha.
+  detail: Qual foi o resultado, com número ou mudança visível?
+  input:
+    type: choice
+    options:
+      - label: Tenho um número
+        feedback: Excelente. Termine sempre com ele.
+      - label: Tenho uma mudança, sem número
+        feedback: 'Vale também: "ele renovou" ou "pararam de reclamar".'
+      - label: Não sei o resultado
+        feedback: Pergunte ao cliente hoje. Essa resposta vale ouro numa entrevista.
+case:
+  headline: Entrevista Amazon
+  title: "A Amazon avisa: responda com STAR"
+  story: A Amazon publica no próprio site como se preparar para a entrevista e recomenda o formato STAR. As
+    perguntas são sobre situações reais do passado, e a orientação é trazer exemplos com dados e resultados, e
+    não respostas teóricas.
+  source:
+    name: Amazon Jobs, How we hire
+    url: https://www.amazon.jobs/content/en/how-we-hire/interview-loop
+quiz:
+  question: Essa frase é o Result do STAR?
+  items:
+    - statement: As reclamações caíram pela metade em um mês.
+      answer: sim
+      why: Mostra o efeito do que você fez.
+    - statement: Eu redesenhei a tela de pagamento.
+      answer: nao
+      why: Isso é Action, o que você fez.
+    - statement: A empresa tinha um app com nota baixa.
+      answer: nao
+      why: Isso é Situation, o cenário.
+boss:
+  question: Conte um desafio que você já resolveu no trabalho, usando o STAR method.
+  mustMention:
+    - situation
+    - action
+    - result
+  rubric: A resposta segue as quatro partes na ordem, com ação em primeira pessoa e um resultado concreto.
+    Qualquer história real serve. Os nomes das partes podem estar implícitos.
+  modelAnswer: "A situation: um cliente ia perder o lançamento de um produto. Minha task era entregar 10 vídeos
+    em 5 dias. Como action, criei um modelo de edição, separei os vídeos em lotes e aprovei cada lote com ele
+    no mesmo dia. O result: entreguei um dia antes, sem refazer nenhum vídeo, e ele renovou o contrato.
+    Aprendi que aprovar cedo economiza mais tempo do que editar rápido."

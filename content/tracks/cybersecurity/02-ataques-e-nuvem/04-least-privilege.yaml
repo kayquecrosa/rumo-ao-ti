@@ -1,0 +1,89 @@
+title: Por que o técnico do ar-condicionado tinha acesso ao caixa?
+minutes: 5
+term:
+  term: least privilege
+  aliases:
+    - princípio do menor privilégio
+  definition: Dar a cada pessoa, programa ou chave só o acesso necessário para a tarefa, e só pelo tempo necessário.
+  why: Toda conta pode ser roubada um dia. Se ela tem pouco acesso, o estrago é pequeno.
+  when: Ao criar usuários, chaves de API, permissões de app e contas na nuvem.
+  how:
+    - Comece sem nenhuma permissão e libere conforme a necessidade.
+    - "Separe contas: a do dia a dia não é a de administrador."
+    - Revise a cada poucos meses e tire o que ninguém usa.
+  example:
+    context: Freelancer no Drive
+    story: Em vez de compartilhar a pasta inteira de clientes, você libera só a do projeto dele, por 30 dias.
+      Quando o email dele é invadido, dois meses depois, não há nada para ver.
+  visual:
+    type: compare
+    left:
+      title: Acesso total
+      items:
+        - Um roubo abre tudo
+    right:
+      title: Least privilege
+      items:
+        - Um roubo abre pouco
+  source:
+    name: "NIST, Glossary: least privilege"
+    url: https://csrc.nist.gov/glossary/term/least_privilege
+challenge:
+  type: choice
+  prompt: Um editor vai te ajudar num projeto por 2 semanas. Que acesso você dá?
+  options:
+    - label: Minha senha do Google, é mais prático
+      feedback: Ele teria seu email, suas fotos e seus outros clientes.
+    - label: A pasta de todos os clientes, para ele se achar
+      feedback: Muito mais do que ele precisa.
+    - label: Só a pasta desse projeto, com data para acabar
+      correct: true
+      feedback: Isso! O necessário, pelo tempo necessário.
+concept:
+  text: "Isso é least privilege: só o acesso necessário, só pelo tempo necessário."
+  highlight: A pergunta certa não é "confio nele?", e sim "e se roubarem a conta dele?".
+realWorld:
+  prompt: No celular, abra Privacidade e veja quais apps acessam sua localização.
+  detail: Achou algum que não precisava?
+  input:
+    type: choice
+    options:
+      - label: Sim, e tirei
+        feedback: Você acabou de aplicar least privilege.
+      - label: Sim, mas deixei
+        feedback: 'Troque para "durante o uso": é um bom meio-termo.'
+      - label: Todos fazem sentido
+        feedback: Repita com microfone e fotos.
+case:
+  headline: 40 milhões de cartões
+  title: Entraram na Target pela empresa de refrigeração
+  story: Em 2013, invasores roubaram o acesso de uma empresa que cuidava da refrigeração das lojas Target. Com
+    essa conta, chegaram até os caixas e levaram dados de 40 milhões de cartões. Um fornecedor de
+    ar-condicionado nunca deveria ter um caminho até os pagamentos.
+  source:
+    name: Krebs on Security, Target Hackers Broke in Via HVAC Company (2014)
+    url: https://krebsonsecurity.com/2014/02/target-hackers-broke-in-via-hvac-company/
+quiz:
+  question: Isso segue o least privilege?
+  items:
+    - statement: Uma chave de API que só lê, sem poder apagar.
+      answer: sim
+      why: Se vazar, ninguém destrói nada.
+    - statement: Todos do time com conta de administrador.
+      answer: nao
+      why: Qualquer conta roubada vira acesso total.
+    - statement: Tirar o acesso de quem saiu do projeto.
+      answer: sim
+      why: Acesso sem uso é risco sem ganho.
+boss:
+  question: O que é least privilege e como você aplicaria numa equipe pequena?
+  mustMention:
+    - least privilege
+    - IAM
+  rubric: "Só o acesso necessário pelo tempo necessário; limita estrago; aplicar: contas separadas, permissões
+    por papel, revisão, prazo, chaves restritas."
+  modelAnswer: Least privilege é dar só o acesso necessário para a tarefa, pelo tempo necessário. A lógica é que
+    toda conta pode ser roubada um dia, e pouco acesso significa pouco estrago. Numa equipe pequena, eu separo
+    a conta de administrador da conta do dia a dia, libero a pasta do projeto, e não a de todos os clientes, e
+    coloco data para acabar. As chaves de API só leem quando só precisam ler. Na nuvem, faço isso com IAM e
+    reviso a cada poucos meses.

@@ -1,0 +1,87 @@
+title: Um site, mil tamanhos de tela
+minutes: 5
+term:
+  term: responsive design
+  aliases:
+    - design responsivo
+    - mobile first
+  definition: Criar uma única interface que se adapta ao espaço disponível, do celular ao monitor grande.
+  why: "Fazer um site para cada aparelho não dá conta: sempre surge um tamanho novo. Uma base flexível funciona
+    até em telas que ainda não existem."
+  when: Em qualquer produto para web. Comece pela tela pequena (mobile first).
+  how:
+    - Desenhe primeiro o celular, com o essencial.
+    - Use larguras flexíveis, imagens que encolhem e textos com limite de largura.
+    - Acrescente pontos de mudança (breakpoints) onde o conteúdo pede, não por modelo de aparelho.
+  example:
+    context: Rumo ao TI
+    story: "As missões foram desenhadas primeiro para o celular: uma ideia por tela e botão fixo embaixo, perto do
+      polegar. No computador, o mesmo código só ganha uma largura máxima, para a leitura não ficar esticada."
+  visual:
+    type: flow
+    steps:
+      - Celular primeiro
+      - Base flexível
+      - Breakpoint onde precisa
+  source:
+    name: Ethan Marcotte, Responsive Web Design, A List Apart (2010)
+    url: https://alistapart.com/article/responsive-web-design/
+challenge:
+  type: choice
+  prompt: Vai criar um site que abre em celular, tablet e TV. Por onde começa?
+  options:
+    - label: Pelo monitor grande, depois espremo
+      feedback: "Espremer é difícil: sobra coisa e falta espaço."
+    - label: Pelo celular, só com o essencial, e vou ampliando
+      correct: true
+      feedback: Isso! Começar pequeno obriga a decidir o que importa.
+    - label: Faço três sites separados
+      feedback: Três vezes o trabalho, e sempre falta um tamanho.
+concept:
+  text: "Isso é responsive design: um código só que se adapta ao espaço. Começar pelo celular é o mobile first."
+  highlight: Breakpoint é o ponto em que o layout muda. Ele nasce do conteúdo, não do modelo do aparelho.
+realWorld:
+  prompt: No computador, abra um site de notícias e estreite a janela bem devagar.
+  detail: O que mudou primeiro?
+  input:
+    type: choice
+    options:
+      - label: O menu virou um ícone
+        feedback: É o breakpoint mais comum da web.
+      - label: As colunas foram para baixo
+        feedback: A grade se adaptou ao espaço.
+      - label: Apareceu uma barra de rolagem de lado
+        feedback: "Falha clássica: algo tem largura fixa."
+case:
+  headline: The Boston Globe
+  title: O jornal que provou que dava certo
+  story: "Ethan Marcotte criou o termo responsive web design em 2010, num artigo. Em 2011, ele ajudou o jornal
+    The Boston Globe a lançar um dos primeiros grandes sites responsivos: as mesmas páginas, do celular ao
+    monitor. Ali a ideia deixou de ser experimento."
+  source:
+    name: Ethan Marcotte, A List Apart (2010) e livro Responsive Web Design (2011)
+    url: https://alistapart.com/article/responsive-web-design/
+quiz:
+  question: Isso é responsive design?
+  items:
+    - statement: Uma imagem que encolhe junto com a tela.
+      answer: sim
+      why: Largura flexível é a base.
+    - statement: 'Um aviso: "acesse pelo computador".'
+      answer: nao
+      why: Joga o problema para a pessoa.
+    - statement: Um site separado só para celular, com menos conteúdo.
+      answer: nao
+      why: São dois sites, não um que se adapta.
+boss:
+  question: O que é responsive design e por que começar pelo celular?
+  mustMention:
+    - responsive design
+    - mobile first
+    - breakpoint
+  rubric: Uma interface que se adapta ao espaço; mobile first obriga a priorizar o essencial; breakpoints pelo
+    conteúdo; layouts e imagens flexíveis.
+  modelAnswer: Responsive design é ter um código só que se adapta ao espaço, do celular ao monitor. Eu começo no
+    mobile first porque a tela pequena me obriga a escolher o essencial, e ampliar é mais fácil do que
+    espremer. Uso larguras flexíveis e imagens que encolhem, e só crio um breakpoint onde o conteúdo pede, não
+    por modelo de aparelho. Assim o layout funciona até em telas que ainda não existem.

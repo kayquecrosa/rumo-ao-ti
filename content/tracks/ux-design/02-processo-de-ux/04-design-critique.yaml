@@ -1,0 +1,88 @@
+title: '"Não gostei" ajuda alguém a melhorar?'
+minutes: 5
+term:
+  term: design critique
+  aliases:
+    - crítica de design
+    - design review
+  definition: Uma conversa organizada em que o time avalia um trabalho em relação ao objetivo dele, e não ao
+    gosto de cada um.
+  why: Opinião solta vira briga de gosto e ninguém sabe o que mudar. A crítica ligada ao objetivo melhora o
+    trabalho e tira o peso pessoal.
+  when: Durante o projeto, com o trabalho ainda aberto a mudanças. Não no fim, quando já não dá para mexer.
+  how:
+    - Quem apresenta diz o objetivo, para quem é e que tipo de ajuda quer.
+    - Os outros fazem perguntas antes de opinar.
+    - Cada comentário liga uma parte do trabalho ao objetivo, e quem apresentou decide o que muda.
+  example:
+    context: Tela de cadastro
+    story: 'Em vez de "está feio", a colega disse: "o objetivo é terminar em 1 minuto, e esses 8 campos podem
+      fazer a pessoa desistir". O designer entendeu o problema e cortou para 4 campos na mesma tarde.'
+  visual:
+    type: compare
+    left:
+      title: Opinião solta
+      items:
+        - Não gostei
+        - Muda essa cor
+    right:
+      title: Crítica útil
+      items:
+        - O objetivo é X
+        - Isto atrapalha porque Y
+  source:
+    name: "Nielsen Norman Group, Design Critiques: Encourage a Positive Culture to Improve Products"
+    url: https://www.nngroup.com/articles/design-critiques/
+challenge:
+  type: choice
+  prompt: Um colega te mostra um vídeo para um restaurante e pede sua opinião. Qual resposta ajuda mais?
+  options:
+    - label: O objetivo é dar fome, mas a comida só aparece no segundo 12. E se ela vier primeiro?
+      correct: true
+      feedback: Isso! Você ligou uma parte do trabalho ao objetivo e abriu um caminho.
+    - label: Não curti muito não
+      feedback: A pessoa sai sem saber o que mudar.
+    - label: Ficou top, manda pro cliente
+      feedback: Gentil, mas não ajuda a melhorar nada.
+concept:
+  text: "Isso é design critique: avaliar o trabalho pelo objetivo dele, e não pelo gosto de quem olha."
+  highlight: "Fórmula simples: o objetivo é X, esta parte atrapalha porque Y."
+realWorld:
+  prompt: Abra o último vídeo ou post que você fez.
+  detail: 'Complete: "O objetivo era ___. A parte que mais atrapalha é ___, porque ___."'
+  input:
+    type: done
+    button: Fiz minha crítica
+    feedback: Perfeito. Esse é o formato que se espera de você num time de design.
+case:
+  headline: Braintrust
+  title: A reunião que salva os filmes da Pixar
+  story: "Na Pixar, os diretores mostram o filme inacabado a um grupo chamado Braintrust. A regra é franqueza
+    total sobre os problemas do filme, mas o grupo não tem autoridade: quem decide o que mudar é o diretor. Ed
+    Catmull diz que, no começo, todos os filmes deles são ruins."
+  source:
+    name: Ed Catmull, Fast Company, Inside the Pixar Braintrust (2014)
+    url: https://www.fastcompany.com/3027135/inside-the-pixar-braintrust
+quiz:
+  question: Isso é uma boa crítica de design?
+  items:
+    - statement: Eu faria em azul.
+      answer: nao
+      why: É gosto pessoal, sem ligação com o objetivo.
+    - statement: Quem está com pressa pode não ver o preço, que está no fim.
+      answer: sim
+      why: Fala do usuário, da parte e do efeito.
+    - statement: Que tipo de pessoa vai usar esta tela?
+      answer: sim
+      why: Perguntar antes de opinar faz parte da crítica.
+boss:
+  question: Como você dá e recebe críticas de design num time?
+  mustMention:
+    - design critique
+    - feedback
+  rubric: Liga o comentário ao objetivo e ao usuário, pergunta antes de opinar, separa pessoa de trabalho; ao
+    receber, escuta, pede exemplos e decide com base no objetivo.
+  modelAnswer: 'Numa design critique, eu começo perguntando o objetivo e para quem é. Depois ligo meu feedback
+    ao objetivo: "queremos cadastro em 1 minuto, e estes 8 campos podem fazer a pessoa desistir". Evito falar
+    de gosto. Quando recebo, escuto sem me defender, peço exemplos e decido o que muda pensando no usuário. A
+    crítica é sobre o trabalho, não sobre a pessoa.'

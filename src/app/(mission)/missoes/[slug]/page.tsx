@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Diagram } from "@/components/diagrams";
+import { VisualDiagram } from "@/components/diagrams/visual";
 import { MissionPlayer } from "@/components/mission/mission-player";
 import { TermDetails } from "@/components/mission/term-details";
 import { getAllMissions, getMission, getNextMission } from "@/lib/content";
@@ -27,7 +28,13 @@ export default async function MissionPage({ params }: PageProps<"/missoes/[slug]
       mission={mission}
       slug={slug}
       nextHref={next ? `/missoes/${next.slug}` : null}
-      diagram={mission.term.diagram ? <Diagram id={mission.term.diagram} /> : null}
+      diagram={
+        mission.term.diagram ? (
+          <Diagram id={mission.term.diagram} />
+        ) : mission.term.visual ? (
+          <VisualDiagram visual={mission.term.visual} />
+        ) : null
+      }
       details={<TermDetails term={mission.term} />}
     />
   );

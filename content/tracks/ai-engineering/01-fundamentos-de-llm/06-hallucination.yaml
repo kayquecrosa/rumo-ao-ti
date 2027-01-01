@@ -1,0 +1,90 @@
+title: O advogado que confiou demais no ChatGPT
+minutes: 5
+term:
+  term: hallucination
+  aliases:
+    - alucinação
+  definition: Quando o modelo inventa uma informação falsa e a apresenta com total confiança.
+  why: Ele gera o texto mais provável, e uma mentira bem escrita pode ser muito provável. O tom seguro não muda
+    quando ele erra.
+  when: Pense nisso sempre que a resposta tiver fatos, números, nomes, leis ou links.
+  how:
+    - Dê ao modelo a fonte certa e peça que responda só com base nela.
+    - Permita e incentive o "não sei".
+    - Mostre as fontes e confira o que tem consequência séria.
+  example:
+    context: Assistente de clínica
+    story: 'Perguntaram o preço de um exame que não estava na tabela, e o assistente inventou um valor. O time
+      passou a enviar a tabela em cada pergunta, com a regra: "se não estiver aqui, diga que vai verificar".'
+  visual:
+    type: compare
+    left:
+      title: Sem fonte
+      items:
+        - Inventa com confiança
+    right:
+      title: Com fonte e "não sei"
+      items:
+        - Cita ou admite que não sabe
+  source:
+    name: Ji e outros, Survey of Hallucination in Natural Language Generation (2022)
+    url: https://arxiv.org/abs/2202.03629
+challenge:
+  type: choice
+  prompt: A IA te deu uma citação perfeita, com autor, ano e página. O que você faz?
+  options:
+    - label: "Uso: tem até número de página"
+      feedback: Detalhe não é prova. Ela inventa detalhes muito bem.
+    - label: Procuro a fonte original antes de usar
+      correct: true
+      feedback: Isso! Se não achar a fonte, não use.
+    - label: Pergunto para ela mesma se é verdade
+      feedback: Ela pode confirmar o próprio erro com a mesma confiança.
+concept:
+  text: "Isso é hallucination: o modelo inventa algo falso com total confiança."
+  highlight: O tom não muda quando ele erra. Quem desconfia é você ou o seu produto.
+realWorld:
+  prompt: Pergunte a uma IA quem é você, com seu nome completo e profissão.
+  detail: O que ela respondeu?
+  input:
+    type: choice
+    options:
+      - label: Disse que não sabe
+        feedback: "Ótimo comportamento: admitiu o limite."
+      - label: Inventou uma vida para mim
+        feedback: Essa é uma hallucination ao vivo. Guarde o exemplo para a entrevista.
+      - label: Achou coisas certas na internet
+        feedback: Ela buscou fontes. Confira os links que mostrou.
+case:
+  headline: US$ 5 mil de multa
+  title: Seis processos que nunca existiram
+  story: Em 2023, advogados de Nova York usaram o ChatGPT e entregaram ao juiz uma petição que citava seis
+    decisões inventadas. Um deles perguntou ao próprio ChatGPT se os casos eram reais, e ele disse que sim. O
+    juiz aplicou multa de 5 mil dólares.
+  source:
+    name: Reuters, New York lawyers sanctioned for using fake ChatGPT cases (2023)
+    url: https://www.reuters.com/legal/new-york-lawyers-sanctioned-using-fake-chatgpt-cases-legal-brief-2023-06-22/
+quiz:
+  question: Isso ajuda a reduzir hallucination?
+  items:
+    - statement: Enviar o documento oficial junto com a pergunta.
+      answer: sim
+      why: A resposta passa a ter base.
+    - statement: Escrever "não minta" no pedido.
+      answer: nao
+      why: Ele não mente de propósito. Falta informação, não vontade.
+    - statement: Deixar claro que ele pode responder "não sei".
+      answer: sim
+      why: Sem essa saída, ele tende a preencher o vazio.
+boss:
+  question: O que é hallucination e como você reduz esse risco num produto?
+  mustMention:
+    - hallucination
+    - LLM
+    - RAG
+  rubric: 'Modelo inventa fatos com confiança porque gera o provável; mitigação: fornecer fontes (RAG), permitir
+    "não sei", citar fontes, avaliação, revisão humana em casos sérios.'
+  modelAnswer: Hallucination é quando o LLM inventa algo falso com total confiança, porque ele gera o texto mais
+    provável, e não o verdadeiro. Para reduzir o risco, eu dou a fonte certa junto da pergunta, com RAG, e
+    peço que responda só com base nela. Deixo claro que "não sei" é uma resposta válida e mostro as fontes na
+    tela. Em assuntos sérios, como saúde ou contrato, uma pessoa revisa antes. E meço os erros com testes.

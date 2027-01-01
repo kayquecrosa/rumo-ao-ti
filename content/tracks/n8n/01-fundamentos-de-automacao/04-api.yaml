@@ -1,0 +1,87 @@
+title: O garçom entre dois aplicativos
+minutes: 5
+term:
+  term: API
+  aliases:
+    - interface de programação
+  definition: Uma porta oficial que um sistema oferece para outros pedirem dados ou ações, seguindo regras combinadas.
+  why: Sem ela, integrar sistemas exigiria copiar da tela ou entrar no banco do outro. A API diz exatamente o
+    que se pode pedir e como.
+  when: Quando você quer usar algo de outro serviço, como mapa, pagamento, clima ou IA, dentro do seu.
+  how:
+    - "Leia a documentação: endereço, o que enviar e o que volta."
+    - "Escolha o método: GET para buscar, POST para criar, PATCH ou PUT para alterar, DELETE para apagar."
+    - "Veja o código da resposta: 200 deu certo, 4xx o erro é seu, 5xx o erro é deles."
+  example:
+    context: Frete na loja
+    story: "A loja envia CEP e peso para a API da transportadora com um POST. Volta: preço de 23,90 e prazo de 3
+      dias. A loja mostra na tela em menos de um segundo, sem ninguém ligar para ninguém."
+  visual:
+    type: flow
+    steps:
+      - Seu app pede
+      - API
+      - Outro sistema
+      - Resposta
+  source:
+    name: MDN Web Docs, Introduction to web APIs
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Introduction
+challenge:
+  type: choice
+  prompt: O iFood mostra um mapa com a moto se mexendo. Como ele conseguiu esse mapa?
+  options:
+    - label: Desenhou o mapa do mundo inteiro
+      feedback: Levaria anos. Alguém já fez isso e oferece pronto.
+    - label: Pede o mapa a um serviço que já tem um
+      correct: true
+      feedback: Isso! Um sistema pede, o outro entrega, com regras combinadas.
+    - label: Tira print do Google Maps
+      feedback: Não atualiza e não é permitido.
+concept:
+  text: "Essa porta entre sistemas é a API: você pede de um jeito combinado e recebe a resposta."
+  highlight: "Pense no garçom: você não entra na cozinha. Pede pelo cardápio, e o prato vem."
+realWorld:
+  prompt: Abra um app em que você entra com "Continuar com Google".
+  detail: Quem confirmou que era você?
+  input:
+    type: choice
+    options:
+      - label: O Google
+        feedback: Isso! O app pediu ao Google por uma API, e nunca viu sua senha.
+      - label: O próprio app
+        feedback: "Olhe de novo: ele te mandou para uma tela do Google."
+      - label: Não sei
+        feedback: "Agora sabe: dois sistemas conversaram pela API de login."
+case:
+  headline: A ordem de Bezos
+  title: '"Quem não fizer isso será demitido"'
+  story: Por volta de 2002, segundo o ex-funcionário Steve Yegge, Jeff Bezos mandou todos os times da Amazon
+    conversarem só por APIs, prontas para um dia serem abertas ao mundo. A ordem terminava com uma ameaça de
+    demissão. Essa forma de trabalhar preparou o terreno para a AWS.
+  source:
+    name: Steve Yegge, Google Platforms Rant (2011)
+    url: https://gist.github.com/chitchcock/1281611
+quiz:
+  question: Isso usa uma API?
+  items:
+    - statement: A loja calcula o frete com a transportadora.
+      answer: sim
+      why: Um sistema pede e o outro responde.
+    - statement: Você digita os dados na mão em outro site.
+      answer: nao
+      why: Aí o "integrador" é você.
+    - statement: O n8n cria uma linha no Google Sheets.
+      answer: sim
+      why: O node usa a API do Google por trás.
+boss:
+  question: Explique o que é uma API e dê um exemplo de uso.
+  mustMention:
+    - API
+    - request
+    - response
+  rubric: Contrato/porta para sistemas trocarem dados ou ações; request e response; métodos e códigos; exemplo
+    concreto.
+  modelAnswer: "Uma API é uma porta oficial para um sistema pedir dados ou ações a outro, com regras combinadas.
+    Gosto da comparação com o garçom: eu faço o pedido pelo cardápio e não entro na cozinha. Numa loja, o site
+    envia um request com CEP e peso para a transportadora e recebe um response com preço e prazo. Uso GET para
+    buscar e POST para criar, e olho o código da resposta: 200 deu certo, 400 é erro meu, 500 é erro deles."

@@ -1,0 +1,88 @@
+title: "Prova com consulta: a IA também pode"
+minutes: 5
+term:
+  term: RAG (Retrieval-Augmented Generation)
+  aliases:
+    - geração com busca
+    - retrieval
+  definition: Uma técnica em que o sistema busca os trechos certos nos seus documentos e os entrega ao modelo
+    antes de ele responder.
+  why: O modelo não conhece os documentos da sua empresa e pode inventar. Com os trechos em mãos, ele responde
+    com base e pode citar a fonte.
+  when: Quando a resposta depende de conteúdo próprio, grande ou que muda, como manuais, contratos e políticas.
+  how:
+    - Divida os documentos em trechos e guarde os embeddings.
+    - Na pergunta, busque os trechos mais próximos.
+    - Envie pergunta e trechos juntos, pedindo resposta só com base neles e com a fonte.
+  example:
+    context: Loja com 300 páginas de política
+    story: '"Posso trocar um tênis usado?" O sistema acha o parágrafo sobre troca, envia ao modelo, e ele responde
+      em uma frase com o link da regra. Quando a política muda, basta atualizar o documento.'
+  visual:
+    type: flow
+    steps:
+      - Pergunta
+      - Busca trechos
+      - Modelo lê
+      - Responde com fonte
+  source:
+    name: Lewis e outros, Facebook AI, Retrieval-Augmented Generation (2020)
+    url: https://arxiv.org/abs/2005.11401
+challenge:
+  type: order
+  prompt: Como a IA responde sobre a política da SUA loja? Coloque em ordem.
+  items:
+    - O cliente faz a pergunta
+    - O sistema busca os trechos da política
+    - Pergunta e trechos vão para o modelo
+    - O modelo responde e cita a regra
+  success: Isso! A busca vem antes da resposta. É uma prova com consulta.
+concept:
+  text: "Isso é RAG: buscar os trechos certos e entregar ao modelo antes de ele responder."
+  highlight: Se a busca traz o trecho errado, a resposta sai errada. A maior parte dos problemas de RAG está na busca.
+realWorld:
+  prompt: "Pense num documento que clientes sempre te perguntam: preço, prazo, formato de entrega."
+  detail: Onde essa informação está hoje?
+  input:
+    type: choice
+    options:
+      - label: Num arquivo organizado
+        feedback: Pronto para virar a base de um RAG.
+      - label: Espalhada em conversas
+        feedback: "Primeiro passo de qualquer RAG: juntar e limpar."
+      - label: Só na minha cabeça
+        feedback: Escreva. Ajuda você, sua equipe e a IA.
+case:
+  headline: Air Canada
+  title: O chatbot inventou uma regra, e a empresa pagou
+  story: "Jake Moffatt perguntou ao chatbot da Air Canada sobre desconto por luto. O robô disse que dava para
+    pedir depois da viagem, mas a política no site dizia o contrário. Em 2024, um tribunal canadense mandou a
+    empresa pagar: ela responde pelo que o chatbot diz."
+  source:
+    name: BBC, Airline held liable for its chatbot giving passenger bad advice (2024)
+    url: https://www.bbc.com/travel/article/20240222-air-canada-chatbot-misinformation-what-travellers-should-know
+quiz:
+  question: RAG é uma boa solução aqui?
+  items:
+    - statement: Responder sobre um manual interno que muda todo mês.
+      answer: sim
+      why: Basta atualizar o documento.
+    - statement: Deixar o texto da IA mais engraçado.
+      answer: nao
+      why: "É estilo: resolve no prompt."
+    - statement: Responder com o link da regra usada.
+      answer: sim
+      why: O trecho encontrado traz a fonte.
+boss:
+  question: Explique o que é RAG e que problema ele resolve.
+  mustMention:
+    - RAG
+    - embedding
+    - hallucination
+  rubric: Busca trechos relevantes em base própria (geralmente com embeddings) e os envia ao modelo; reduz
+    alucinação, atualiza sem treinar, permite citar fonte; qualidade depende da busca.
+  modelAnswer: "RAG é como uma prova com consulta. Quando chega a pergunta, o sistema busca nos documentos os
+    trechos mais próximos, geralmente com embedding, e os envia ao modelo junto com a pergunta. Ele responde
+    com base neles e pode citar a fonte. Isso resolve dois problemas: o modelo não conhece os dados da
+    empresa, e sem base há risco de hallucination. Quando algo muda, atualizo o documento, sem treinar nada. O
+    ponto crítico é a qualidade da busca."

@@ -1,0 +1,89 @@
+title: Por que tanta gente resolve o problema errado?
+minutes: 5
+term:
+  term: problem statement
+  aliases:
+    - definição do problema
+    - declaração do problema
+  definition: Uma frase curta que diz quem tem o problema, qual é o problema e por que ele importa, sem falar da solução.
+  why: Times pulam direto para a solução e gastam meses em algo que ninguém precisava. Uma frase clara alinha
+    todo mundo sobre o que resolver antes de discutir como.
+  when: Depois da pesquisa e antes de desenhar qualquer tela. Volte a ela sempre que o time discordar do caminho.
+  how:
+    - Escreva quem é a pessoa e em que situação ela está.
+    - Diga o que ela tenta fazer e o que atrapalha, com base na pesquisa.
+    - Explique o impacto disso para ela e para o negócio, e confira se a frase não cita uma solução.
+  example:
+    context: App de academia
+    story: 'O pedido era "criar um chat". A pesquisa mostrou outra coisa: alunos novos desistem no primeiro mês
+      porque não sabem se fazem o exercício certo. Com essa frase, o time comparou chat, vídeo curto e aviso
+      do professor, e o vídeo resolveu mais barato.'
+  visual:
+    type: parts
+    steps:
+      - Quem
+      - O que tenta fazer
+      - O que atrapalha
+      - Impacto
+  source:
+    name: Nielsen Norman Group, Problem Statements in UX Discovery
+    url: https://www.nngroup.com/articles/problem-statements/
+challenge:
+  type: choice
+  prompt: Qual destas frases descreve um problema, e não uma solução disfarçada?
+  options:
+    - label: Precisamos de um chat no app
+      feedback: Isso já é uma solução. Qual problema o chat resolveria?
+    - label: Alunos novos desistem porque não sabem se estão fazendo o exercício certo
+      correct: true
+      feedback: Isso! Diz quem, o que atrapalha e por que importa. A solução fica em aberto.
+    - label: O app precisa de um visual mais moderno
+      feedback: Isso é uma opinião sobre a solução. Falta dizer quem sofre e com o quê.
+concept:
+  text: "Essa frase é o problem statement: quem tem o problema, o que atrapalha e por que importa. Sem citar a
+    solução."
+  highlight: Se a sua frase tem "precisamos de um botão", ela já pulou para a solução.
+realWorld:
+  prompt: Pense no último pedido estranho de um cliente de vídeo, tipo "quero um drone".
+  detail: Qual era o problema por trás do pedido?
+  input:
+    type: choice
+    options:
+      - label: Queria parecer mais profissional
+        feedback: Viu? O drone era só uma solução. Agora existem outras formas de resolver.
+      - label: Queria mostrar o tamanho do lugar
+        feedback: Problema claro. O drone resolve, mas uma lente aberta talvez também.
+      - label: Não sei, nunca perguntei
+        feedback: 'Essa é a lição: perguntar "para quê?" antes de aceitar a solução.'
+case:
+  headline: Milk-shake às 8h
+  title: O milk-shake que competia com a banana
+  story: "Uma rede de fast food queria vender mais milk-shake e mexia no sabor, sem resultado. Ao observar, a
+    equipe de Clayton Christensen viu que muita gente comprava de manhã, para ter algo que durasse no trajeto
+    até o trabalho. O problema não era sabor: era a viagem longa e chata."
+  source:
+    name: Clayton Christensen, Harvard Business School, Clay Christensen's Milkshake Marketing
+    url: https://www.library.hbs.edu/working-knowledge/clay-christensens-milkshake-marketing
+quiz:
+  question: Isso é um problem statement?
+  items:
+    - statement: Vamos fazer um app com inteligência artificial.
+      answer: nao
+      why: É uma solução sem dizer qual problema resolve.
+    - statement: Motoristas perdem corridas porque não veem o endereço no sol.
+      answer: sim
+      why: Tem pessoa, situação e obstáculo.
+    - statement: O concorrente tem modo escuro e nós não.
+      answer: nao
+      why: Copiar o concorrente não explica quem sofre e com o quê.
+boss:
+  question: O que é um problem statement e por que ele não deve citar a solução?
+  mustMention:
+    - problem statement
+    - user research
+  rubric: Explica que é uma frase com quem tem o problema, o obstáculo e o impacto, baseada em pesquisa, e que
+    citar a solução fecha as opções cedo demais.
+  modelAnswer: Um problem statement é uma frase que diz quem tem o problema, o que atrapalha e por que importa.
+    Eu escrevo depois da user research, com base no que observei. Ele não cita a solução porque isso fecha as
+    opções cedo demais. Em vez de "precisamos de um chat", eu escrevo "alunos novos desistem porque não sabem
+    se fazem o exercício certo". Aí o time pode comparar vários caminhos.

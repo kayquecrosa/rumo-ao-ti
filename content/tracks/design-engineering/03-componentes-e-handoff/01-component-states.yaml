@@ -1,0 +1,87 @@
+title: O que o botão faz enquanto você espera?
+minutes: 5
+term:
+  term: component states
+  aliases:
+    - estados do componente
+  definition: "As diferentes aparências de um componente conforme a situação: normal, foco, desativado,
+    carregando, vazio, erro."
+  why: O desenho costuma mostrar só o caso perfeito. Na vida real, a internet cai, a lista está vazia e a pessoa
+    erra. Sem estados, a tela deixa a pessoa sem resposta.
+  when: Ao desenhar e ao programar qualquer componente, antes de dar como pronto.
+  how:
+    - "Para cada componente, passe pela lista: default, hover, focus, disabled, loading, empty, error."
+    - Escreva o texto de cada situação, dizendo o que fazer.
+    - "Teste forçando o pior caso: internet lenta, lista vazia, dado errado."
+  example:
+    context: Botão de pagar
+    story: Sem estado de carregando, a pessoa tocava três vezes e pagava três vezes. Com loading, o botão mostra
+      que está processando e trava até a resposta. O erro foi resolvido no design, não no servidor.
+  visual:
+    type: flow
+    steps:
+      - Normal
+      - Carregando
+      - Sucesso ou erro
+  source:
+    name: Scott Hurff, How to Fix a Bad User Interface (2015)
+    url: https://www.scotthurff.com/posts/why-your-user-interface-is-awkward-youre-ignoring-the-ui-stack/
+challenge:
+  type: choice
+  prompt: A pessoa tocou em "Pagar" e a internet está lenta. O que o botão deve fazer?
+  options:
+    - label: Nada, é só esperar
+      feedback: A pessoa vai tocar de novo, e talvez pagar duas vezes.
+    - label: Mostrar que está processando e não aceitar outro toque
+      correct: true
+      feedback: Isso! A pessoa sabe que funcionou e não repete.
+    - label: Sumir da tela
+      feedback: Assusta. Ela não sabe se pagou.
+concept:
+  text: "Essas aparências são os component states: default, hover, focus, disabled, loading, empty e error."
+  highlight: Tela bonita mostra o caso perfeito. Tela boa cuida de todos os outros.
+realWorld:
+  prompt: Ligue o modo avião e abra o Instagram ou o iFood.
+  detail: Como o app te avisou?
+  input:
+    type: choice
+    options:
+      - label: Explicou e ofereceu tentar de novo
+        feedback: "Ótimo estado de erro: diz o que houve e o que fazer."
+      - label: Ficou carregando para sempre
+        feedback: Faltou o estado de erro.
+      - label: Mostrou conteúdo antigo
+        feedback: "Escolha esperta: melhor algo antigo do que nada."
+case:
+  headline: Dinossauro do Chrome
+  title: O erro que virou um jogo famoso
+  story: Em 2014, o Chrome colocou um dinossauro na tela de "sem internet". Se você aperta espaço, ele corre.
+    Segundo o Google, em 2018 já eram cerca de 270 milhões de partidas por mês. Um estado de erro bem cuidado
+    pode virar a parte mais lembrada do produto.
+  source:
+    name: Google, The Keyword, As the Chrome dino runs, we caught up with the Googlers who built it (2018)
+    url: https://blog.google/products/chrome/chrome-dino/
+quiz:
+  question: Isso é um estado de componente?
+  items:
+    - statement: Uma lista vazia com o texto "Você ainda não tem pedidos".
+      answer: sim
+      why: É o estado empty.
+    - statement: O nome do componente no código.
+      answer: nao
+      why: Nome não muda com a situação.
+    - statement: O campo vermelho com "Email inválido".
+      answer: sim
+      why: É o estado error.
+boss:
+  question: Quais component states você considera ao criar um componente, e por quê?
+  mustMention:
+    - component states
+    - loading
+    - error
+  rubric: Lista vários estados (default, hover, focus, disabled, loading, empty, error) e explica que a vida
+    real não é só o caso perfeito, com exemplo.
+  modelAnswer: "Eu passo por uma lista de component states: default, hover, focus, disabled, loading, empty e
+    error. O desenho costuma mostrar só o caso perfeito, mas a internet cai e a pessoa erra. Num botão de
+    pagar, sem loading a pessoa toca três vezes e paga três vezes. No error, digo o que aconteceu e o que
+    fazer. O focus garante o uso por teclado. Só dou o componente como pronto com todos cobertos."

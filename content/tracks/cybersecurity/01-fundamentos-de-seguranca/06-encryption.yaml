@@ -1,0 +1,93 @@
+title: Um cadeado que só o destinatário abre
+minutes: 5
+term:
+  term: encryption
+  aliases:
+    - criptografia
+  definition: Embaralhar uma informação com uma chave, de modo que só quem tem a chave certa consegue ler.
+  why: Os dados passam por redes e aparelhos de outras pessoas. Embaralhados, mesmo interceptados, não servem
+    para nada.
+  when: Em dados que viajam (in transit), com HTTPS, e em dados guardados (at rest), como discos e backups.
+  how:
+    - Use sempre HTTPS em sites e APIs.
+    - Ative a criptografia do disco e do backup.
+    - "Proteja a chave: quem tem a chave tem os dados. E nunca invente seu próprio algoritmo."
+  example:
+    context: Wi-Fi do café
+    story: Sem HTTPS, alguém na mesma rede poderia ler o que você envia. Com HTTPS, essa pessoa vê que você
+      acessou um site, mas não o que escreveu nem a sua senha.
+  visual:
+    type: compare
+    left:
+      title: Hash
+      items:
+        - Sem volta
+        - Para senhas
+    right:
+      title: Encryption
+      items:
+        - Volta com a chave
+        - Para mensagens e arquivos
+  source:
+    name: Cloudflare Learning Center, What is encryption?
+    url: https://www.cloudflare.com/learning/ssl/what-is-encryption/
+challenge:
+  type: choice
+  prompt: Você precisa guardar um contrato e abrir de novo depois. O que usa?
+  options:
+    - label: Hash, igual à senha
+      feedback: Hash não tem volta. Você nunca mais leria o contrato.
+    - label: Criptografia, com uma chave bem guardada
+      correct: true
+      feedback: Isso! Embaralha agora e abre depois com a chave.
+    - label: Um nome de arquivo difícil
+      feedback: Esconder não é proteger.
+concept:
+  text: "Isso é encryption: embaralhar com uma chave e desembaralhar com a chave certa. O hash não tem volta.
+    Ela tem."
+  highlight: "Ponta a ponta (end-to-end) quer dizer: nem a empresa do app consegue ler."
+realWorld:
+  prompt: No WhatsApp, abra um contato, toque no nome dele e procure "Criptografia".
+  detail: O que apareceu?
+  input:
+    type: choice
+    options:
+      - label: Um código QR e números
+        feedback: Comparar com os do contato prova que ninguém está no meio.
+      - label: Só um texto explicando
+        feedback: "Toque nele: a confirmação do código costuma estar ali."
+      - label: Não achei
+        feedback: Fica nos dados do contato, perto das mensagens temporárias.
+case:
+  headline: 1 bilhão de pessoas
+  title: O WhatsApp trancou as conversas de todo mundo
+  story: "Em abril de 2016, o WhatsApp ligou a criptografia de ponta a ponta para mais de 1 bilhão de pessoas,
+    sem ninguém precisar configurar nada. Foi segurança com boa UX: a proteção mais forte passou a ser o
+    padrão, e não uma opção escondida."
+  source:
+    name: Wired, WhatsApp Just Switched on Encryption for a Billion People (2016)
+    url: https://www.wired.com/2016/04/forget-apple-vs-fbi-whatsapp-just-switched-encryption-billion-people/
+quiz:
+  question: Isso é verdade sobre encryption?
+  items:
+    - statement: O cadeado do navegador indica que a conexão é criptografada.
+      answer: sim
+      why: É o HTTPS protegendo o caminho.
+    - statement: O cadeado garante que o site é honesto.
+      answer: nao
+      why: Site de golpe também usa HTTPS.
+    - statement: Perder a chave pode significar perder os dados.
+      answer: sim
+      why: Sem a chave, nem o dono abre.
+boss:
+  question: Qual é a diferença entre encryption e hashing, e quando usar cada um?
+  mustMention:
+    - encryption
+    - hashing
+  rubric: Encryption é reversível com chave, para dados que precisam ser lidos; hashing não tem volta, para
+    senhas/verificação; in transit/at rest; proteção da chave.
+  modelAnswer: "Encryption embaralha o dado com uma chave, e quem tem a chave certa consegue ler de novo.
+    Hashing não tem volta. Então uso encryption para o que preciso ler depois, como mensagens, contratos e
+    backups, tanto em trânsito, com HTTPS, quanto guardado. Uso hashing para senhas, porque só preciso
+    comparar. Na encryption, o ponto fraco costuma ser a chave: ela precisa ficar separada dos dados e com
+    acesso limitado."

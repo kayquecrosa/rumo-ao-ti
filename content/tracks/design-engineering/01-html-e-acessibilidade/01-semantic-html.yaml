@@ -1,0 +1,93 @@
+title: Dois botões iguais. Só um funciona para todo mundo.
+minutes: 5
+term:
+  term: semantic HTML
+  aliases:
+    - HTML semântico
+  definition: "Usar cada tag do HTML pelo que ela significa: button para botão, nav para navegação, h1 para o
+    título principal."
+  why: Navegador, buscador e leitor de tela não enxergam o visual, só o código. A tag certa diz o que cada parte
+    é e já traz comportamento pronto, como funcionar com o teclado.
+  when: Sempre que escrever HTML. É a primeira escolha, antes de pensar em ARIA ou JavaScript.
+  how:
+    - Pergunte "o que isto é?" antes de "como isto aparece?".
+    - Use button para ações, a para links, e h1, h2, h3 em ordem para títulos.
+    - Use header, nav, main e footer para as regiões, e deixe div só para agrupar visual.
+  example:
+    context: Botão falso
+    story: Um time fez o botão Comprar com uma div colorida. No mouse funcionava, mas quem usa teclado não chegava
+      nele e o leitor de tela lia só "Comprar", sem dizer que era botão. Trocar por button resolveu tudo com
+      uma linha.
+  visual:
+    type: compare
+    left:
+      title: div com cor
+      items:
+        - Só parece botão
+        - Teclado não alcança
+    right:
+      title: button
+      items:
+        - O leitor anuncia botão
+        - Enter e espaço funcionam
+  source:
+    name: MDN Web Docs, Semantics in HTML
+    url: https://developer.mozilla.org/en-US/docs/Glossary/Semantics
+challenge:
+  type: choice
+  prompt: Você vai criar o botão "Comprar". Qual código escolhe?
+  options:
+    - label: Uma div com cor e clique
+      feedback: Parece botão, mas o teclado não chega nela e o leitor de tela não avisa.
+    - label: A tag button
+      correct: true
+      feedback: Isso! O navegador já sabe que é um botão e cuida do teclado.
+    - label: Uma imagem com o texto Comprar
+      feedback: Não escala, não se adapta e muita gente não consegue acionar.
+concept:
+  text: "Isso é semantic HTML: usar a tag pelo que ela significa, não pela aparência."
+  highlight: O visual vem do CSS. O significado vem da tag.
+realWorld:
+  prompt: Abra um site no computador e aperte Tab várias vezes, sem tocar no mouse.
+  detail: Você consegue ver onde está e chegar no botão principal?
+  input:
+    type: choice
+    options:
+      - label: Sim, com destaque visível
+        feedback: "Bom sinal: tags corretas e foco visível."
+      - label: Chego, mas não vejo onde estou
+        feedback: Falta o foco visível. É um erro muito comum.
+      - label: Não chego no botão
+        feedback: Provavelmente é uma div disfarçada de botão.
+case:
+  headline: 1 milhão de sites
+  title: Quase nenhuma página passa no teste básico
+  story: Todo ano a WebAIM analisa a página inicial de 1 milhão de sites. Em 2025, 94,8% tinham falhas de
+    acessibilidade detectáveis. Entre as mais comuns estão botões e links vazios e campos sem rótulo, coisas
+    que HTML bem usado evita.
+  source:
+    name: WebAIM, The WebAIM Million 2025
+    url: https://webaim.org/projects/million/2025
+quiz:
+  question: Isso é HTML semântico?
+  items:
+    - statement: Usar nav em volta do menu principal.
+      answer: sim
+      why: O leitor de tela anuncia uma região de navegação.
+    - statement: Usar h3 só porque o tamanho da letra ficou bom.
+      answer: nao
+      why: Tamanho é CSS. O nível do título indica hierarquia.
+    - statement: Usar label ligado ao campo de email.
+      answer: sim
+      why: O campo ganha nome, e clicar no texto foca nele.
+boss:
+  question: O que é semantic HTML e por que ele importa para acessibilidade?
+  mustMention:
+    - semantic HTML
+    - screen reader
+  rubric: Usar tags pelo significado; navegadores e leitores de tela dependem disso; traz comportamento de
+    teclado e ajuda SEO. Dá exemplo como button vs div.
+  modelAnswer: 'Semantic HTML é escolher a tag pelo significado. Se é uma ação, uso button, e não uma div
+    pintada. Isso importa porque o screen reader não vê o visual: ele lê o código e avisa "botão" ou
+    "navegação". A tag certa também já funciona com o teclado, sem JavaScript extra. É a forma mais barata de
+    acessibilidade, e ainda ajuda os buscadores a entender a página.'

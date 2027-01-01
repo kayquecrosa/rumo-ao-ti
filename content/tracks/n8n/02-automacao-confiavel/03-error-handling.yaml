@@ -1,0 +1,88 @@
+title: A automação parou há 3 dias. Quem percebeu?
+minutes: 5
+term:
+  term: error handling
+  aliases:
+    - tratamento de erros
+    - retry
+  definition: "O plano para quando um passo falha: tentar de novo, seguir por outro caminho ou avisar alguém."
+  why: "Internet cai, serviço sai do ar, dado vem errado. O pior erro é o silencioso: ninguém percebe, e o
+    prejuízo cresce."
+  when: Em todo workflow que alguém depende, antes de ligar para valer.
+  how:
+    - Ative novas tentativas (retry) com espera entre elas para falhas passageiras.
+    - Crie um workflow de erro que te avise com o nome do passo e o dado.
+    - "Decida o que fazer com o que falhou: guardar para refazer, nunca perder."
+  example:
+    context: Aviso de gravação
+    story: "O serviço de mensagens caiu por 2 minutos às 18h. O node tentou 3 vezes, com espera, e na terceira deu
+      certo. Num outro dia, o número estava errado: o workflow de erro avisou, e o cliente recebeu uma
+      ligação."
+  visual:
+    type: flow
+    steps:
+      - Falhou
+      - Tenta de novo
+      - Ainda falha?
+      - Avisa alguém
+  source:
+    name: n8n Docs, Error handling
+    url: https://docs.n8n.io/flow-logic/error-handling/
+challenge:
+  type: choice
+  prompt: O serviço de mensagens falhou por 1 minuto. O que o workflow deve fazer?
+  options:
+    - label: Parar e esperar alguém notar
+      feedback: Pode levar dias. É o pior cenário.
+    - label: Tentar mil vezes por segundo
+      feedback: Derruba o serviço de vez e pode bloquear sua conta.
+    - label: Tentar de novo algumas vezes, com espera, e avisar se não der
+      correct: true
+      feedback: Isso! Resolve a falha passageira e não esconde a séria.
+concept:
+  text: "Isso é error handling: tentar de novo (retry), ter um plano B e avisar quando precisa de gente."
+  highlight: Erro que avisa é um incômodo. Erro silencioso é um prejuízo.
+realWorld:
+  prompt: Pense num app que falhou com você este mês.
+  detail: Ele te disse o que aconteceu?
+  input:
+    type: choice
+    options:
+      - label: Sim, e o que fazer
+        feedback: Bom tratamento de erro também é boa UX.
+      - label: Só "ops, algo deu errado"
+        feedback: Avisou, mas não ajudou. Faltou o próximo passo.
+      - label: Fingiu que deu certo
+        feedback: "O pior de todos: você descobre tarde demais."
+case:
+  headline: US$ 440 milhões
+  title: 45 minutos que acabaram com uma empresa
+  story: "Em agosto de 2012, a corretora Knight Capital publicou um sistema novo com um código antigo ainda
+    ativo num servidor. Ele disparou milhões de ordens erradas por 45 minutos. Houve sinais, mas nada parou o
+    sistema. Perda: cerca de 440 milhões de dólares."
+  source:
+    name: SEC, SEC Charges Knight Capital With Violations of Market Access Rule (2013)
+    url: https://www.sec.gov/news/press-release/2013-222
+quiz:
+  question: Isso é um bom error handling?
+  items:
+    - statement: Receber uma mensagem com o passo que falhou e o dado usado.
+      answer: sim
+      why: Você conserta sem investigar do zero.
+    - statement: Ignorar o erro para o workflow não parar.
+      answer: nao
+      why: O problema continua, só que escondido.
+    - statement: Guardar os pedidos que falharam para refazer.
+      answer: sim
+      why: Nada se perde.
+boss:
+  question: Como você prepara uma automação para lidar com falhas?
+  mustMention:
+    - error handling
+    - retry
+  rubric: Diferencia falha temporária e permanente; retry com espera; alerta com contexto; guardar o que falhou
+    para reprocessar; cuidado com duplicação.
+  modelAnswer: "Eu separo dois tipos de falha. Se é passageira, como um serviço fora do ar, uso retry: algumas
+    tentativas com espera crescente. Se é permanente, como um telefone errado, tentar de novo não ajuda, então
+    o workflow me avisa com o nome do passo e o dado. O que falhou fica guardado para refazer. O objetivo do
+    error handling é nunca falhar em silêncio, porque o prejuízo cresce enquanto ninguém percebe."

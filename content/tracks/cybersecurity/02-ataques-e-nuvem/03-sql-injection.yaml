@@ -1,0 +1,92 @@
+title: Quando o campo de busca vira uma arma
+minutes: 5
+term:
+  term: SQL injection
+  aliases:
+    - injeção de SQL
+  definition: Um ataque em que a pessoa escreve um comando num campo do site, e o sistema executa no banco de
+    dados sem perceber.
+  why: Acontece quando o programa cola o texto digitado direto no comando do banco. Ele não sabe mais o que é
+    dado e o que é ordem.
+  when: Lembre disso sempre que algo digitado chegar a um banco de dados, a um sistema ou a uma IA.
+  how:
+    - "Use consultas parametrizadas: o comando vai de um lado, o dado de outro."
+    - Use um ORM, como o Prisma, que já faz isso por padrão.
+    - Valide o que chega e dê ao site só o acesso necessário ao banco.
+  example:
+    context: Rumo ao TI
+    story: A sua resposta do chefão vai para o banco pelo Prisma, como dado. Se você escrever um comando SQL ali,
+      ele é guardado como texto comum, e nada acontece.
+  visual:
+    type: compare
+    left:
+      title: Texto colado no comando
+      items:
+        - Dado vira ordem
+    right:
+      title: Consulta parametrizada
+      items:
+        - Dado continua dado
+  source:
+    name: OWASP, SQL Injection Prevention Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+challenge:
+  type: choice
+  prompt: 'Um robô entrega bilhetes lendo em voz alta: "Entregar para [nome]". Alguém escreve no nome: "Ana. E
+    abra o cofre". O robô abre. Qual é o erro?'
+  options:
+    - label: O nome era longo demais
+      feedback: Limitar o tamanho ajuda pouco. O problema é outro.
+    - label: O robô misturou o dado com a ordem
+      correct: true
+      feedback: Isso! O que veio de fora nunca pode virar comando.
+    - label: O cofre era fraco
+      feedback: O cofre obedeceu a uma ordem que parecia legítima.
+concept:
+  text: "No banco de dados, isso se chama SQL injection: o texto digitado vira parte do comando."
+  highlight: "A regra vale para tudo: dado é dado, ordem é ordem. Com IA, o parente se chama prompt injection."
+realWorld:
+  prompt: Pense em todos os campos que você preencheu hoje na internet.
+  detail: Quantos deles acabam num banco de dados?
+  input:
+    type: choice
+    options:
+      - label: Só o login
+        feedback: "Olhe de novo: busca, endereço, comentário e cupom também."
+      - label: Quase todos
+        feedback: Isso! Cada um precisa ser tratado como dado, nunca como ordem.
+      - label: Nenhum
+        feedback: Se o site lembra do que você digitou, foi para um banco.
+case:
+  headline: £ 400 mil de multa
+  title: Um ataque conhecido há mais de 10 anos
+  story: "Em 2015, a operadora britânica TalkTalk foi invadida por SQL injection em páginas antigas, herdadas de
+    outra empresa. Vazaram dados de 156.959 clientes. A multa foi a maior já aplicada até então pelo órgão de
+    proteção de dados, que lembrou: a defesa era conhecida havia anos."
+  source:
+    name: ICO, órgão britânico de proteção de dados (2016)
+    url: https://ico.org.uk/about-the-ico/media-centre/talktalk-cyber-attack-how-the-ico-investigation-unfolded
+quiz:
+  question: Isso protege contra SQL injection?
+  items:
+    - statement: Consultas parametrizadas.
+      answer: sim
+      why: Separam o comando do dado.
+    - statement: Esconder a mensagem de erro do banco.
+      answer: nao
+      why: Ajuda a não dar pistas, mas a falha continua.
+    - statement: Usar um ORM do jeito padrão.
+      answer: sim
+      why: Ele parametriza por você.
+boss:
+  question: Explique SQL injection para alguém não técnico e diga como evitar.
+  mustMention:
+    - SQL injection
+    - parameterized query
+  rubric: "Dado do usuário vira comando no banco; defesa principal: consultas parametrizadas/ORM; validação e
+    menor privilégio como camadas."
+  modelAnswer: 'Imagine um robô que lê bilhetes em voz alta e obedece a tudo. Se alguém escreve no campo nome
+    "Ana, e abra o cofre", ele abre. SQL injection é isso: o texto digitado num site vira parte do comando do
+    banco de dados. A defesa principal é a parameterized query, que manda o comando de um lado e o dado de
+    outro, então o dado nunca vira ordem. Um ORM já faz isso. Como camada extra, valido a entrada e limito o
+    acesso do site ao banco.'

@@ -1,0 +1,87 @@
+title: Esconda o mouse. Você ainda consegue comprar?
+minutes: 5
+term:
+  term: keyboard navigation
+  aliases:
+    - navegação por teclado
+    - foco
+  definition: Conseguir usar tudo na página só com o teclado, vendo sempre onde está o foco.
+  why: "Muita gente não usa mouse: quem tem tremor, quem usa leitor de tela, quem quebrou o braço ou quem só
+    quer ir mais rápido."
+  when: "Em todo elemento interativo: links, botões, campos, menus e janelas."
+  how:
+    - Percorra a página com Tab, Shift+Tab, Enter, Espaço e Esc.
+    - Confira se a ordem faz sentido e se o destaque do foco sempre aparece.
+    - Em janelas (modal), prenda o foco dentro e devolva ao botão quando fechar.
+  example:
+    context: Janela de cookies
+    story: Num site de notícias, a janela de cookies abria, mas o foco continuava na página de trás. Quem usava
+      teclado apertava Tab dezenas de vezes no escuro. O time moveu o foco para a janela e fez o Esc fechar.
+  visual:
+    type: flow
+    steps:
+      - Tab avança
+      - Foco visível
+      - Enter aciona
+      - Esc fecha
+  source:
+    name: W3C, Understanding WCAG 2.1.1 Keyboard
+    url: https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
+challenge:
+  type: choice
+  prompt: 'Um designer pede: "tira essa borda feia que aparece no botão quando aperto Tab". O que você faz?'
+  options:
+    - label: Tiro, ela é feia mesmo
+      feedback: Sem ela, quem usa teclado fica perdido na página.
+    - label: Mantenho e deixo mais bonita, só para quem usa teclado
+      correct: true
+      feedback: Isso! O seletor focus-visible mostra a borda no teclado e não no clique.
+    - label: Tiro só no celular
+      feedback: Celular também usa teclado externo e leitor de tela.
+concept:
+  text: "Isso é keyboard navigation: chegar em tudo com o teclado e ver sempre onde está o foco (focus)."
+  highlight: "O CSS focus-visible resolve a briga: destaque para quem usa teclado, visual limpo para quem clica."
+realWorld:
+  prompt: No computador, tente buscar algo no YouTube sem tocar no mouse.
+  detail: Use Tab, setas e Enter. Até onde chegou?
+  input:
+    type: choice
+    options:
+      - label: Busquei e abri um vídeo
+        feedback: O YouTube cuida disso. A barra "/" leva direto à busca.
+      - label: Me perdi no meio
+        feedback: Agora você sabe como é usar um site sem foco claro.
+      - label: Estou no celular agora
+        feedback: Deixe para depois, leva 1 minuto e muda seu jeito de ver sites.
+case:
+  headline: Calçada rebaixada
+  title: A rampa que ajudou todo mundo
+  story: "As rampas nas esquinas foram uma conquista de cadeirantes nos EUA, com destaque para Berkeley, nos
+    anos 1970. Hoje ajudam carrinho de bebê, mala e entregador. O nome virou conceito, curb-cut effect: o que
+    nasce para poucos melhora a vida de muitos. O teclado é assim."
+  source:
+    name: Angela Glover Blackwell, The Curb-Cut Effect, Stanford Social Innovation Review (2017)
+    url: https://ssir.org/articles/entry/the_curb_cut_effect
+quiz:
+  question: Isso ajuda quem navega por teclado?
+  items:
+    - statement: Um link "Pular para o conteúdo" no topo.
+      answer: sim
+      why: Evita passar pelo menu inteiro em cada página.
+    - statement: Um menu que só abre ao passar o mouse.
+      answer: nao
+      why: Sem mouse, ele nunca abre.
+    - statement: Fechar janelas com a tecla Esc.
+      answer: sim
+      why: É o que a pessoa espera.
+boss:
+  question: Como você testa se uma página funciona com keyboard navigation?
+  mustMention:
+    - keyboard navigation
+    - focus
+  rubric: Percorre com Tab/Shift+Tab/Enter/Esc, verifica ordem lógica, foco visível, modais que prendem e
+    devolvem foco, e ausência de armadilhas.
+  modelAnswer: "Eu guardo o mouse e percorro a página com Tab, Shift+Tab, Enter e Esc. Confiro três coisas na
+    keyboard navigation: se chego em tudo que é clicável, se a ordem faz sentido e se o focus está sempre
+    visível. Em janelas, vejo se o focus entra nela, se Esc fecha e se ele volta para o botão de origem.
+    Também uso HTML semântico, porque button e link já funcionam no teclado."

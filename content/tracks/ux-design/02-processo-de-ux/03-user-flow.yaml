@@ -1,0 +1,90 @@
+title: Quantos passos existem entre a fome e a pizza?
+minutes: 5
+term:
+  term: user flow
+  aliases:
+    - fluxo do usuário
+  definition: O caminho, passo a passo, que a pessoa percorre no produto para completar uma tarefa, incluindo
+    decisões e erros.
+  why: Desenhar tela por tela esconde passos sobrando, becos sem saída e erros esquecidos. O fluxo mostra o
+    caminho inteiro antes de gastar tempo com visual.
+  when: Depois de escolher a ideia e antes dos wireframes. Também serve para revisar um fluxo que já existe e
+    perde gente.
+  how:
+    - Defina o ponto de entrada e o objetivo final da tarefa.
+    - Liste cada passo e cada decisão, com o que acontece no sim e no não.
+    - Inclua os erros (senha errada, pagamento recusado) e corte o que não ajuda a chegar ao fim.
+  example:
+    context: Checkout de loja
+    story: O time desenhou o fluxo e contou 9 passos, com cadastro obrigatório no terceiro. Mudaram o cadastro
+      para depois da compra e juntaram endereço e entrega. Sobraram 5 passos, e só então partiram para os
+      wireframes.
+  visual:
+    type: flow
+    steps:
+      - Entrada
+      - Passos
+      - Decisão
+      - Objetivo
+  source:
+    name: Nielsen Norman Group, User Journeys vs. User Flows
+    url: https://www.nngroup.com/articles/user-journeys-vs-user-flows/
+challenge:
+  type: order
+  prompt: Monte o caminho de quem pede comida num app, do começo ao fim.
+  items:
+    - Abrir o app
+    - Escolher o restaurante
+    - Montar o pedido
+    - Confirmar o endereço
+    - Pagar
+  success: Você acabou de montar um fluxo! Agora dá para ver onde sobra passo e onde pode dar erro.
+concept:
+  text: "Esse caminho tem nome: user flow. São os passos e as decisões de uma pessoa para completar uma tarefa
+    dentro do produto."
+  highlight: User flow é dentro do produto, uma tarefa. User journey é a história toda, com emoções e fora do app.
+realWorld:
+  prompt: Abra seu app de banco e conte os toques até a tela final de um Pix, sem enviar.
+  detail: "Dica: conte também a senha e as confirmações."
+  input:
+    type: choice
+    options:
+      - label: Até 5 toques
+        feedback: Fluxo enxuto. Alguém cortou passos com cuidado.
+      - label: De 6 a 9 toques
+        feedback: Normal em banco. Alguns passos existem por segurança.
+      - label: 10 ou mais
+        feedback: Aí tem passo para questionar. Quais existem por segurança e quais por costume?
+case:
+  headline: 1 clique
+  title: A Amazon patenteou um fluxo de um passo só
+  story: "Em 1999, a Amazon patenteou a compra com 1 clique: endereço e cartão já salvos, sem carrinho e sem
+    confirmação extra. O fluxo era tão valioso que a Apple pagou para licenciar a ideia em 2000. A patente
+    expirou em 2017."
+  source:
+    name: Patente US 5.960.411, Amazon (1999)
+    url: https://patents.google.com/patent/US5960411A/en
+quiz:
+  question: Isso aparece num user flow?
+  items:
+    - statement: O que acontece se o cartão for recusado.
+      answer: sim
+      why: Caminhos de erro fazem parte do fluxo.
+    - statement: A cor exata do botão de pagar.
+      answer: nao
+      why: Isso é UI, decidido depois.
+    - statement: A decisão entre retirar no local ou receber em casa.
+      answer: sim
+      why: Decisões dividem o caminho em dois.
+boss:
+  question: Qual é a diferença entre user flow e user journey, e quando você desenha um user flow?
+  mustMention:
+    - user flow
+    - user journey
+    - wireframe
+  rubric: User flow é o passo a passo de uma tarefa dentro do produto, com decisões e erros; journey é a
+    experiência completa com emoções e canais. O flow vem antes dos wireframes.
+  modelAnswer: "O user flow é o passo a passo de uma tarefa dentro do produto, com decisões e caminhos de erro.
+    A user journey é mais ampla: conta a experiência inteira, com emoções e canais fora do app. Eu desenho o
+    user flow depois de escolher a solução e antes dos wireframes. Num checkout, ele me mostra cedo que
+    existem 9 passos e que o cadastro pode vir depois da compra."

@@ -1,0 +1,94 @@
+title: Entrar no prédio não abre todas as portas
+minutes: 5
+term:
+  term: authentication vs authorization
+  aliases:
+    - autenticação vs autorização
+    - authn e authz
+  definition: Authentication confirma quem você é. Authorization decide o que você pode fazer.
+  why: "Confundir as duas cria falhas graves: o sistema sabe quem é a pessoa, mas esquece de conferir se aquele
+    dado é dela."
+  when: Em todo sistema com login. A primeira acontece na entrada. A segunda, em cada pedido.
+  how:
+    - Confirme a identidade com senha, chave ou biometria.
+    - Em cada ação, confira no servidor se aquela pessoa pode fazer aquilo com aquele item.
+    - Negue por padrão e libere só o necessário.
+  example:
+    context: Rumo ao TI
+    story: O login prova que é o Kayque (authentication). Quando uma resposta é enviada, o servidor confere de
+      novo a sessão antes de gravar (authorization). Esconder um botão na tela não protege nada.
+  visual:
+    type: compare
+    left:
+      title: Authentication
+      items:
+        - Quem é você?
+        - Crachá na portaria
+    right:
+      title: Authorization
+      items:
+        - O que você pode?
+        - Quais portas o crachá abre
+  source:
+    name: OWASP, Authorization Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+challenge:
+  type: choice
+  prompt: "Você está logado e troca o número no endereço: /pedido/101 vira /pedido/102. Aparece o pedido de
+    outra pessoa. O que falhou?"
+  options:
+    - label: A senha era fraca
+      feedback: A senha nem foi usada. Você já estava dentro.
+    - label: O sistema não conferiu se aquele pedido era seu
+      correct: true
+      feedback: Isso! Sabia quem você era, mas não o que podia ver.
+    - label: A internet estava lenta
+      feedback: Velocidade não mostra dados de outra pessoa.
+concept:
+  text: "Provar quem você é: authentication. Ter permissão para aquilo: authorization. O erro ali foi na segunda."
+  highlight: Crachá na portaria é authentication. Quais portas ele abre é authorization.
+realWorld:
+  prompt: Pense num grupo de WhatsApp de que você participa.
+  detail: Você consegue mudar o nome do grupo?
+  input:
+    type: choice
+    options:
+      - label: Sim
+        feedback: Você tem autorização, talvez de administrador.
+      - label: Não, só o administrador
+        feedback: Você está autenticado, mas sem autorização para isso.
+      - label: Todo mundo pode
+        feedback: Permissão aberta demais. Às vezes é escolha, às vezes esquecimento.
+case:
+  headline: 885 milhões de arquivos
+  title: Bastava trocar um número no endereço
+  story: Em 2019, descobriu-se que o site da First American, gigante de seguros de imóveis dos EUA, mostrava
+    documentos de qualquer cliente a quem trocasse um dígito no link. Eram cerca de 885 milhões de arquivos,
+    com contas bancárias e documentos pessoais, abertos sem senha.
+  source:
+    name: Krebs on Security (2019)
+    url: https://krebsonsecurity.com/2019/05/first-american-financial-corp-leaked-hundreds-of-millions-of-title-insurance-records/
+quiz:
+  question: Isso é authorization?
+  items:
+    - statement: Só o gerente pode aprovar descontos.
+      answer: sim
+      why: Define o que cada um pode fazer.
+    - statement: Digitar a senha para entrar.
+      answer: nao
+      why: "Isso é authentication: provar quem você é."
+    - statement: O cliente só vê os próprios pedidos.
+      answer: sim
+      why: Permissão conferida item por item.
+boss:
+  question: Qual é a diferença entre authentication e authorization?
+  mustMention:
+    - authentication
+    - authorization
+  rubric: Authentication = quem é; authorization = o que pode; acontece em cada pedido no servidor; exemplo de
+    falha (trocar id na URL).
+  modelAnswer: "Authentication confirma quem é a pessoa, por exemplo com senha ou biometria. Authorization
+    decide o que ela pode fazer. É como um prédio: o crachá prova quem sou na portaria, mas não abre todas as
+    salas. Um erro comum é conferir só a primeira: a pessoa logada troca o número do pedido no endereço e vê o
+    de outro cliente. Por isso a authorization precisa ser conferida no servidor, em cada pedido, negando por
+    padrão."

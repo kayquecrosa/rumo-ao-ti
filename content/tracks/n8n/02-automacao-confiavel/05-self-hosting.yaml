@@ -1,0 +1,96 @@
+title: Alugar pronto ou cuidar da sua própria casa?
+minutes: 5
+term:
+  term: self-hosting
+  aliases:
+    - hospedagem própria
+    - n8n Cloud
+  definition: Rodar um programa no seu próprio computador ou servidor, em vez de usar a versão pronta hospedada
+    pela empresa.
+  why: "Dá controle sobre dados e custo, mas traz trabalho: atualizar, proteger e fazer cópias de segurança
+    passa a ser seu."
+  when: Quando os dados não podem sair, o volume é alto ou você quer aprender. Para começar rápido, sem cuidar
+    de servidor, a nuvem é melhor.
+  how:
+    - "Compare o custo total: mensalidade contra servidor mais o seu tempo."
+    - Se hospedar, cuide de senha forte, HTTPS, atualização e backup testado.
+    - Para treinar, rode no seu computador com npx n8n, sem custo.
+  example:
+    context: Estúdio de vídeo
+    story: "Para aprender, o n8n roda no computador, de graça. Quando um cliente passa a depender dele 24 horas, a
+      conta muda: a nuvem custa por mês, mas ninguém acorda às 3 da manhã para religar servidor."
+  visual:
+    type: compare
+    left:
+      title: Nuvem (Cloud)
+      items:
+        - Pronto para usar
+        - Paga por mês
+    right:
+      title: Self-hosting
+      items:
+        - Controle total
+        - Você cuida de tudo
+  source:
+    name: n8n Docs, Choose your n8n
+    url: https://docs.n8n.io/choose-n8n/
+challenge:
+  type: choice
+  prompt: Você quer só aprender n8n neste fim de semana. Qual é a melhor opção?
+  options:
+    - label: Alugar um servidor e configurar tudo
+      feedback: Você vai passar o fim de semana cuidando de servidor.
+    - label: Rodar no próprio computador
+      correct: true
+      feedback: Isso! Grátis, rápido e bom para treinar.
+    - label: Contratar o plano mais caro da nuvem
+      feedback: Pagar por algo que você ainda nem testou.
+concept:
+  text: Rodar por conta própria é self-hosting. A alternativa é a nuvem (cloud), em que a empresa cuida do
+    servidor.
+  highlight: "Self-hosting não é grátis: você paga com tempo, backup e atualização."
+realWorld:
+  prompt: Pense nos seus vídeos e projetos de clientes.
+  detail: Onde está a segunda cópia deles?
+  input:
+    type: choice
+    options:
+      - label: Na nuvem
+        feedback: Você paga para alguém cuidar. É a escolha "cloud".
+      - label: Num HD meu
+        feedback: É a sua hospedagem própria. E se o HD falhar?
+      - label: Não tem segunda cópia
+        feedback: Resolva isso hoje. Backup é a primeira regra de quem hospeda.
+case:
+  headline: Quase US$ 2 milhões/ano
+  title: A empresa que saiu da nuvem
+  story: "A 37signals, dona do Basecamp, gastava 3,2 milhões de dólares por ano com nuvem. Em 2023, comprou
+    cerca de 700 mil dólares em servidores e saiu. A conta caiu quase 2 milhões por ano. Mas eles já tinham
+    equipe experiente: para um time pequeno, a conta pode ser outra."
+  source:
+    name: The Register, 37signals AWS savings (2024)
+    url: https://www.theregister.com/2024/10/21/37signals_aws_savings
+quiz:
+  question: Self-hosting é uma boa escolha aqui?
+  items:
+    - statement: Aprender e testar sem gastar.
+      answer: sim
+      why: No seu computador, é grátis.
+    - statement: Loja pequena sem ninguém técnico, que não pode parar.
+      answer: nao
+      why: Quem vai atualizar e religar?
+    - statement: Um hospital que não pode enviar dados para fora.
+      answer: sim
+      why: O controle dos dados pesa mais.
+boss:
+  question: Quando você escolheria self-hosting e quando escolheria a versão na nuvem?
+  mustMention:
+    - self-hosting
+    - cloud
+  rubric: Compara controle de dados, custo total incluindo tempo, manutenção, segurança, volume e equipe;
+    exemplo de cada.
+  modelAnswer: "Eu comparo controle, custo total e quem vai cuidar. Escolho self-hosting quando os dados não
+    podem sair da empresa, quando o volume é alto ou para aprender no meu computador. Mas ele não é grátis:
+    alguém precisa atualizar, proteger e testar o backup. Para um cliente pequeno, sem equipe técnica, escolho
+    a cloud, porque a mensalidade sai mais barata do que ficar parado. O trade-off é pagar com dinheiro ou com
+    tempo."

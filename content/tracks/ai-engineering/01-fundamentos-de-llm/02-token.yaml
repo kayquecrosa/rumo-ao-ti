@@ -1,0 +1,88 @@
+title: Por que a mesma frase custa mais em português?
+minutes: 5
+term:
+  term: token (LLM)
+  aliases:
+    - tokens
+  definition: O pedaço de texto que o modelo lê e escreve. Pode ser uma palavra inteira, parte dela ou um sinal.
+  why: O modelo trabalha com números, e não com letras. Dividir o texto em tokens permite cobrir qualquer
+    palavra com um vocabulário limitado.
+  when: Ao estimar custo, tempo de resposta e quanto texto cabe numa conversa.
+  how:
+    - Lembre que você paga pelos tokens que envia e pelos que recebe.
+    - Conte com a ferramenta do próprio fornecedor antes de estimar o custo.
+    - Corte o que não ajuda na tarefa, como histórico antigo e texto repetido.
+  example:
+    context: Resumo de reuniões
+    story: Cada transcrição tinha cerca de 12 mil tokens, e metade era cumprimento e repetição. Limpando o texto
+      antes de enviar, o custo caiu quase pela metade, e os resumos ficaram até mais claros.
+  visual:
+    type: flow
+    steps:
+      - Texto
+      - Tokens
+      - Números
+      - Modelo
+  source:
+    name: OpenAI, What are tokens and how to count them?
+    url: https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
+challenge:
+  type: choice
+  prompt: Uma API de IA cobra pelo uso. O que ela conta?
+  options:
+    - label: O número de perguntas
+      feedback: Uma pergunta pode ter 5 palavras ou um livro inteiro.
+    - label: Os pedaços de texto que entram e os que saem
+      correct: true
+      feedback: Isso! Entrada e saída contam, e a saída costuma custar mais.
+    - label: O tempo que você fica na página
+      feedback: Ficar parado não gera texto, então não custa.
+concept:
+  text: Esses pedaços são os tokens. Uma palavra pode virar um token ou vários. O custo e o limite são contados
+    neles.
+  highlight: Em português, a mesma ideia costuma gastar mais tokens do que em inglês.
+realWorld:
+  prompt: Escolha uma mensagem longa que você recebeu hoje no WhatsApp.
+  detail: Se você pagasse por palavra, quanto cortaria sem perder o sentido?
+  input:
+    type: choice
+    options:
+      - label: Quase nada
+        feedback: Mensagem enxuta. Bom prompt também é assim.
+      - label: Metade
+        feedback: É comum. Cortar excesso reduz custo e melhora a resposta.
+      - label: Quase tudo
+        feedback: Áudio transcrito costuma ser desse jeito. Limpar antes vale a pena.
+case:
+  headline: Até 15 vezes mais
+  title: Alguns idiomas pagam mais caro pela mesma frase
+  story: Em 2023, pesquisadores da Universidade de Oxford mediram quantos tokens o mesmo texto gastava em vários
+    idiomas. A diferença chegou a 15 vezes entre o mais curto e o mais longo. Quem fala certos idiomas paga
+    mais, espera mais e cabe menos texto na conversa.
+  source:
+    name: Petrov e outros, Language Model Tokenizers Introduce Unfairness Between Languages (2023)
+    url: https://arxiv.org/abs/2305.15425
+quiz:
+  question: Isso aumenta o número de tokens?
+  items:
+    - statement: Colar um documento inteiro quando só uma página importa.
+      answer: sim
+      why: Tudo que você envia conta.
+    - statement: Trocar a cor do texto na tela.
+      answer: nao
+      why: O modelo não vê a cor.
+    - statement: Pedir uma resposta de 10 parágrafos.
+      answer: sim
+      why: A saída também é contada.
+boss:
+  question: O que é um token e por que ele importa ao criar um produto com IA?
+  mustMention:
+    - token
+    - LLM
+    - context window
+  rubric: Pedaço de texto processado pelo modelo; determina custo (entrada e saída), latência e limite da
+    context window; dá exemplo de como reduzir.
+  modelAnswer: "Um token é o pedaço de texto que o LLM lê e escreve. Pode ser uma palavra ou só parte dela. Ele
+    importa por três motivos: o preço é por token, na entrada e na saída, respostas longas demoram mais, e a
+    context window tem um limite medido em tokens. Num resumo de reuniões, por exemplo, eu limparia a
+    transcrição antes de enviar e pediria uma resposta curta. Isso corta o custo sem perder qualidade."

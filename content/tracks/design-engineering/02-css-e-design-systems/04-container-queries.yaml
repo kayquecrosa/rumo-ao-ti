@@ -1,0 +1,91 @@
+title: O cartão que sabe o tamanho da própria caixa
+minutes: 5
+term:
+  term: container queries
+  aliases:
+    - consulta de container
+  definition: Regras de CSS que mudam um componente conforme o espaço da caixa onde ele está, e não conforme a
+    tela inteira.
+  why: O mesmo cartão pode ficar largo no meio da página e apertado na lateral, na mesma tela. Olhar só a
+    largura da tela não resolve.
+  when: Em componentes reutilizados em lugares de tamanhos diferentes, como cartões e widgets.
+  how:
+    - "Marque o pai com container-type: inline-size."
+    - "Escreva @container (min-width: 400px) com o visual para quando houver espaço."
+    - Deixe as media queries para a estrutura geral da página.
+  example:
+    context: Cartão de vídeo
+    story: Na área principal, capa e texto lado a lado. Na barra lateral, o mesmo cartão empilha os dois. Antes,
+      eram duas versões do componente. Com container query, virou uma só.
+  visual:
+    type: compare
+    left:
+      title: Media query
+      items:
+        - Olha a tela inteira
+    right:
+      title: Container query
+      items:
+        - Olha a caixa em volta
+  source:
+    name: MDN Web Docs, CSS container queries
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries
+challenge:
+  type: choice
+  prompt: O mesmo cartão aparece no centro (largo) e na lateral (estreito), na mesma tela. Como ele decide o visual?
+  options:
+    - label: Pela largura da tela
+      feedback: A tela é a mesma nos dois lugares. Não dá para diferenciar.
+    - label: Pela largura da caixa onde ele está
+      correct: true
+      feedback: Isso! Cada cartão olha para o próprio espaço.
+    - label: Crio dois cartões diferentes
+      feedback: Funciona, mas agora tudo precisa ser corrigido duas vezes.
+concept:
+  text: "Isso são container queries: o componente se adapta à caixa em volta, não à tela inteira."
+  highlight: Media query cuida da página. Container query cuida do componente.
+realWorld:
+  prompt: No celular, abra a tela de widgets e adicione o mesmo widget em dois tamanhos.
+  detail: O que muda entre o pequeno e o grande?
+  input:
+    type: choice
+    options:
+      - label: Aparece mais informação no grande
+        feedback: "É a ideia exata: o conteúdo responde ao espaço."
+      - label: Só aumenta tudo
+        feedback: "Uma chance perdida: o espaço extra podia mostrar mais."
+      - label: Não uso widgets
+        feedback: "Veja o widget de clima: ele é o melhor exemplo."
+case:
+  headline: 10 anos de pedidos
+  title: O recurso que diziam ser impossível
+  story: "Por cerca de uma década, desenvolvedores pediram container queries, e a resposta era que não dava: o
+    tamanho da caixa depende do conteúdo, que dependeria da caixa. A solução foi isolar a medida do pai
+    (containment). Em fevereiro de 2023, já funcionava nos principais navegadores."
+  source:
+    name: web.dev, Container queries land in stable browsers (2023)
+    url: https://web.dev/blog/cq-stable
+quiz:
+  question: Aqui a container query é melhor que a media query?
+  items:
+    - statement: Um cartão usado na lateral e no centro.
+      answer: sim
+      why: O espaço muda, mas a tela é a mesma.
+    - statement: Trocar o menu da página inteira no celular.
+      answer: nao
+      why: "É estrutura da página: media query."
+    - statement: Um widget que outros times vão encaixar onde quiserem.
+      answer: sim
+      why: Você não controla o lugar, então olhe a caixa.
+boss:
+  question: Qual é a diferença entre media query e container query?
+  mustMention:
+    - container queries
+    - media query
+    - component
+  rubric: Media query responde à viewport; container query responde ao tamanho do elemento pai; útil para
+    componentes reutilizáveis; menciona container-type ou exemplo.
+  modelAnswer: A media query olha a largura da tela inteira, então serve para a estrutura da página, como trocar
+    o menu no celular. As container queries olham a caixa onde o component está. Isso importa quando o mesmo
+    cartão aparece largo no centro e estreito na lateral, na mesma tela. Eu marco o pai com container-type e
+    escrevo a regra com @container. Assim tenho um componente só, que funciona em qualquer lugar.

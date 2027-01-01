@@ -1,0 +1,87 @@
+title: Por que a Amazon proibiu slides nas reuniões?
+minutes: 5
+term:
+  term: storytelling
+  aliases:
+    - contar histórias
+    - narrativa
+  definition: Apresentar informação como história, com personagem, conflito e mudança, para a pessoa entender e lembrar.
+  why: Listas de tarefas e números soltos se esquecem rápido. Uma história liga os fatos por causa e efeito, e
+    quem ouve acompanha o raciocínio.
+  when: Ao apresentar um projeto, defender uma decisão ou abrir uma entrevista.
+  how:
+    - Comece pela pessoa e pelo problema dela, não pela sua solução.
+    - "Mostre o conflito: o que atrapalhava e o que quase deu errado."
+    - Termine com a mudança e com o que você quer que decidam.
+  example:
+    context: Apresentação de app
+    story: 'Em vez de "fizemos 5 entrevistas e 12 telas", comece: "Dona Rita, 62 anos, desistiu de marcar o exame
+      três vezes. O botão estava escondido. Hoje ela marca sozinha em 1 minuto." Só depois mostre as telas.'
+  visual:
+    type: flow
+    steps:
+      - Pessoa
+      - Problema
+      - Virada
+      - Mudança
+  source:
+    name: Nielsen Norman Group, Persuasive Storytelling
+    url: https://www.nngroup.com/articles/persuasive-storytelling/
+challenge:
+  type: choice
+  prompt: Você tem 2 minutos para apresentar um projeto. Como começa?
+  options:
+    - label: Pela lista de ferramentas e etapas
+      feedback: Ninguém lembra de uma lista. Falta um motivo para prestar atenção.
+    - label: Pela pessoa que tinha o problema e o que ela não conseguia fazer
+      correct: true
+      feedback: Isso! Quem ouve se importa primeiro com a pessoa, depois com a tela.
+    - label: Pela tela final, bem bonita
+      feedback: Sem o problema, ninguém sabe se ela é boa.
+concept:
+  text: "Isso é storytelling: contar com pessoa, problema, virada e mudança. Você já faz isso em vídeo."
+  highlight: "Seu trabalho com vídeo é vantagem aqui: gancho, conflito e final servem para apresentar design."
+realWorld:
+  prompt: Abra um vídeo curto que prendeu você hoje.
+  detail: O que segurou sua atenção nos 3 primeiros segundos?
+  input:
+    type: choice
+    options:
+      - label: Uma pergunta ou um mistério
+        feedback: "Use igual: abra a apresentação com uma pergunta."
+      - label: Uma pessoa com um problema
+        feedback: É a abertura mais forte para um projeto de UX.
+      - label: O visual
+        feedback: Funciona, mas o que faz ficar até o fim é a história.
+case:
+  headline: 6 páginas
+  title: A Amazon trocou os slides por textos
+  story: Jeff Bezos contou aos acionistas que a empresa não usa PowerPoint em reuniões. Quem propõe algo escreve
+    um texto de até 6 páginas, com começo, meio e fim, e todos leem em silêncio antes de discutir. A narrativa
+    obriga a ligar as ideias, coisa que tópicos soltos escondem.
+  source:
+    name: Jeff Bezos, carta aos acionistas de 2017, Amazon
+    url: https://www.aboutamazon.com/news/company-news/2017-letter-to-shareholders
+quiz:
+  question: Isso é bom storytelling numa apresentação?
+  items:
+    - statement: Mostrar o que quase deu errado e como você resolveu.
+      answer: sim
+      why: O conflito prende e mostra raciocínio.
+    - statement: Ler em voz alta todos os tópicos do slide.
+      answer: nao
+      why: É lista, sem ligação entre as partes.
+    - statement: Inventar um usuário que nunca existiu.
+      answer: nao
+      why: História de projeto precisa ser verdadeira.
+boss:
+  question: Como você usaria storytelling para apresentar um projeto de UX em 2 minutos?
+  mustMention:
+    - storytelling
+    - user
+  rubric: Começa pela pessoa e pelo problema, mostra o conflito ou decisão, termina com a mudança e o resultado;
+    história verdadeira e curta.
+  modelAnswer: 'Eu uso storytelling como num vídeo: gancho, conflito e final. Começo pelo user e pelo problema,
+    por exemplo "Dona Rita desistiu de marcar o exame três vezes". Depois mostro o conflito: descobrimos nos
+    testes que o botão estava escondido e que a primeira solução confundiu mais ainda. Fecho com a mudança,
+    "hoje ela marca em 1 minuto", e com o número geral. A história é sempre real, vinda da pesquisa.'

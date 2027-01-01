@@ -1,0 +1,90 @@
+title: A pizza que foi parar na Suprema Corte
+minutes: 5
+term:
+  term: WCAG
+  aliases:
+    - diretrizes de acessibilidade
+    - acessibilidade
+  definition: As regras internacionais que dizem o que uma página precisa ter para pessoas com deficiência
+    conseguirem usar.
+  why: Sem um padrão, "acessível" vira opinião. As WCAG trazem critérios que dá para testar, e leis de vários
+    países se apoiam nelas.
+  when: Do desenho ao código, em todo produto. O nível AA é a meta mais usada no mercado.
+  how:
+    - "Lembre dos 4 princípios: perceptível, operável, compreensível e robusto."
+    - "Mire no nível AA: contraste, teclado, textos alternativos e rótulos."
+    - Teste com ferramenta automática, com teclado e, se puder, com pessoas.
+  example:
+    context: App de reservas
+    story: "Antes do lançamento, o time passou uma lista AA: achou 6 textos com contraste baixo, 2 campos sem
+      rótulo e um menu que não abria no teclado. Corrigiram em 2 dias. Depois do lançamento, teria virado
+      refação."
+  visual:
+    type: parts
+    steps:
+      - Perceptível
+      - Operável
+      - Compreensível
+      - Robusto
+  source:
+    name: W3C, WCAG 2 Overview
+    url: https://www.w3.org/WAI/standards-guidelines/wcag/
+challenge:
+  type: choice
+  prompt: 'Um cliente diz: "acessibilidade é só para cego". Qual a melhor resposta?'
+  options:
+    - label: Verdade, dá para deixar para depois
+      feedback: Muita gente fica de fora, e corrigir depois custa mais.
+    - label: Também ajuda quem está no sol, com o braço quebrado, com pouca visão ou só com teclado
+      correct: true
+      feedback: Isso! Deficiência pode ser permanente, temporária ou de situação.
+    - label: Basta aumentar a letra
+      feedback: Ajuda alguns, mas não resolve teclado, contraste ou leitor de tela.
+concept:
+  text: As regras que tornam isso testável são as WCAG. Têm três níveis, A, AA e AAA. O mercado mira no AA.
+  highlight: "Quatro princípios: perceptível, operável, compreensível e robusto."
+realWorld:
+  prompt: No celular, aumente o tamanho do texto nas configurações e abra seu app de banco.
+  detail: O que aconteceu com a tela?
+  input:
+    type: choice
+    options:
+      - label: Tudo se adaptou
+        feedback: Alguém pensou nisso. É um critério das WCAG.
+      - label: Textos cortados ou em cima uns dos outros
+        feedback: "Falha comum: tela feita só para um tamanho de letra."
+      - label: Nada mudou
+        feedback: O app ignora sua preferência. Para quem enxerga pouco, isso é uma barreira.
+case:
+  headline: Domino's x Robles
+  title: Um cliente cego processou a Domino's e venceu
+  story: Guillermo Robles, que é cego, não conseguiu pedir pizza no site e no app da Domino's com o leitor de
+    tela. A empresa tentou levar o caso à Suprema Corte dos EUA, que se recusou a ouvir em 2019, e o processo
+    seguiu. Virou referência de que sites também precisam ser acessíveis.
+  source:
+    name: CNBC, Supreme Court hands victory to blind man who sued Domino's (2019)
+    url: https://www.cnbc.com/2019/10/07/dominos-supreme-court.html
+quiz:
+  question: Isso faz parte das WCAG?
+  items:
+    - statement: Legendas em vídeos.
+      answer: sim
+      why: Está no princípio perceptível.
+    - statement: Usar a mesma cor da marca em todas as telas.
+      answer: nao
+      why: É identidade visual, não acessibilidade.
+    - statement: Conseguir usar tudo só com o teclado.
+      answer: sim
+      why: Está no princípio operável.
+boss:
+  question: O que são as WCAG e que nível você buscaria num projeto?
+  mustMention:
+    - WCAG
+    - AA
+    - accessibility
+  rubric: Padrão internacional do W3C com critérios testáveis, 4 princípios, níveis A/AA/AAA; AA é a meta usual.
+    Cita como verificar.
+  modelAnswer: "As WCAG são o padrão internacional de accessibility do W3C, com critérios que dá para testar.
+    Têm quatro princípios: perceptível, operável, compreensível e robusto. Eu miraria no nível AA, que é o
+    mais pedido por leis e empresas. Na prática, confiro contraste, uso por teclado, textos alternativos e
+    rótulos, com ferramenta automática e teste manual, desde o design, porque corrigir no fim custa mais."

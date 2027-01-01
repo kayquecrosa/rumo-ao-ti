@@ -1,0 +1,89 @@
+title: Como provar que o seu design funcionou?
+minutes: 5
+term:
+  term: UX metrics
+  aliases:
+    - métricas de UX
+    - HEART
+  definition: Números que mostram se a experiência melhorou, como a taxa de tarefas concluídas, o tempo gasto e os erros.
+  why: Sem medir, "ficou melhor" é só opinião. Números ligam o design ao resultado do negócio e ajudam a decidir
+    o que melhorar depois.
+  when: Antes de começar, para ter a base de comparação, e depois do lançamento, para ver o que mudou.
+  how:
+    - Escolha um objetivo claro, como "mais gente termina o cadastro".
+    - Escolha uma ou duas medidas que mostram isso, como task success rate e tempo.
+    - Meça antes, mude, meça depois e compare.
+  example:
+    context: App de agendamento
+    story: 'De cada 10 pessoas no teste, 6 conseguiam remarcar uma consulta (60% de sucesso). O time deixou o
+      botão "remarcar" na tela inicial e testou de novo: 9 de cada 10 conseguiram. Esse número foi o que
+      convenceu a diretoria.'
+  visual:
+    type: flow
+    steps:
+      - Objetivo
+      - Medir antes
+      - Mudar
+      - Medir depois
+  source:
+    name: Rodden, Hutchinson e Fu, Google, Measuring the User Experience on a Large Scale (HEART, CHI 2010)
+    url: https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/
+challenge:
+  type: choice
+  prompt: Você redesenhou o cadastro de um app. O que prova que ficou melhor?
+  options:
+    - label: O time achou bem mais bonito
+      feedback: O time não é o usuário, e beleza não mostra se funciona.
+    - label: A parcela de pessoas que termina o cadastro subiu de 60% para 85%
+      correct: true
+      feedback: Isso! Um número ligado ao objetivo, com antes e depois.
+    - label: O app teve mais downloads no mês
+      feedback: Pode ser efeito de propaganda. Não mede o cadastro.
+concept:
+  text: "Esses números são UX metrics. A mais simples é a task success rate: de cada 100 pessoas, quantas
+    conseguem completar a tarefa."
+  highlight: "O Google resume em HEART: Happiness, Engagement, Adoption, Retention e Task success."
+realWorld:
+  prompt: Abra as estatísticas de um post ou vídeo seu.
+  detail: Qual número mostra melhor se ele cumpriu o objetivo?
+  input:
+    type: choice
+    options:
+      - label: Visualizações
+        feedback: Mostram alcance. Dizem pouco sobre o que a pessoa fez depois.
+      - label: Retenção ou tempo assistido
+        feedback: Ótimo sinal de interesse. É parente do Engagement do HEART.
+      - label: Mensagens ou pedidos de orçamento
+        feedback: Ligado direto ao resultado. É o tipo de número que convence.
+case:
+  headline: HEART
+  title: O Google criou uma sigla para medir a experiência
+  story: Em 2010, três pesquisadores do Google publicaram o HEART, um jeito de medir a experiência de milhões de
+    pessoas. Para cada produto, o time escolhe objetivos, depois os sinais e só no fim as métricas. A ordem
+    evita medir só o que é fácil de medir.
+  source:
+    name: Google Research, CHI 2010
+    url: https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/
+quiz:
+  question: Isso é uma métrica de UX?
+  items:
+    - statement: Tempo médio para concluir um Pix.
+      answer: sim
+      why: Mede o esforço de uma tarefa real.
+    - statement: O número de telas que o designer entregou.
+      answer: nao
+      why: Mede trabalho feito, não a experiência.
+    - statement: Quantas pessoas erram a senha na primeira tentativa.
+      answer: sim
+      why: Erros mostram onde a experiência trava.
+boss:
+  question: Como você mede se uma mudança de design deu certo?
+  mustMention:
+    - UX metrics
+    - task success rate
+  rubric: Define objetivo, escolhe métricas ligadas a ele (task success rate, tempo, erros, retenção), mede
+    antes e depois e compara; evita métricas de vaidade.
+  modelAnswer: Eu começo pelo objetivo e escolho UX metrics ligadas a ele. Se quero que mais gente remarque
+    consultas, meço a task success rate, o tempo e os erros antes da mudança. Depois do redesign, meço de novo
+    e comparo. Por exemplo, ir de 60% para 90% de sucesso prova o ganho melhor do que dizer que ficou bonito.
+    Evito números de vaidade, como downloads, que não mostram a experiência.

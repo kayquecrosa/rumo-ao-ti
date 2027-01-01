@@ -1,0 +1,89 @@
+title: Segurança não é só guardar segredo
+minutes: 5
+term:
+  term: CIA triad
+  aliases:
+    - tríade CIA
+    - confidencialidade, integridade e disponibilidade
+  definition: "Os três objetivos da segurança: confidencialidade (só vê quem pode), integridade (ninguém altera
+    sem permissão) e disponibilidade (funciona quando precisa)."
+  why: Muita gente pensa só em segredo. A tríade lembra que um dado alterado ou um sistema fora do ar também são
+    falhas de segurança.
+  when: Ao avaliar riscos, desenhar um sistema ou explicar o impacto de um ataque.
+  how:
+    - "Para cada dado, pergunte: e se vazar? E se mudarem? E se sumir?"
+    - Veja qual dos três pesa mais no seu caso.
+    - "Escolha proteções para cada um: criptografia, registro de mudanças, backup."
+  example:
+    context: Clínica médica
+    story: Vazar um exame fere a confidencialidade. Alguém trocar o tipo sanguíneo fere a integridade. O sistema
+      cair durante uma cirurgia fere a disponibilidade. Os três são graves, por motivos diferentes.
+  visual:
+    type: parts
+    steps:
+      - Confidentiality
+      - Integrity
+      - Availability
+  source:
+    name: "NIST, Glossary: CIA"
+    url: https://csrc.nist.gov/glossary/term/cia
+challenge:
+  type: choice
+  prompt: Um vírus travou todos os computadores de um hospital. Nenhum dado vazou. Foi uma falha de segurança?
+  options:
+    - label: Não, porque nada vazou
+      feedback: Segurança também é o sistema funcionar quando se precisa dele.
+    - label: Sim, porque ninguém consegue usar o sistema
+      correct: true
+      feedback: Isso! A disponibilidade foi quebrada.
+    - label: Só se alguém pagar resgate
+      feedback: O dano já aconteceu, com ou sem pagamento.
+concept:
+  text: "São três objetivos, a CIA triad: Confidentiality (sigilo), Integrity (sem alteração) e Availability
+    (funcionando)."
+  highlight: "Pergunte sempre: e se vazar? E se mudarem? E se sumir?"
+realWorld:
+  prompt: Pense no app do seu banco.
+  detail: O que te assustaria mais?
+  input:
+    type: choice
+    options:
+      - label: Alguém ver meu saldo
+        feedback: Confidencialidade.
+      - label: Alguém mudar meu saldo
+        feedback: Integridade. Para bancos, costuma ser a mais crítica.
+      - label: Não conseguir pagar no caixa
+        feedback: Disponibilidade. Só percebemos quando falta.
+case:
+  headline: US$ 300 milhões
+  title: O vírus que parou navios no mundo todo
+  story: Em junho de 2017, o vírus NotPetya travou os sistemas da Maersk, gigante de navios de carga. Portos
+    pararam, e a equipe voltou ao papel e ao WhatsApp. Foram cerca de 10 dias reinstalando milhares de
+    máquinas, com perda de até 300 milhões de dólares.
+  source:
+    name: Wired, The Untold Story of NotPetya (2018)
+    url: https://www.wired.com/story/notpetya-cyberattack-ukraine-russia-code-crashed-the-world/
+quiz:
+  question: Isso é uma falha de integridade?
+  items:
+    - statement: Alguém alterou a nota de um aluno no sistema.
+      answer: sim
+      why: O dado foi mudado sem permissão.
+    - statement: O site saiu do ar por 3 horas.
+      answer: nao
+      why: Isso é disponibilidade.
+    - statement: A lista de clientes apareceu na internet.
+      answer: nao
+      why: Isso é confidencialidade.
+boss:
+  question: Explique a CIA triad com um exemplo para cada parte.
+  mustMention:
+    - confidentiality
+    - integrity
+    - availability
+  rubric: Define corretamente os três e dá exemplo de cada um, idealmente no mesmo contexto.
+  modelAnswer: "A CIA triad são os três objetivos da segurança. Numa clínica: confidentiality é só o médico e o
+    paciente verem o exame. Integrity é ninguém alterar o tipo sanguíneo sem permissão. Availability é o
+    sistema funcionar durante a cirurgia. Uso isso para avaliar risco: para cada dado, pergunto o que acontece
+    se vazar, se mudar e se sumir. Um vírus que trava tudo sem vazar nada ainda é falha de segurança, porque
+    quebra a availability."

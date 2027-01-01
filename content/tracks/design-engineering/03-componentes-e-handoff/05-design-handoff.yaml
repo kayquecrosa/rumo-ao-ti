@@ -1,0 +1,88 @@
+title: O avião que não encaixava nos próprios fios
+minutes: 5
+term:
+  term: design handoff
+  aliases:
+    - handoff
+    - passagem para desenvolvimento
+  definition: A passagem do design para quem vai programar, com medidas, estados, textos e regras de comportamento.
+  why: O desenho mostra uma tela parada. Quem programa precisa saber o que acontece com texto longo, erro,
+    celular pequeno e animação. Sem isso, cada um adivinha.
+  when: Durante todo o projeto, em conversas curtas, e com mais detalhe antes de começar a programar.
+  how:
+    - Mostre cedo para quem vai programar e pergunte o que é difícil.
+    - Entregue todos os estados, tamanhos e textos reais, usando nomes de tokens.
+    - Acompanhe a construção e revise no aparelho, não só no Figma.
+  example:
+    context: Tela de perfil
+    story: O desenho tinha o nome "Ana". No app, "Maria Aparecida dos Santos Oliveira" quebrou tudo. No handoff
+      seguinte, a designer incluiu nome longo, sem foto e com erro. A tela saiu certa de primeira.
+  visual:
+    type: flow
+    steps:
+      - Conversa cedo
+      - Estados e medidas
+      - Construção
+      - Revisão no aparelho
+  source:
+    name: Figma, Guide to Dev Mode
+    url: https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode
+challenge:
+  type: choice
+  prompt: Você terminou o design de uma tela. O que manda para quem vai programar?
+  options:
+    - label: Um print da tela pronta
+      feedback: Faltam medidas, estados e o que acontece quando dá erro.
+    - label: O link do Figma e "qualquer coisa me chama"
+      feedback: A pessoa vai adivinhar o que você não explicou.
+    - label: A tela com estados, textos reais, nomes de tokens e uma conversa rápida
+      correct: true
+      feedback: Isso! Menos adivinhação, menos retrabalho.
+concept:
+  text: "Essa passagem é o design handoff. Não é um arquivo no fim: é uma conversa que começa cedo."
+  highlight: "O design engineer vale muito aqui: entende os dois lados e reduz o que se perde."
+realWorld:
+  prompt: Pense na última vez que passou um projeto de vídeo para outra pessoa.
+  detail: O que faltou?
+  input:
+    type: choice
+    options:
+      - label: Fontes ou arquivos
+        feedback: Igual a um design sem os tokens e as imagens.
+      - label: Explicar o que o cliente queria
+        feedback: O porquê é a parte mais esquecida de todo handoff.
+      - label: Nunca passei para ninguém
+        feedback: Imagine que passa amanhã. O que só você sabe?
+case:
+  headline: Quase 2 anos de atraso
+  title: Os cabos do A380 eram curtos demais
+  story: Times da Airbus na Alemanha e na França usavam versões diferentes do mesmo programa de desenho. Quando
+    as partes do A380 se juntaram em Toulouse, os cabos feitos em Hamburgo não encaixavam. A entrega atrasou
+    cerca de 2 anos e custou bilhões de euros.
+  source:
+    name: "Bloomberg, Airbus: First, Blame the Software (2006)"
+    url: https://www.bloomberg.com/news/articles/2006-10-04/airbus-first-blame-the-software
+quiz:
+  question: Isso faz parte de um bom handoff?
+  items:
+    - statement: Mostrar como a tela fica com um nome bem longo.
+      answer: sim
+      why: É no caso extremo que a tela quebra.
+    - statement: Enviar tudo no último dia, sem conversa.
+      answer: nao
+      why: Quem programa descobre os problemas tarde.
+    - statement: Usar os mesmos nomes de tokens do código.
+      answer: sim
+      why: Evita tradução e erro de valor.
+boss:
+  question: Como você conduz o design handoff para um time de desenvolvimento?
+  mustMention:
+    - design handoff
+    - design token
+    - component states
+  rubric: Envolve devs cedo, entrega estados, medidas, textos reais e tokens, explica comportamento, acompanha e
+    revisa no produto real.
+  modelAnswer: Para mim, o design handoff não é um arquivo no fim, é uma conversa que começa cedo. Mostro a
+    ideia para quem vai programar e pergunto o que é difícil. Depois entrego os component states, textos
+    reais, casos extremos, como nome longo, e os design tokens com os mesmos nomes do código. Durante a
+    construção, fico disponível e reviso no aparelho. Assim se evita que cada um adivinhe o que faltou.

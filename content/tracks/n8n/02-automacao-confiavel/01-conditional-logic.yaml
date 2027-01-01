@@ -1,0 +1,91 @@
+title: Nem todo cliente merece a mesma mensagem
+minutes: 5
+term:
+  term: conditional logic
+  aliases:
+    - lógica condicional
+    - IF
+    - Switch
+  definition: Regras que fazem o workflow seguir caminhos diferentes conforme os dados, como "se for acima de
+    mil, avise o gerente".
+  why: O mundo real tem exceções. Sem caminhos diferentes, todo mundo recebe o mesmo tratamento, até quem não
+    devia.
+  when: Quando a resposta certa depende de um valor, um tipo ou uma situação. IF para dois caminhos, Switch para
+    vários.
+  how:
+    - 'Escreva a regra em português: "se ___, então ___, senão ___".'
+    - Teste cada caminho com um exemplo, inclusive o valor exato do limite.
+    - Tenha sempre um caminho padrão para o que você não previu.
+  example:
+    context: Pedidos de orçamento
+    story: Se é cliente antigo, vai para a lista de prioridade. Se é novo, recebe o portfólio. Se o campo veio
+      vazio, cai no caminho padrão e avisa você. Esse último caminho salvou 4 pedidos no primeiro mês.
+  visual:
+    type: flow
+    steps:
+      - Dado chega
+      - Regra confere
+      - Segue o caminho certo
+  source:
+    name: n8n Docs, Splitting with conditionals
+    url: https://docs.n8n.io/flow-logic/splitting/
+challenge:
+  type: choice
+  prompt: 'Regra: "acima de R$ 1.000, avisar o gerente". Chega um pedido de exatamente R$ 1.000. O que acontece?'
+  options:
+    - label: Avisa, porque é mil
+      feedback: '"Acima de" não inclui o próprio valor.'
+    - label: Não avisa, e vale confirmar se era isso que queriam
+      correct: true
+      feedback: Isso! O limite exato é onde mais nasce erro.
+    - label: Dá erro no sistema
+      feedback: Não dá erro. Só segue o outro caminho, em silêncio.
+concept:
+  text: "Isso é conditional logic: o workflow confere uma regra e escolhe o caminho. No n8n, são os nodes IF e
+    Switch."
+  highlight: "Teste sempre três casos: abaixo, acima e exatamente no limite."
+realWorld:
+  prompt: Pense nas mensagens que você manda para clientes.
+  detail: Quantos tipos de cliente recebem uma resposta diferente?
+  input:
+    type: choice
+    options:
+      - label: 1, todos iguais
+        feedback: "Comece com um IF simples: cliente novo ou antigo."
+      - label: 2 ou 3
+        feedback: Perfeito para IF ou Switch.
+      - label: 4 ou mais
+        feedback: Use Switch e um caminho padrão para o resto.
+case:
+  headline: Fora do horário
+  title: O caminho que quase todo mundo esquece
+  story: 'A documentação do n8n mostra o Switch com uma saída extra, chamada fallback, para o que não combina
+    com nenhuma regra. Quem programa conhece bem a ideia: sem um "senão", o caso inesperado some sem aviso, e
+    você só descobre quando o cliente reclama.'
+  source:
+    name: n8n Docs, Switch node
+    url: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.switch/
+quiz:
+  question: Isso pede conditional logic?
+  items:
+    - statement: Mandar em português ou inglês conforme o país.
+      answer: sim
+      why: O dado decide o caminho.
+    - statement: Salvar todo formulário na mesma planilha.
+      answer: nao
+      why: Todos seguem igual, sem decisão.
+    - statement: Avisar você só quando a nota do cliente for baixa.
+      answer: sim
+      why: A regra olha o valor da nota.
+boss:
+  question: Como você garante que as condições de um workflow cobrem todos os casos?
+  mustMention:
+    - conditional logic
+    - IF
+    - Switch
+  rubric: Escreve regras em linguagem simples, testa abaixo/acima/limite, valores vazios, caminho padrão
+    (fallback), monitora.
+  modelAnswer: "Primeiro escrevo a regra em português: se isto, então aquilo, senão outra coisa. Uso IF para
+    dois caminhos e Switch para vários. Depois testo a conditional logic com quatro casos: abaixo do limite,
+    acima, exatamente no limite e com o campo vazio. Sempre deixo um caminho padrão, para o caso inesperado
+    não sumir em silêncio, e ele me avisa. É ali que descubro o que eu não tinha previsto."

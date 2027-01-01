@@ -1,0 +1,89 @@
+title: A ferramenta de acessibilidade que pode piorar tudo
+minutes: 5
+term:
+  term: ARIA
+  aliases:
+    - Accessible Rich Internet Applications
+  definition: Atributos extras no HTML que explicam ao leitor de tela o papel, o nome e o estado de um componente.
+  why: "O HTML não tem tag para tudo, como abas ou um aviso que aparece sozinho. O ARIA preenche esses buracos,
+    mas só descreve: não cria comportamento."
+  when: "Só quando não existe uma tag HTML que resolva. A primeira regra do ARIA é: não use ARIA se o HTML já faz."
+  how:
+    - "Procure antes uma tag nativa: button, details, dialog."
+    - Se faltar informação, acrescente nome (aria-label) ou estado (aria-expanded).
+    - Teste com um leitor de tela, como o VoiceOver do iPhone.
+  example:
+    context: Botão só com ícone
+    story: O botão de fechar era um X sem texto. O leitor de tela dizia só "botão". Com aria-label="Fechar",
+      passou a dizer "Fechar, botão". Aqui o ARIA ajuda, porque não havia texto visível.
+  visual:
+    type: flow
+    steps:
+      - Existe tag HTML?
+      - Use a tag
+      - Não existe?
+      - Aí sim, ARIA
+  source:
+    name: "W3C, ARIA Authoring Practices Guide: No ARIA is better than bad ARIA"
+    url: https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/
+challenge:
+  type: choice
+  prompt: Você precisa de um botão. Qual é a melhor escolha?
+  options:
+    - label: div com role="button"
+      feedback: O leitor anuncia botão, mas o teclado continua sem funcionar.
+    - label: button com role="button"
+      feedback: Funciona, mas o role é repetido e inútil.
+    - label: button, sem nada extra
+      correct: true
+      feedback: Isso! A tag nativa já diz tudo e já funciona.
+concept:
+  text: Esses atributos extras são o ARIA. Ele descreve o componente para o leitor de tela, mas não cria
+    comportamento.
+  highlight: "Primeira regra: se existe uma tag HTML que faz isso, use a tag."
+realWorld:
+  prompt: Peça à Siri "ativar VoiceOver" por 30 segundos, abra um app e toque nos ícones. Depois "desativar
+    VoiceOver".
+  detail: O que ele falou nos botões que só têm ícone?
+  input:
+    type: choice
+    options:
+      - label: Um nome claro, como "Buscar"
+        feedback: Alguém deu nome aos ícones.
+      - label: Só "botão" ou um código estranho
+        feedback: Falta o nome. Um aria-label resolveria na web.
+      - label: Prefiro não ligar agora
+        feedback: Tudo bem. Procure um vídeo de alguém usando VoiceOver.
+case:
+  headline: 57 contra 27 erros
+  title: Páginas com ARIA tinham o dobro de erros
+  story: "Na análise de 2025 da WebAIM, páginas com ARIA tinham em média 57 erros detectáveis, contra 27 nas
+    páginas sem ARIA. Elas também costumam ser mais complexas, então o ARIA não é o único culpado, mas o
+    recado é claro: usar mal é fácil."
+  source:
+    name: WebAIM, The WebAIM Million 2025
+    url: https://webaim.org/projects/million/2025
+quiz:
+  question: Aqui vale a pena usar ARIA?
+  items:
+    - statement: Dar nome a um botão que só tem um ícone.
+      answer: sim
+      why: Não há texto visível para o leitor de tela ler.
+    - statement: Dizer que um h1 é um título.
+      answer: nao
+      why: A tag h1 já diz isso.
+    - statement: Avisar se um menu está aberto ou fechado.
+      answer: sim
+      why: É o papel do aria-expanded.
+boss:
+  question: O que é ARIA e quando você não deve usar?
+  mustMention:
+    - ARIA
+    - semantic HTML
+    - screen reader
+  rubric: Atributos que dão papel, nome e estado para tecnologias assistivas; não adicionam comportamento;
+    evitar quando há tag nativa; testar.
+  modelAnswer: "ARIA é um conjunto de atributos que informa ao screen reader o papel, o nome e o estado de um
+    componente. Ele só descreve, não cria comportamento: uma div com role de botão continua sem teclado. Por
+    isso prefiro semantic HTML e só uso ARIA quando falta informação, como dar nome a um botão de ícone com
+    aria-label ou avisar se um menu está aberto com aria-expanded. Depois testo com VoiceOver."

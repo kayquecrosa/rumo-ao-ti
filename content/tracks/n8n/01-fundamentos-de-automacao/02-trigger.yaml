@@ -1,0 +1,87 @@
+title: O que faz o alarme tocar?
+minutes: 5
+term:
+  term: trigger
+  aliases:
+    - gatilho
+  definition: "O evento que inicia um workflow: um horário, uma mensagem, um formulário enviado ou um pedido de
+    outro sistema."
+  why: Sem um início claro, alguém precisa lembrar de apertar um botão. O trigger faz a automação começar na
+    hora certa, sozinha.
+  when: É sempre o primeiro passo de um workflow. Escolha pelo que acontece no mundo real.
+  how:
+    - 'Pergunte: "o que precisa acontecer para isto começar?".'
+    - Prefira ser avisado (webhook) a ficar perguntando de tempos em tempos.
+    - Se usar horário, confira o fuso, como America/Sao_Paulo.
+  example:
+    context: Lembrete de gravação
+    story: Um trigger de horário roda todo dia às 18h, olha a agenda de amanhã e manda mensagem para cada cliente.
+      Outro trigger, de formulário, roda na hora em que alguém pede orçamento.
+  visual:
+    type: flow
+    steps:
+      - Evento
+      - Trigger dispara
+      - Workflow roda
+  source:
+    name: n8n Docs, Trigger nodes
+    url: https://docs.n8n.io/integrations/builtin/trigger-nodes/
+challenge:
+  type: choice
+  prompt: Você quer mandar "obrigado" assim que o cliente paga. O que deve iniciar o workflow?
+  options:
+    - label: Um horário, toda segunda às 9h
+      feedback: O cliente pagaria na terça e esperaria 6 dias.
+    - label: Você, apertando um botão
+      feedback: Vai esquecer. A ideia é não depender disso.
+    - label: O aviso de pagamento confirmado
+      correct: true
+      feedback: Isso! O próprio evento dispara, na hora.
+concept:
+  text: "Esse evento inicial é o trigger. Todo workflow começa com um: horário, mensagem, formulário ou webhook."
+  highlight: 'Regra prática: descreva com "quando ___ acontecer, faça ___". O primeiro espaço é o trigger.'
+realWorld:
+  prompt: Abra o app Atalhos do iPhone, na aba Automação, ou as rotinas do Android.
+  detail: Que gatilhos ele oferece?
+  input:
+    type: choice
+    options:
+      - label: Horário, lugar, bateria
+        feedback: São triggers como os do n8n, só que no celular.
+      - label: Já uso alguma automação
+        feedback: Então você já criou um trigger. Diga isso numa entrevista.
+      - label: Não achei
+        feedback: Procure por "Atalhos" na busca do iPhone. Vale conhecer.
+case:
+  headline: IFTTT
+  title: O nome do app já era a explicação
+  story: 'Em 2010, nasceu o IFTTT, sigla de "If This Then That": se isto, então aquilo. A pessoa escolhia um
+    gatilho e uma ação, como "se eu postar uma foto, salve no Dropbox". Essa frase simples ensinou automação a
+    milhões de pessoas que não programavam.'
+  source:
+    name: IFTTT, What is IFTTT?
+    url: https://ifttt.com/explore/new_to_ifttt
+quiz:
+  question: Isso é um trigger?
+  items:
+    - statement: Um email novo chegou.
+      answer: sim
+      why: É um evento que pode iniciar o workflow.
+    - statement: Salvar os dados na planilha.
+      answer: nao
+      why: Isso é uma ação, um passo do meio.
+    - statement: Todo dia útil às 8h.
+      answer: sim
+      why: Horário também é gatilho.
+boss:
+  question: O que é um trigger e como você escolhe o certo para uma automação?
+  mustMention:
+    - trigger
+    - webhook
+    - workflow
+  rubric: Evento que inicia o workflow; tipos (agenda, webhook, app, manual); escolher pelo evento real e pela
+    urgência; webhook é melhor que verificar periodicamente quando disponível.
+  modelAnswer: O trigger é o evento que inicia o workflow. Pode ser um horário, uma mensagem, um formulário ou
+    um webhook. Para escolher, completo a frase "quando isto acontecer, faça aquilo". Se preciso agradecer um
+    pagamento na hora, uso o webhook do sistema de pagamento, e não um horário fixo, porque a resposta é
+    imediata e não gasta execuções à toa. Para um resumo diário, o horário é o certo, com o fuso conferido.

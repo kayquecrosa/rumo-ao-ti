@@ -1,0 +1,88 @@
+title: Qual tarefa chata você já fez 100 vezes?
+minutes: 5
+term:
+  term: workflow automation
+  aliases:
+    - automação de workflows
+    - iPaaS
+  definition: Fazer um sistema executar sozinho uma sequência de passos entre vários apps, sempre que algo acontece.
+  why: Copiar dados de um app para outro gasta horas e gera erro. A automação faz igual toda vez e libera a
+    pessoa para o que exige julgamento.
+  when: Quando a tarefa se repete, segue regras claras e envolve dois ou mais sistemas.
+  how:
+    - Escreva a tarefa como você faz hoje, passo a passo.
+    - Marque o que a inicia e qual é o resultado esperado.
+    - Automatize primeiro a parte mais repetitiva e confira os resultados por alguns dias.
+  example:
+    context: Pedido de orçamento
+    story: O cliente preenche um formulário. O workflow salva na planilha, cria uma pasta no Drive, manda uma
+      mensagem de confirmação e avisa você. O que levava 10 minutos por cliente passou a levar zero.
+  visual:
+    type: flow
+    steps:
+      - Algo acontece
+      - Passo 1
+      - Passo 2
+      - Resultado
+  source:
+    name: n8n Docs, Workflows
+    url: https://docs.n8n.io/workflows/
+challenge:
+  type: choice
+  prompt: Qual destas tarefas você automatizaria primeiro?
+  options:
+    - label: Escolher a melhor música para cada vídeo
+      feedback: Exige gosto e contexto. Deixe com você.
+    - label: Copiar os dados do formulário para a planilha e avisar o cliente
+      correct: true
+      feedback: Isso! Repetitiva, com regra clara e entre dois sistemas.
+    - label: Negociar o preço com um cliente difícil
+      feedback: Exige conversa e julgamento humano.
+concept:
+  text: "Isso é workflow automation: uma sequência de passos entre apps que roda sozinha quando algo acontece."
+  highlight: Se você consegue escrever a tarefa como receita, dá para automatizar.
+realWorld:
+  prompt: Pense na sua semana de trabalho com vídeo.
+  detail: Qual tarefa você faz igual toda vez?
+  input:
+    type: choice
+    options:
+      - label: Enviar arquivos e links para clientes
+        feedback: "Ótima candidata: gatilho claro e passos fixos."
+      - label: Cobrar e confirmar pagamentos
+        feedback: Também boa. Comece com lembretes automáticos.
+      - label: Responder as mesmas perguntas
+        feedback: Dá para automatizar uma parte, com você nos casos especiais.
+case:
+  headline: US$ 2,5 bilhões
+  title: A ferramenta alemã que virou febre na IA
+  story: O n8n nasceu em Berlim, em 2019, como ferramenta de automação com código aberto para consulta. Quando
+    ganhou agentes de IA, disparou. Em outubro de 2025, recebeu 180 milhões de dólares de investidores, com a
+    Nvidia entre eles, e passou a valer 2,5 bilhões.
+  source:
+    name: n8n, Series C (2025)
+    url: https://blog.n8n.io/series-c/
+quiz:
+  question: Vale a pena automatizar isso?
+  items:
+    - statement: Mandar o mesmo lembrete na véspera de cada gravação.
+      answer: sim
+      why: Regra fixa, repetida e fácil de testar.
+    - statement: Uma tarefa que você faz uma vez por ano, em 5 minutos.
+      answer: nao
+      why: Montar custaria mais do que fazer.
+    - statement: Guardar em uma pasta todo anexo que chega de um cliente.
+      answer: sim
+      why: Repetitivo e sem decisão.
+boss:
+  question: Como você decide se vale a pena automatizar uma tarefa?
+  mustMention:
+    - workflow automation
+    - workflow
+  rubric: "Critérios: frequência, regras claras, tempo gasto, risco de erro, custo de montar e manter; começar
+    pequeno e monitorar."
+  modelAnswer: "Eu olho quatro coisas: quantas vezes a tarefa se repete, se ela segue regras claras, quanto
+    tempo gasta e quanto custa um erro. Se é frequente e dá para escrever como receita, workflow automation
+    vale a pena. Por exemplo, copiar o formulário para a planilha e avisar o cliente. Se exige julgamento, eu
+    mantenho uma pessoa. Começo com um workflow pequeno, comparo com o jeito manual por alguns dias e só
+    depois amplio."
