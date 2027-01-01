@@ -134,3 +134,34 @@ Each entry records what was decided, the alternatives considered and why.
 - **Alternatives:** One SVG per term (66 more components to write and maintain); images (heavy, no dark mode, no text for screen readers).
 - **Why:** The shape carries meaning: arrows are only used when order matters. The drawings are real HTML lists and text, so they follow the theme and are read by screen readers. In the tracks page, only the module in progress starts open, because 85 rows at once made the page too long on a phone.
 - **Content rule:** every company case has a source, and a case that could not be confirmed was rewritten or replaced.
+
+## 023. Streak, freeze and XP are computed from history
+
+- **Decision:** The database stores only what happened: study time per day, reviews, missions and projects. A pure function (`computeGame`) replays those days and returns the streak, the freeze, the XP and the current week.
+- **Alternatives:** Counters in the database, updated by a job at midnight (costs money every night, and a missed run leaves wrong numbers).
+- **Why:** No scheduled job, and the rules are covered by tests that need no database. Changing a rule also corrects the past.
+- **Rules chosen for missions:** the weekly goal stays at 3 missions (an approved project also covers the week). A mission keeps the XP earned while playing, plus 5 when the boss passes on the first try. The 7-day streak bonus is 35 XP (5 for each day). The first day and a first partial week are never charged.
+
+## 024. Daily review with Leitner boxes
+
+- **Decision:** Every finished mission adds one card. A review has up to 10 cards, the most overdue first. A right answer moves the card up a box (2, 4, 7, 15, 30 and 60 days), and a wrong one brings it back tomorrow. Only the first answer of the day moves a card or gives XP.
+- **Alternatives:** The SM-2 algorithm used by Anki (asks the user to rate how hard each card was, one more decision per card); random cards (no memory benefit).
+- **Why:** Simple to explain and to test. The card shows the definition and asks for the term, because missing the word was the real problem in the interview. Wrong options come from the same module, so similar terms must be told apart.
+
+## 025. Active time is measured in the browser and limited on the server
+
+- **Decision:** A small component counts time only while the page is visible and there was an interaction in the last 2 minutes. It sends at most one request a minute and nothing while idle. The server never adds more than the time that passed since the last request.
+- **Alternatives:** Time between opening and closing the page (counts a forgotten tab); an analytics service (cost and privacy).
+- **Why:** The goal must be honest to be worth keeping, and an idle tab must not keep the server awake.
+
+## 026. Module projects graded from the case study
+
+- **Decision:** Each module ends with a project defined in `project.yaml`. The delivery is a link and five short texts: problem, process, decisions, result and learnings. The model scores them and checks each item of the list. Passing needs 70 points and the whole list. Three projects are marked as main portfolio pieces.
+- **Alternatives:** Let the model open the link (slower, more expensive, and the server would fetch addresses typed by a user); no grading (against the main rule of the project).
+- **Why:** Writing a case study is itself interview practice. The page says clearly that the model reads only the text. Before publishing, the person chooses if the project is public and is reminded not to include client data.
+
+## 027. Reminders in a separate short job
+
+- **Decision:** A Railway cron service runs a script that reads the database, sends the push and exits. There are at most 3 reminders a day (20:00, 21:30 and 23:00 in São Paulo), only if the goal is not met.
+- **Alternatives:** A cron that calls the web app (wakes it and keeps it on for several minutes each time); a timer inside the app (never sleeps).
+- **Why:** The job is billed only for the seconds it runs. Railway can start a run a few minutes late, so the script accepts a 25-minute window. The service worker only shows notifications and does not cache pages, so the app is never out of date. The server only sends to known push services, which blocks requests to other addresses.

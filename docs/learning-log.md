@@ -138,3 +138,18 @@ Termos técnicos que apareceram durante a construção. Este arquivo alimenta o 
 - **Progressive disclosure:** mostrar só o que importa agora e deixar o resto a um toque. Por isso só o módulo atual começa aberto nas Trilhas.
 - **Smoke test:** teste rápido que passa por tudo para ver se nada quebrou. Aqui, um robô jogou as 85 missões numa tela de celular.
 - **Fact-checking:** conferir números e histórias na fonte antes de publicar.
+
+## Prática diária, jogo, projetos e lembretes (2026-12-31)
+
+- **Spaced repetition:** rever cada termo pouco antes de esquecer, com intervalos cada vez maiores.
+- **Leitner boxes:** jeito simples de fazer isso. Acertou, a carta sobe de caixa e demora mais para voltar. Errou, volta amanhã.
+- **Pure function:** função que só depende do que recebe e não muda nada fora dela. Fácil de testar.
+- **Derived state:** dado calculado a partir de outros, em vez de guardado. A sequência e o XP são assim.
+- **Unit test:** teste de uma parte pequena do código, sozinha. Aqui, as regras do jogo.
+- **Heartbeat:** aviso curto enviado de tempos em tempos para dizer "ainda estou aqui". É como o tempo ativo é contado.
+- **Cron job:** tarefa que roda sozinha em horários marcados.
+- **Service worker:** pequeno programa que o navegador mantém pronto mesmo com o site fechado. Recebe os lembretes.
+- **VAPID keys:** par de chaves que prova ao serviço de push que a mensagem é mesmo deste app.
+- **SSRF (Server-Side Request Forgery):** ataque que faz o servidor acessar um endereço escolhido pelo invasor. Por isso só aceito serviços de push conhecidos.
+- **CORS (Cross-Origin Resource Sharing):** regra que diz quais outros sites podem ler uma resposta. O `/api/status` libera só leitura.
+- **Optimistic UI:** mostrar o resultado na hora e desfazer se o servidor falhar.

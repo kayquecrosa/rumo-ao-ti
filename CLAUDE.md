@@ -160,7 +160,7 @@ A validação limita o tamanho de cada texto. Nada de parágrafos.
 
 **Todo termo-chave precisa ter fundamento, nunca só a definição.** No YAML da missão, o termo tem: definição curta, **por que existe**, **quando usar**, **como usar** (passo a passo), um **exemplo** e a **fonte**, mais um desenho (diagrama SVG) quando o conceito é visual. Isso aparece no "Saiba mais" e no glossário. A validação exige todos esses campos.
 
-Ritmo e metas (aula nova 3x por semana, meta semanal) ainda falam em "aulas". Na Etapa 6 eu decido como isso fica com missões.
+Ritmo e metas: onde este arquivo fala em "aula", vale **missão**. A meta semanal são 3 missões aprovadas ou 1 projeto aprovado. Detalhes nas decisões 023 a 027 de `docs/design-decisions.md`. Os números ficam em `src/lib/game/rules.ts`.
 
 ### 1. UX Design (prioridade)
 - Glossário essencial de UX para entrevista: user research, persona, user journey map, information architecture, wireframe, prototype, usability testing, heuristic evaluation (heurísticas de Nielsen), affordance, mental model, design thinking, double diamond, MVP, A/B test
