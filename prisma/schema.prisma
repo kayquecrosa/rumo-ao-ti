@@ -25,6 +25,7 @@ model User {
   accounts      Account[]
   attempts      MissionAttempt[]
   completions   MissionCompletion[]
+  positions     MissionPosition[]
   studyDays     StudyDay[]
   flashcards    Flashcard[]
   reviews       FlashcardReview[]
@@ -125,6 +126,20 @@ model MissionCompletion {
 }
 
 /// Active study time in one day. "day" is YYYY-MM-DD in São Paulo time.
+model MissionPosition {
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  missionSlug String
+  screen      String
+  quizIndex   Int
+  xp          Int
+  answer      String
+  updatedAt   DateTime @updatedAt
+
+  @@id([userId, missionSlug])
+  @@map("mission_position")
+}
+
 model StudyDay {
   userId        String
   user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)

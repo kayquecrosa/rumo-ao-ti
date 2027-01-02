@@ -44,7 +44,10 @@ export async function submitBossAnswer(input: z.input<typeof inputSchema>): Prom
   }
 
   const bossXp = grade.passed ? XP.boss + (previousAttempts === 0 ? XP.bossFirstTry : 0) : 0;
-  const xp = Math.min(earnedXp, maxXpBeforeBoss(mission.quiz.items.length)) + bossXp;
+  const xpBeforeBoss = Math.min(earnedXp, maxXpBeforeBoss(mission.quiz.items.length));
+  const xp = xpBeforeBoss + bossXp;
+  const key = { userId: user.id, missionSlug: mission.slug };
+  const position = { screen: "boss", quizIndex: 0, xp: xpBeforeBoss, answer };
   const [, completion] = await db.$transaction([
     db.missionAttempt.create({
       data: {
@@ -64,6 +67,14 @@ export async function submitBossAnswer(input: z.input<typeof inputSchema>): Prom
       data: grade.passed ? [{ userId: user.id, missionSlug: mission.slug, xp }] : [],
       skipDuplicates: true,
     }),
+    // A finished mission has nothing to resume. After a failed attempt, the answer stays ready to improve.
+    grade.passed
+      ? db.missionPosition.deleteMany({ where: key })
+      : db.missionPosition.upsert({
+          where: { userId_missionSlug: key },
+          create: { ...key, ...position },
+          update: position,
+        }),
   ]);
 
   if (grade.passed) {

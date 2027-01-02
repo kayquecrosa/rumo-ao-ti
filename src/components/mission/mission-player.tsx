@@ -1,16 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { submitBossAnswer } from "@/app/(mission)/missoes/[slug]/actions";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/cn";
 import type { MissionMeta } from "@/lib/content/schema";
 import { ANSWER_MAX, ANSWER_MIN, type Grade } from "@/lib/grading/rules";
+import type { MissionPosition } from "@/lib/mission-position";
 import { maxXpBeforeBoss, XP } from "@/lib/xp";
 import { BossResult } from "./boss-result";
 import { MockPhone } from "./mock-phone";
+import { StartButtons } from "./start-buttons";
+import { useSavePosition } from "./use-save-position";
 
 type Feedback = { tone: "ok" | "no" | "info"; title: string; text: string } | null;
 
@@ -56,12 +59,14 @@ function Kicker({ children }: { children: ReactNode }) {
 export function MissionPlayer({
   mission,
   slug,
+  saved,
   nextHref,
   diagram,
   details,
 }: {
   mission: MissionMeta;
   slug: string;
+  saved: Promise<MissionPosition | null>;
   nextHref: string | null;
   diagram: ReactNode;
   details: ReactNode;
@@ -157,6 +162,27 @@ export function MissionPlayer({
   const quizItem = mission.quiz.items[quizIndex];
   const isLastQuiz = quizIndex === mission.quiz.items.length - 1;
 
+  /** A question already answered counts as done, so coming back never gives a second try. */
+  function getPositionToSave(): MissionPosition | null {
+    const at = (next: MissionPosition["screen"], index = 0) => ({ screen: next, quizIndex: index, xp, answer });
+    if (isGrading || grade) return null; // The server already saved the result.
+    if (screen === "challenge") return answered ? at("concept") : null;
+    if (screen === "realWorld") return at(realDone ? "case" : "realWorld");
+    if (screen === "quiz") {
+      if (quizAnswer === null) return at("quiz", quizIndex);
+      return isLastQuiz ? at("boss") : at("quiz", quizIndex + 1);
+    }
+    return screen === "intro" || screen === "end" ? null : at(screen);
+  }
+  useSavePosition(slug, getPositionToSave());
+
+  function resume(position: MissionPosition) {
+    setXp(position.xp);
+    setAnswer(position.answer);
+    setQuizIndex(Math.min(position.quizIndex, mission.quiz.items.length - 1));
+    goTo(SCREENS.indexOf(position.screen));
+  }
+
   function handleNext() {
     if (screen === "realWorld" && real.input.type === "counter" && !realDone) {
       if (count === 0) {
@@ -186,7 +212,7 @@ export function MissionPlayer({
   }
 
   const nextLabel: Record<Screen, string> = {
-    intro: "Começar",
+    intro: "",
     challenge: answered ? "Ver a explicação" : "Responda para continuar",
     concept: "Continuar",
     realWorld: real.input.type === "counter" && !realDone ? "Pronto, contei" : "Continuar",
@@ -234,6 +260,7 @@ export function MissionPlayer({
                 </li>
               ))}
             </ol>
+            <p className="text-sm text-muted">Pode parar quando quiser. O site guarda onde você parou.</p>
             <p className="text-sm text-muted">
               Termo que você vai dominar:{" "}
               <span className="rounded-sm bg-accent-subtle px-1 font-bold text-on-accent-subtle" lang="en">
@@ -599,6 +626,16 @@ export function MissionPlayer({
                 </Link>
               )}
             </div>
+          ) : screen === "intro" ? (
+            <Suspense
+              fallback={
+                <Button className="h-12 text-lg" loading>
+                  Começar
+                </Button>
+              }
+            >
+              <StartButtons saved={saved} onStart={handleNext} onResume={resume} />
+            </Suspense>
           ) : (
             <Button className="h-12 text-lg" disabled={(!ready && !counterNeedsCheck) || answerTooShort} loading={isGrading} onClick={handleNext}>
               {nextLabel[screen]}

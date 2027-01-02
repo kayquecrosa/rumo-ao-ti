@@ -189,3 +189,9 @@ Each entry records what was decided, the alternatives considered and why.
 - **Decision:** The opening challenge accepts one answer. After a mistake, the screen marks the right answer, explains it, gives no XP and lets the learner continue. The opening screen lists the four steps (challenge, study, practice, interview), and the explanation screen is now labeled as the study part.
 - **Alternatives:** Keep asking until the answer is right (the previous version: people can click on everything until it works, which teaches nothing); lose points after a mistake (punishes guessing before learning, which is the purpose of the challenge).
 - **Why:** In real use, the learner noticed that the retry could be cheated, and also asked where the studying was. Trying before reading only works when the screen says that mistakes are expected and that the explanation comes next.
+
+## 032. Missions continue where the learner stopped
+
+- **Decision:** The screen, the XP and the draft answer are saved in the database on every step. The mission opening offers to continue or to start again. A question that was already answered counts as done, so coming back is not a second try. The saved position is deleted when the mission is finished.
+- **Alternatives:** Save only in the browser (simpler, but a mission started on the computer would not continue on the phone); jump straight to the saved screen (confusing some days later, with no way to start again).
+- **Why:** In real use, a window was closed in the middle of a mission and everything was lost. Short breaks are how this learner studies. The cost is one small request per step, and only while the site is already awake.
