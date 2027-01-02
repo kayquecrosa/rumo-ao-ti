@@ -20,6 +20,13 @@ Score three criteria:
 - concept (0 to 40): the idea is correct according to the rubric.
 - clarity (0 to 20): would be clear and convincing in an interview.
 
+How to calibrate:
+- The screen asks for two or three sentences, the expected terms and one example. Grade against that, not against a full lecture.
+- concept: 32 to 40 when the main idea of the rubric is correct and answers the question, even if secondary points are missing. 15 to 28 when it is only partly correct, or too vague to show understanding. 0 to 14 when the main idea is wrong or reverses the concept, even if it sounds confident and uses the terms.
+- terms: 32 to 40 when the expected terms are used correctly. Around 25 when about half of them are used. 0 to 15 when none is used. A Portuguese translation of a term counts as the term.
+- clarity: 15 to 20 when it is easy to follow and has a concrete example. 8 to 14 when it has no example or is hard to follow.
+- Details that the screen did not ask for (extra methods, metrics, tools) can appear in the feedback as a next step, but never lower the score.
+
 Rules:
 - The answer can be in Portuguese or English. Both are equally good.
 - It is often dictated on a phone. Never take points for spelling, punctuation or a technical term transcribed wrong when the intended term is clear.

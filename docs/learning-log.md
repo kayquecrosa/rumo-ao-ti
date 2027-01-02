@@ -153,3 +153,11 @@ Termos técnicos que apareceram durante a construção. Este arquivo alimenta o 
 - **SSRF (Server-Side Request Forgery):** ataque que faz o servidor acessar um endereço escolhido pelo invasor. Por isso só aceito serviços de push conhecidos.
 - **CORS (Cross-Origin Resource Sharing):** regra que diz quais outros sites podem ler uma resposta. O `/api/status` libera só leitura.
 - **Optimistic UI:** mostrar o resultado na hora e desfazer se o servidor falhar.
+
+## Calibrar a correção com IA (2027-01-02)
+
+- **Eval:** teste com muitos exemplos para medir se a IA acerta. Aqui, respostas boas, vagas, erradas e com trapaça.
+- **False negative:** resposta certa que foi reprovada. Era o problema desta correção.
+- **False positive:** resposta errada que foi aprovada. Precisa continuar raro quando a correção fica menos rígida.
+- **Calibration:** ajustar a régua, dizendo à IA o que vale cada faixa de nota.
+- **Rate limit:** limite de pedidos por minuto de uma API. Quem passa dele recebe o erro 429.

@@ -177,3 +177,9 @@ Each entry records what was decided, the alternatives considered and why.
 - **Decision:** The project page shows a card with the progress in the module and a button to the next mission while there are missions left. The form stays open. The grader now receives the address of the link, without the query string.
 - **Alternatives:** Lock the project until every mission is done (blocks someone who already knows the topic); let the model open the link (see 026).
 - **Why:** In the first real use, a project was sent before any mission, because nothing on the page explained the order. The feedback also asked for the name of the app, although it was clear from the link. An address identifies the product but never counts as evidence of the work.
+
+## 030. Grading calibrated with about 1,000 real corrections
+
+- **Decision:** The grader prompt now has score ranges for each criterion and grades against what the screen asks for: two or three sentences, the expected terms and one example. Extra details can appear in the feedback but do not lower the score.
+- **Alternatives:** Lower the passing score from 70 (weak answers would pass too); ask for longer answers on the screen (harder on a phone, and the goal is to speak briefly).
+- **Why:** An eval with the real model showed that vague, off-topic, copied-instruction and term-list answers always failed, but 39 of 103 short and correct beginner answers failed too, because the model wanted details that the screen never asked for. With the same kind of answers, most now pass, and the ones that fail usually skip the expected terms. Confident but wrong answers still fail in almost every case. The answers were written by a model, so real use can still show new problems.
