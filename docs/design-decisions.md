@@ -183,3 +183,9 @@ Each entry records what was decided, the alternatives considered and why.
 - **Decision:** The grader prompt now has score ranges for each criterion and grades against what the screen asks for: two or three sentences, the expected terms and one example. Extra details can appear in the feedback but do not lower the score.
 - **Alternatives:** Lower the passing score from 70 (weak answers would pass too); ask for longer answers on the screen (harder on a phone, and the goal is to speak briefly).
 - **Why:** An eval with the real model showed that vague, off-topic, copied-instruction and term-list answers always failed, but 39 of 103 short and correct beginner answers failed too, because the model wanted details that the screen never asked for. With the same kind of answers, most now pass, and the ones that fail usually skip the expected terms. Confident but wrong answers still fail in almost every case. The answers were written by a model, so real use can still show new problems.
+
+## 031. One try in the challenge, and a visible study step
+
+- **Decision:** The opening challenge accepts one answer. After a mistake, the screen marks the right answer, explains it, gives no XP and lets the learner continue. The opening screen lists the four steps (challenge, study, practice, interview), and the explanation screen is now labeled as the study part.
+- **Alternatives:** Keep asking until the answer is right (the previous version: people can click on everything until it works, which teaches nothing); lose points after a mistake (punishes guessing before learning, which is the purpose of the challenge).
+- **Why:** In real use, the learner noticed that the retry could be cheated, and also asked where the studying was. Trying before reading only works when the screen says that mistakes are expected and that the explanation comes next.

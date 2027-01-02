@@ -31,6 +31,24 @@ function seededShuffle<T>(items: T[], seed: string): T[] {
   return result;
 }
 
+/** Shown before starting, so the learner knows where the studying happens. */
+const STEPS = [
+  ["Desafio", "você chuta antes de aprender. Errar é normal."],
+  ["Estudo", "a explicação, com desenho e exemplo."],
+  ["Prática", "um caso real e um jogo rápido."],
+  ["Entrevista", "você explica o termo, e a IA corrige."],
+];
+
+/** Right or wrong, without depending only on color. */
+function Mark({ symbol, text }: { symbol: string; text: string }) {
+  return (
+    <span className="shrink-0">
+      <span aria-hidden="true">{symbol}</span>
+      <span className="sr-only">{text}</span>
+    </span>
+  );
+}
+
 function Kicker({ children }: { children: ReactNode }) {
   return <p className="text-xs font-extrabold tracking-widest text-on-accent-subtle uppercase">{children}</p>;
 }
@@ -57,8 +75,8 @@ export function MissionPlayer({
   const maxXp = maxXpBeforeBoss(mission.quiz.items.length) + XP.boss + XP.bossFirstTry;
 
   // Challenge state
-  const [attempts, setAttempts] = useState(0);
-  const [solved, setSolved] = useState(false);
+  const challenge = mission.challenge;
+  const [answered, setAnswered] = useState(false);
   const [picked, setPicked] = useState<{ index: number; ok: boolean } | null>(null);
   const shuffled = useMemo(
     () => (mission.challenge.type === "order" ? seededShuffle(mission.challenge.items, slug) : []),
@@ -91,17 +109,18 @@ export function MissionPlayer({
     window.scrollTo({ top: 0 });
   }
 
-  function solveChallenge(text: string) {
-    const gained = attempts === 0 ? XP.challengeFirstTry : XP.challengeRetry;
-    setXp((value) => value + gained);
-    setSolved(true);
+  /** One try only. After a mistake the right answer is shown and the mission goes on, with no XP. */
+  function answerChallenge(ok: boolean, why = "") {
+    const success = challenge.type === "choice" ? challenge.options.find((option) => option.correct)!.feedback : challenge.success;
+    setAnswered(true);
     setReady(true);
-    setFeedback({ tone: "ok", title: `+${gained} XP`, text });
-  }
-
-  function missChallenge(text: string) {
-    setAttempts((value) => value + 1);
-    setFeedback({ tone: "no", title: "Quase.", text });
+    if (ok) {
+      setXp((value) => value + XP.challenge);
+      setFeedback({ tone: "ok", title: `+${XP.challenge} XP`, text: success });
+      return;
+    }
+    // Content starts the success text with "Isso!", which makes no sense after a mistake.
+    setFeedback({ tone: "no", title: "Não foi essa.", text: `${why} ${success.replace(/^Isso! /, "")}`.trim() });
   }
 
   function finishRealWorld(text: string) {
@@ -134,7 +153,6 @@ export function MissionPlayer({
     });
   }
 
-  const challenge = mission.challenge;
   const real = mission.realWorld;
   const quizItem = mission.quiz.items[quizIndex];
   const isLastQuiz = quizIndex === mission.quiz.items.length - 1;
@@ -169,7 +187,7 @@ export function MissionPlayer({
 
   const nextLabel: Record<Screen, string> = {
     intro: "Começar",
-    challenge: solved ? "Continuar" : "Responda para continuar",
+    challenge: answered ? "Ver a explicação" : "Responda para continuar",
     concept: "Continuar",
     realWorld: real.input.type === "counter" && !realDone ? "Pronto, contei" : "Continuar",
     case: "Continuar",
@@ -197,7 +215,7 @@ export function MissionPlayer({
         </p>
       </div>
 
-      <main className="flex flex-1 flex-col gap-4 pt-5 pb-48">
+      <main className={cn("flex flex-1 flex-col gap-4 pt-5", feedback ? "pb-80" : "pb-48")}>
         {screen === "intro" && (
           <>
             <span className="self-start rounded-full bg-accent-subtle px-3 py-1.5 text-sm font-bold text-on-accent-subtle">
@@ -206,7 +224,16 @@ export function MissionPlayer({
             <h1 ref={headingRef} tabIndex={-1} className="text-3xl leading-tight font-extrabold tracking-tight outline-none">
               {mission.title}
             </h1>
-            <p className="text-lg">Você vai descobrir fazendo, não lendo.</p>
+            <ol className="flex flex-col gap-2 text-lg">
+              {STEPS.map(([name, text], index) => (
+                <li key={name}>
+                  <span className="font-bold">
+                    {index + 1}. {name}:
+                  </span>{" "}
+                  {text}
+                </li>
+              ))}
+            </ol>
             <p className="text-sm text-muted">
               Termo que você vai dominar:{" "}
               <span className="rounded-sm bg-accent-subtle px-1 font-bold text-on-accent-subtle" lang="en">
@@ -218,7 +245,7 @@ export function MissionPlayer({
 
         {screen === "challenge" && (
           <>
-            <Kicker>Desafio</Kicker>
+            <Kicker>Desafio: pode errar</Kicker>
             <h2 ref={headingRef} tabIndex={-1} className="text-2xl leading-snug font-bold tracking-tight outline-none">
               {challenge.prompt}
             </h2>
@@ -227,12 +254,11 @@ export function MissionPlayer({
               <MockPhone
                 screen={challenge.screen}
                 picked={picked}
+                answered={answered}
                 onTap={(index) => {
-                  if (solved) return;
                   const ok = !!challenge.screen[index].correct;
                   setPicked({ index, ok });
-                  if (ok) solveChallenge(challenge.success);
-                  else missChallenge(challenge.hint);
+                  answerChallenge(ok, ok ? "" : "A resposta certa está marcada em verde.");
                 }}
               />
             )}
@@ -240,26 +266,28 @@ export function MissionPlayer({
             {challenge.type === "choice" && (
               <div className="flex flex-col gap-3">
                 {challenge.options.map((option, index) => {
-                  const isPicked = picked?.index === index;
+                  const isRight = answered && !!option.correct;
+                  const isWrong = picked?.index === index && !picked.ok;
                   return (
                     <button
                       key={option.label}
                       type="button"
-                      disabled={solved && !option.correct}
+                      disabled={answered}
                       onClick={() => {
-                        if (solved) return;
                         setPicked({ index, ok: !!option.correct });
-                        if (option.correct) solveChallenge(option.feedback);
-                        else missChallenge(option.feedback);
+                        answerChallenge(!!option.correct, option.correct ? "" : option.feedback);
                       }}
                       className={cn(
-                        "min-h-14 rounded-lg border-2 bg-surface px-4 py-3 text-left font-semibold outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50",
-                        isPicked && picked.ok && "border-success bg-success-subtle text-success",
-                        isPicked && !picked.ok && "border-danger bg-danger-subtle text-danger",
-                        !isPicked && "border-border-strong",
+                        "flex min-h-14 items-center justify-between gap-3 rounded-lg border-2 bg-surface px-4 py-3 text-left font-semibold outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2",
+                        isRight && "border-success bg-success-subtle text-success",
+                        isWrong && "border-danger bg-danger-subtle text-danger",
+                        !isRight && !isWrong && "border-border-strong",
+                        answered && !isRight && !isWrong && "opacity-50",
                       )}
                     >
                       {option.label}
+                      {isRight && <Mark symbol="✓" text="Resposta certa" />}
+                      {isWrong && <Mark symbol="✗" text="Sua resposta" />}
                     </button>
                   );
                 })}
@@ -268,25 +296,22 @@ export function MissionPlayer({
 
             {challenge.type === "order" && (
               <div className="flex flex-col gap-3">
-                {shuffled.map((item) => {
-                  const position = ordered.indexOf(item);
-                  const done = position >= 0;
+                {(answered ? challenge.items : shuffled).map((item, index) => {
+                  const position = answered ? index : ordered.indexOf(item);
+                  const done = ordered.includes(item);
                   return (
                     <button
                       key={item}
                       type="button"
-                      disabled={done}
+                      disabled={done || answered}
                       onClick={() => {
-                        if (solved) return;
-                        const expected = challenge.items[ordered.length];
-                        if (item === expected) {
-                          const next = [...ordered, item];
-                          setOrdered(next);
-                          setFeedback(null);
-                          if (next.length === challenge.items.length) solveChallenge(challenge.success);
-                        } else {
-                          missChallenge(ordered.length === 0 ? "Esse não é o primeiro. O que vem antes de tudo?" : "Ainda não. O que vem logo depois?");
+                        if (item !== challenge.items[ordered.length]) {
+                          answerChallenge(false, `Você tocou em "${item}" na posição ${ordered.length + 1}. A ordem certa está na tela.`);
+                          return;
                         }
+                        const next = [...ordered, item];
+                        setOrdered(next);
+                        if (next.length === challenge.items.length) answerChallenge(true);
                       }}
                       className={cn(
                         "flex min-h-14 items-center gap-3 rounded-lg border-2 px-4 py-3 text-left font-semibold outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2",
@@ -299,7 +324,7 @@ export function MissionPlayer({
                           done ? "bg-success text-on-accent" : "border border-border-strong text-muted",
                         )}
                       >
-                        {done ? position + 1 : ""}
+                        {position >= 0 ? position + 1 : ""}
                       </span>
                       {item}
                     </button>
@@ -312,7 +337,7 @@ export function MissionPlayer({
 
         {screen === "concept" && (
           <>
-            <Kicker>O que você acabou de descobrir</Kicker>
+            <Kicker>Estudo: a explicação</Kicker>
             <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold tracking-tight outline-none">
               Isso tem nome:{" "}
               <span className="rounded-sm bg-accent-subtle px-1 text-on-accent-subtle" lang="en">
@@ -328,7 +353,7 @@ export function MissionPlayer({
             {diagram}
             <details className="rounded-lg border border-border bg-surface p-4">
               <summary className="cursor-pointer font-semibold text-on-accent-subtle outline-focus-ring focus-visible:outline-2">
-                Saiba mais (para quem quiser ler)
+                Estudar a fundo: por que existe, quando e como usar
               </summary>
               <div className="mt-3">{details}</div>
             </details>

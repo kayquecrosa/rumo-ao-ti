@@ -38,7 +38,7 @@ challenge:
     - Montar o pedido
     - Confirmar o endereço
     - Pagar
-  success: Você acabou de montar um fluxo! Agora dá para ver onde sobra passo e onde pode dar erro.
+  success: Isso! Com o fluxo montado, dá para ver onde sobra passo e onde pode dar erro.
 concept:
   text: "Esse caminho tem nome: user flow. São os passos e as decisões de uma pessoa para completar uma tarefa
     dentro do produto."

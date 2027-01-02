@@ -40,8 +40,7 @@ challenge:
       correct: true
     - kind: link
       label: Cancelar
-  success: Você achou na hora porque o botão principal tem cor, tamanho e posição de destaque. Isso é decisão de UI.
-  hint: Esse não é a ação principal. Qual elemento mais chama a sua atenção?
+  success: Isso! O botão principal tem cor, tamanho e posição de destaque para ser achado na hora. É decisão de UI.
 concept:
   text: "Essa camada que você vê e toca tem nome: UI (User Interface). Botões, cores, ícones e textos. Ela é uma
     parte da UX, não a UX inteira."

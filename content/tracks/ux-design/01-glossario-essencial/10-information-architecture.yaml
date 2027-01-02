@@ -45,7 +45,6 @@ challenge:
       label: Privacidade
   success: Isso! O nome "Bateria" combina com o que você procura. Organização e nomes claros são information
     architecture.
-  hint: Não é esse. Qual nome combina com o que você quer?
 concept:
   text: "Isso é information architecture: como o conteúdo é organizado e nomeado para as pessoas acharem as
     coisas e saberem onde estão."

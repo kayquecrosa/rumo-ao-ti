@@ -43,7 +43,6 @@ challenge:
     - kind: button
       label: Resolver agora
   success: "Isso! A pressa também é um sinal, mas o endereço entrega: não é o site do banco."
-  hint: "A pressa assusta, mas procure o que prova que não é o banco: para onde você seria levado?"
 concept:
   text: "Isso é phishing: fingir ser alguém de confiança para você entregar senha, código ou dinheiro."
   highlight: O golpe mora na pressa. Parar 30 segundos já derruba a maioria.

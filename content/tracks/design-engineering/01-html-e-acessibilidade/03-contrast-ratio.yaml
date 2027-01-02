@@ -45,7 +45,6 @@ challenge:
     - kind: button
       label: Pagar agora
   success: Isso! Texto claro sobre fundo claro some para muita gente, ainda mais no sol.
-  hint: Procure onde a cor do texto está quase igual à cor do fundo.
 concept:
   text: "Essa diferença se mede: é o contrast ratio. Para texto comum, o mínimo das WCAG AA é 4.5:1."
   highlight: Texto grande pode ter 3:1. Preto no branco chega a 21:1.

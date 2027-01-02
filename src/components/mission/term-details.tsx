@@ -1,6 +1,6 @@
 import type { Term } from "@/lib/content/schema";
 
-/** The full explanation of a term, shown inside "Saiba mais" and in the glossary. */
+/** The full explanation of a term, shown inside "Estudar a fundo" and in the glossary. */
 export function TermDetails({ term }: { term: Term }) {
   return (
     <div className="flex flex-col gap-3 text-sm leading-relaxed">

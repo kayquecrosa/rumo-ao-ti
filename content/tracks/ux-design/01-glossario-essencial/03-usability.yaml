@@ -44,7 +44,6 @@ challenge:
     - kind: link
       label: esqueci minha senha
   success: Isso! A mensagem não diz o que deu errado nem como resolver.
-  hint: Esse está normal. O que te deixaria sem saber o que fazer?
 concept:
   text: "Isso tem nome: usability. É o quanto um app é fácil de usar para fazer o que você quer, sem travar e
     sem errar."

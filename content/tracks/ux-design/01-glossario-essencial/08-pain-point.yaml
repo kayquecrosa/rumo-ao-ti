@@ -41,7 +41,6 @@ challenge:
     - kind: link
       label: Ajuda
   success: "Isso! 40 minutos sem atualização é um pain point: a dor de não saber o que está acontecendo."
-  hint: Isso não incomoda tanto. O que te deixaria sem saber se a comida vem?
 concept:
   text: "Isso é um pain point: uma dor ou frustração que a pessoa vive ao tentar fazer algo. É ali que um
     produto ganha ou perde clientes."

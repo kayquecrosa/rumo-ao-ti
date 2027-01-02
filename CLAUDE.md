@@ -149,8 +149,8 @@ exercise:
 
 **Formato do conteúdo: missões, não aulas para ler.** Eu não gosto de ler e aprendo fazendo, em pausas curtas (celular ou PC), com apps do dia a dia, histórias de empresas e jogos. Por isso cada termo-chave vira uma **missão de ~5 minutos**, um arquivo YAML em `/content/tracks/<trilha>/<NN-módulo>/<NN-missão>.yaml`, com 8 telas:
 1. **Abertura:** uma pergunta-gancho.
-2. **Desafio primeiro:** eu tento antes de qualquer explicação (tocar no problema de uma tela, escolher uma opção ou colocar em ordem).
-3. **Conceito:** no máximo 220 caracteres, com o desenho e um "Saiba mais" recolhido com o conteúdo completo.
+2. **Desafio primeiro:** eu tento antes de qualquer explicação (tocar no problema de uma tela, escolher uma opção ou colocar em ordem). É uma tentativa só: se eu errar, a tela mostra a certa e o porquê, não dá XP, e eu sigo. Nunca pedir para eu clicar na certa depois do erro.
+3. **Conceito:** no máximo 220 caracteres, com o desenho e um "Estudar a fundo" recolhido com o conteúdo completo.
 4. **Missão no mundo real:** uma tarefa num app do meu celular (banco, iFood, Instagram, WhatsApp, Uber) ou no meu trabalho com vídeo.
 5. **Caso real de empresa:** curto, com número e fonte.
 6. **Jogo rápido:** 3 perguntas de sim ou não.
@@ -158,7 +158,7 @@ exercise:
 8. **Fim:** XP e próxima missão.
 A validação limita o tamanho de cada texto. Nada de parágrafos.
 
-**Todo termo-chave precisa ter fundamento, nunca só a definição.** No YAML da missão, o termo tem: definição curta, **por que existe**, **quando usar**, **como usar** (passo a passo), um **exemplo** e a **fonte**, mais um desenho (diagrama SVG) quando o conceito é visual. Isso aparece no "Saiba mais" e no glossário. A validação exige todos esses campos.
+**Todo termo-chave precisa ter fundamento, nunca só a definição.** No YAML da missão, o termo tem: definição curta, **por que existe**, **quando usar**, **como usar** (passo a passo), um **exemplo** e a **fonte**, mais um desenho (diagrama SVG) quando o conceito é visual. Isso aparece no "Estudar a fundo" e no glossário. A validação exige todos esses campos.
 
 Ritmo e metas: onde este arquivo fala em "aula", vale **missão**. A meta semanal são 3 missões aprovadas ou 1 projeto aprovado. Detalhes nas decisões 023 a 027 de `docs/design-decisions.md`. Os números ficam em `src/lib/game/rules.ts`.
 

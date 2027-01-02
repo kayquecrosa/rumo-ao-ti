@@ -14,10 +14,13 @@ export function MockPhone({
   screen,
   onTap,
   picked,
+  answered,
 }: {
   screen: Element[];
   onTap: (index: number) => void;
   picked: { index: number; ok: boolean } | null;
+  /** Locks the screen and shows the right element. */
+  answered: boolean;
 }) {
   const styles: Record<Element["kind"], string> = {
     title: "text-center text-lg font-extrabold",
@@ -42,14 +45,18 @@ export function MockPhone({
         <button
           key={`${element.kind}-${element.label}`}
           type="button"
+          disabled={answered}
           onClick={() => onTap(index)}
           className={cn(
             "rounded-lg outline-offset-4 transition-[outline-color] focus-visible:outline-3 focus-visible:outline-[#c2410c]",
-            picked?.index === index && (picked.ok ? "outline-3 outline-[#15803d]" : "outline-3 outline-[#b91c1c]"),
+            answered && element.correct && "outline-3 outline-[#15803d]",
+            picked?.index === index && !picked.ok && "outline-3 outline-dashed outline-[#b91c1c]",
             styles[element.kind],
           )}
         >
           {element.label}
+          {answered && element.correct && <span className="sr-only"> (resposta certa)</span>}
+          {picked?.index === index && !picked.ok && <span className="sr-only"> (sua resposta)</span>}
           {element.kind === "toggle" && <span aria-hidden="true" className="h-5 w-9 rounded-full bg-[#d6d3d1]" />}
         </button>
       ))}

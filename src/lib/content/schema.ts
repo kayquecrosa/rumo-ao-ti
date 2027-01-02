@@ -95,14 +95,16 @@ const mockElement = z.object({
 const exactlyOneCorrect = (items: Array<{ correct?: boolean }>) =>
   items.filter((item) => item.correct).length === 1;
 
-/** The first screen after the intro: the learner tries before reading anything. */
+/** The app removes "Isso!" when it shows this text after a mistake. */
+const successText = short(170).startsWith("Isso! ");
+
+/** The first screen after the intro: one try, before reading anything. */
 export const challengeSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("tap"),
     prompt: short(140),
     screen: z.array(mockElement).min(3).max(8).refine(exactlyOneCorrect, "Mark exactly one element as correct."),
-    success: short(170),
-    hint: short(140),
+    success: successText,
   }),
   z.object({
     type: z.literal("choice"),
@@ -111,14 +113,15 @@ export const challengeSchema = z.discriminatedUnion("type", [
       .array(z.object({ label: short(110), correct: z.boolean().optional(), feedback: short(170) }))
       .min(2)
       .max(4)
-      .refine(exactlyOneCorrect, "Mark exactly one option as correct."),
+      .refine(exactlyOneCorrect, "Mark exactly one option as correct.")
+      .refine((options) => options.every((option) => !option.correct || option.feedback.startsWith("Isso! ")), 'The correct feedback must start with "Isso! ".'),
   }),
   z.object({
     type: z.literal("order"),
     prompt: short(140),
     /** Written in the correct order. The app shuffles them. */
     items: z.array(short(44)).min(3).max(6),
-    success: short(170),
+    success: successText,
   }),
 ]);
 
@@ -145,7 +148,7 @@ export const missionSchema = z.object({
   /** The hook on the first screen, as a question or a provocation. */
   title: short(90),
   minutes: z.number().int().min(3).max(10),
-  /** The key term, with all the depth (shown in "Saiba mais" and in the glossary). */
+  /** The key term, with all the depth (shown in "Estudar a fundo" and in the glossary). */
   term: termSchema,
   challenge: challengeSchema,
   concept: z.object({ text: short(220), highlight: short(220).optional() }),

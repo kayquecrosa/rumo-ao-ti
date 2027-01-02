@@ -35,7 +35,7 @@ challenge:
     - Eu precisava entregar 10 vídeos em 5 dias
     - Criei um modelo e aprovei por lotes
     - Entreguei antes, e ele renovou
-  success: "Perfeito: situação, tarefa, ação e resultado."
+  success: "Isso! Situação, tarefa, ação e resultado."
 concept:
   text: "Essa ordem tem nome: STAR method. Situation, Task, Action, Result. A maior parte do tempo fica na ação."
   highlight: O erro mais comum é parar na ação. Sem o Result, a história não prova nada.
