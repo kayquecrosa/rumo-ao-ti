@@ -46,7 +46,7 @@ export async function submitProject(input: z.input<typeof inputSchema>): Promise
 
   let grade: ProjectGrade;
   try {
-    grade = await gradeProject(project, study);
+    grade = await gradeProject(project, link, study);
   } catch (error) {
     console.error("Project grading failed:", error instanceof Error ? error.message : error);
     return { ok: false, error: "A correção falhou, e esta tentativa não contou. Tente de novo." };

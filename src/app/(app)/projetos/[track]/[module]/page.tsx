@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardTitle } from "@/components/ui/card";
-import { getProjects, type Project } from "@/lib/content";
+import { LinkButton } from "@/components/ui/link-button";
+import { getAllMissions, getProjects, type Project } from "@/lib/content";
 import { db } from "@/lib/db";
+import { getCompletedMissions } from "@/lib/progress";
 import { requireUser } from "@/lib/session";
 import { ProjectForm } from "./project-form";
 import { ProjectGradeView } from "./project-grade";
@@ -72,8 +74,26 @@ async function Delivery({ project }: { project: Project }) {
   const approved = last?.passed
     ? true
     : (await db.projectSubmission.count({ where: { userId: user.id, projectKey: project.key, passed: true } })) > 0;
+  const completed = await getCompletedMissions(user.id);
+  const missions = getAllMissions().filter(
+    (mission) => mission.trackSlug === project.trackSlug && mission.moduleSlug === project.moduleSlug,
+  );
+  const next = missions.find((mission) => !completed.has(mission.slug));
+  const done = missions.filter((mission) => completed.has(mission.slug)).length;
   return (
     <>
+      {next && !approved && (
+        <Card className="flex flex-col items-start gap-3">
+          <CardTitle>Faça as missões antes</CardTitle>
+          <p>
+            Este projeto usa o que você aprende nas missões deste módulo. Você fez {done} de {missions.length}. Pode ler o
+            projeto agora e voltar quando terminar.
+          </p>
+          <LinkButton href={`/missoes/${next.slug}`}>
+            {done === 0 ? "Começar" : "Continuar"}: <span lang="en">{next.term.term}</span>
+          </LinkButton>
+        </Card>
+      )}
       {approved && (
         <p className="rounded-lg bg-success-subtle px-4 py-3 font-semibold text-success">
           ✓ Projeto aprovado. Você pode enviar uma versão melhor quando quiser.

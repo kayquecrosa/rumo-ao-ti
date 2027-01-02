@@ -171,3 +171,9 @@ Each entry records what was decided, the alternatives considered and why.
 - **Decision:** The content plan in `CLAUDE.md` was compared with the 85 missions, topic by topic. UX and Cybersecurity were complete. 18 missions and 3 modules were added: component variants, Figma Dev Mode and motion; UX of AI products; and, for n8n, no-code and low-code, iPaaS, executions, HTTP methods, OAuth, expressions, Code node, Merge, Loop, AI Agent node, chat models and vector stores. The total is 103 missions in 15 modules, each with a project.
 - **Alternatives:** Mention these topics inside existing missions (no practice, no review card and no interview question for them).
 - **Why:** The n8n track had the largest gap, and it is often asked for in AI jobs. Two missions (agent memory and human in the loop) moved to the new modules, where they fit better. Progress is saved by mission slug, so moving a file never loses it.
+
+## 029. First real project test: missions first, and the grader sees the address
+
+- **Decision:** The project page shows a card with the progress in the module and a button to the next mission while there are missions left. The form stays open. The grader now receives the address of the link, without the query string.
+- **Alternatives:** Lock the project until every mission is done (blocks someone who already knows the topic); let the model open the link (see 026).
+- **Why:** In the first real use, a project was sent before any mission, because nothing on the page explained the order. The feedback also asked for the name of the app, although it was clear from the link. An address identifies the product but never counts as evidence of the work.
